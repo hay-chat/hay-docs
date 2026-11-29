@@ -67,10 +67,11 @@ Your customer data stays secure and private. Hay is built with GDPR compliance a
 
 ## Running Hay.chat Day to Day
 
+- [Dashboard](/docs/user-guide/dashboard/): metrics at a glance — total conversations, resolution rate, average response time and conversation activity
 - [Inbox](/docs/user-guide/inbox/): the conversations that need a person right now, quick questions from the AI, and spam you can check
 - [Quality: Analytics, Feedback, Insights and Tests](/docs/user-guide/analytics/): review reports on the [Analytics](/docs/user-guide/analytics/) page, rate replies, read the nightly [Insights](/docs/user-guide/insights/) and replay past conversations with [Tests](/docs/user-guide/tests/)
 - [Help center](/docs/user-guide/help-center/): publish your documents as a public website your customers can search, on a Hay address or your own domain
-- [Action approvals](/docs/user-guide/action-approvals/): decide which refunds, cancellations and discounts need a person's yes
+- [Action approvals](/docs/user-guide/action-approvals/): decide which refunds, cancellations, exchanges and discounts need a person's yes
 - [Team alerts, pause and business hours](/docs/user-guide/team-alerts-and-hours/): get alerted when a shopper needs a person, and pause the AI everywhere
 - [Billing and usage](/docs/user-guide/billing-and-usage/): what counts as a resolution and how to review it
 - [Exports, evidence packs and AI reply review](/docs/user-guide/exports-and-evidence/): export conversations, prepare a payment dispute, download your workspace

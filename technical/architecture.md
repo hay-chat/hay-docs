@@ -130,7 +130,7 @@ RabbitMQ (via `amqplib`) handles orchestrator messaging, and a custom Postgres-b
 Multiple security layers:
 
 1. **Network**: TLS/SSL encryption for all traffic
-2. **Authentication**: JWT with configurable expiration (default 15 minutes, refresh tokens 30 days)
+2. **Authentication**: JWT with 15-minute access tokens and 30-day session lifetime
 3. **Authorization**: Role-based access control (RBAC)
 4. **Input Validation**: Sanitize all user input
 5. **Output Encoding**: Prevent XSS attacks
@@ -149,7 +149,7 @@ Multiple security layers:
 
 A custom Prometheus-format metrics library (`/server/lib/metrics.ts`) exposes counters and histograms in Prometheus text format, served by a dedicated metrics server on a configurable port (default 9464, `METRICS_PORT`). Runtime metrics collected include:
 
-- HTTP request counts and latency
+- HTTP request counts
 - Queue throughput and dead-letter queue depth
 - Channel delivery attempts and outcomes
 - WebSocket connection counts

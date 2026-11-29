@@ -55,7 +55,7 @@ Configure how AI responses are evaluated for confidence and accuracy:
 
 ### Two-factor for the team
 
-On the same page, **Two-factor authentication for your team** has a **Require two-factor authentication** switch. Members who haven't set it up are asked to at their next sign-in.
+Inside the **Danger Zone** (visible to **Owners only**), **Two-factor authentication for your team** has a **Require two-factor authentication** switch. Members who haven't set it up are asked to at their next sign-in.
 
 ### Danger Zone
 
@@ -90,8 +90,8 @@ Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**
 ### Managing members and invitations
 
 - **Search** members by name or email, and filter by role
-- **Change Role** — update a member's role. Admins can change roles for non-owner members; only Owners can grant, change, or revoke the Owner role.
-- **Remove Member** — remove someone from the organization. Admins can remove non-owner members; only Owners can remove other Owners. Cannot be undone.
+- **Change Role** — update a member's role. Only **Owners** can change roles and grant or revoke the Owner role.
+- **Remove Member** — remove someone from the organization. Only **Owners** can remove members. Cannot be undone.
 - **Pending Invitations** — see invitations that haven't been accepted yet, with options to **resend** or **cancel** each one
 
 ## Privacy & Data (Your Own Data)
@@ -182,7 +182,7 @@ This page is gated behind an advanced-settings warning — "**Advanced — chang
 ### Chat Provider
 
 - **Provider** — the provider used to generate the assistant's responses. Choose from **OpenAI**, **Anthropic (Claude)**, **Google Gemini**, **Mistral**, **xAI Grok**, **Custom (OpenAI-compatible)**, or **Custom — supports tool calling (OpenAI-compatible)** (seven options total).
-- **Base URL** — the provider's OpenAI-compatible API base URL. Shown only for Mistral, Grok, and custom endpoints.
+- **Base URL** — the provider's OpenAI-compatible API base URL. Shown only for Mistral, Grok, Custom, and Custom — supports tool calling.
 - **Use my own API key** — when off, Hay's managed AI is used (billed with your plan). When on, enter your own provider **API Key** — it is stored encrypted and never shown again after saving.
 
 ### Model Tiers
@@ -244,6 +244,8 @@ View and track all customer privacy requests initiated by your organization.
 - **Email Address** — change your login email. A verification link is sent to the new address (expires in 24 hours); until you click it, the change is shown as **Pending** with options to **Resend Verification** or **Cancel Change**.
 - **Change Password** — enter your current password and a new one. Passwords must be at least 8 characters and include uppercase, lowercase, a number, and a special character. A confirmation email is sent after a successful change.
 - **Two-factor authentication** — click **Set up two-factor**, confirm your password, add the setup key to an authenticator app and enter the code. Save the recovery codes shown (each works once and they are not shown again). Afterwards you can get **New recovery codes** or **Turn off**.
+- **Language** — set your **Interface language** (the language of the Hay dashboard) and **Translation language** (the language conversation messages are translated into when you view them)
+- **Security Keys** — manage passkeys and security keys (WebAuthn). Register a hardware key or platform authenticator as a second factor or passwordless sign-in method. Each key shows its name, creation date, and last-used date, with options to rename or remove it.
 - **Active Sessions** — devices signed in to your account; a session ends 30 days after sign-in. **Sign out** one device or **Sign out all other devices**.
 - **Alerts on this device** — push notifications when a conversation needs a human, and **Hide customer details on the lock screen**. See [Team alerts, pause and business hours](/docs/user-guide/team-alerts-and-hours/).
 - **Recent Security Activity** — a log of recent account events: profile updates, email changes, password changes, logins, and API key creation/revocation

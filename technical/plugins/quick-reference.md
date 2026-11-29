@@ -46,13 +46,13 @@ navOrder: 5
   },
   "devDependencies": {
     "typescript": "^5.3.3",
-    "@types/node": "^20.10.0"
+    "@types/node": "^26.6.6"
   }
 }
 ```
 
 - **Categories**: `integration | channel | tool | analytics | products`
-- **Capabilities**: `mcp | auth | config | routes | ui | cron | products | disputes | tickets | privacy | email | webchat` (+ `messages | customers | sources` for channels)
+- **Capabilities**: `mcp | auth | config | routes | ui | cron | products | disputes | tickets | privacy | email | webchat | state | credentials` (+ `messages | customers | sources` for channels)
 - **SDK path** is `file:../../../packages/plugin-sdk` — note `packages/`
 - Channel plugins add `"channel": "<slug>"` and (if needed) `"env": ["VAR_A", "VAR_B"]` — the allow-list for host env fallbacks
 
@@ -200,7 +200,7 @@ const authState = ctx.auth.get(); // { methodId, credentials } | null
 // oauth2 method → credentials.accessToken / refreshToken? / expiresAt?
 ```
 
-Config/auth arrive via `HAY_ORG_CONFIG`/`HAY_ORG_AUTH` env injected by core — never read secrets from raw `process.env` in the entry. A config field's `env:` property is only a host-env _fallback_, gated by the `hay-plugin.env` allow-list.
+Config arrives via `HAY_ORG_SETTINGS` env injected by core (non-secret org settings); secrets are pulled from core at runtime via the `HAY_API_TOKEN` JWT — never read secrets from raw `process.env` in the entry. A config field's `env:` property is only a host-env _fallback_, gated by the `hay-plugin.env` allow-list.
 
 ### HTTP Routes (Webhooks, Delivery)
 
@@ -266,7 +266,7 @@ Requires the `ui` capability and a `vite.config.ui.ts` that builds `components/`
 
 ## Channel Plugins
 
-`package.json`: `"category": "channel"`, `"channel": "<slug>"`, `"capabilities": ["messages", "customers"]`.
+`package.json`: `"category": "channel"`, `"channel": "<slug>"`, `"capabilities": ["messages", "credentials"]`.
 
 ### Inbound: Forward a Message to Core
 
@@ -308,7 +308,7 @@ Optional: implement `POST /escalate` for human-handoff notifications — core to
 
 All under `pluginApi.*`, capability-gated via the worker JWT (`server/routes/v1/plugin-api/trpc.ts`):
 
-`messages.receive` · `messages.send` · `messages.updateStatus` · `messages.getByConversation` · `conversations.updateStatusByExternalId` · `customers.get` · `customers.findByExternalId` · `customers.upsert` · `sources.register` · `mcp.registerLocal` · `mcp.registerRemote` · `products.upsertMany` · `products.delete` · `products.prune` · `media.upload` · `connection.revoke` · `channel.reportHealth` · `email.sendingDomain` · `webhooks.setRoutingKeys` · `state.get` · `state.set` · `state.delete` · `disputes.report` · `privacy.eraseCustomer` · `privacy.exportCustomer`
+`messages.receive` · `messages.send` · `messages.updateStatus` · `messages.getByConversation` · `conversations.updateStatusByExternalId` · `customers.get` · `customers.findByExternalId` · `customers.upsert` · `sources.register` · `mcp.registerLocal` · `mcp.registerRemote` · `products.upsertMany` · `products.delete` · `products.prune` · `media.upload` · `connection.revoke` · `channel.reportHealth` · `email.sendingDomain` · `email.receivedMessage` · `email.receivedAttachments` · `credentials.get` · `webhooks.setRoutingKeys` · `state.get` · `state.set` · `state.delete` · `disputes.report` · `privacy.eraseCustomer` · `privacy.exportCustomer`
 
 Full reference: [API Reference — Plugin-to-Core Callback API](/docs/technical/plugins/api-reference/#plugin-to-core-callback-api).
 

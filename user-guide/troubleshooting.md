@@ -31,7 +31,7 @@ section: user-guide
 **Check conversation status:**
 
 1. Open the conversation
-2. Check if status is "Open" (not "Closed", "Manual Control" or "Awaiting Approval")
+2. Check if status is "Open" (not "Closed", "Resolved", "Unresolved", "Pending Human", "Human Took Over", or "Awaiting Approval")
 3. Check for error messages in conversation
 
 **If still not working:**
@@ -561,10 +561,10 @@ See the [Webchat](/docs/user-guide/webchat/) guide for all settings.
 **Cause:** Authentication issue
 **Fix:** Re-login or check API tokens
 
-### "Webhook delivery failed"
+### Webhook delivery errors
 
-**Cause:** Integration endpoint unavailable
-**Fix:** Check integration settings and retry
+**Cause:** Integration endpoint unavailable or unreachable
+**Fix:** Check integration settings and retry. The exact error message may vary depending on the channel plugin.
 
 ## Still Need Help?
 
@@ -572,7 +572,6 @@ If you've tried these solutions and still have issues:
 
 1. Check our [FAQ](/docs/user-guide/faq/) for quick answers
 2. Visit the [Hay Status Page](https://status.hay.chat) for system status
-3. Contact support with details about your issue
-4. Join our community forum for peer help
+3. Contact support at support@hay.chat with details about your issue
 
 We're here to help you succeed with Hay!

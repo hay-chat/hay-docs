@@ -135,7 +135,7 @@ Use this when your MCP tools need to authenticate as the specific user (e.g. OAu
 <script src="https://cdn.hay.chat/widget.js" async></script>
 ```
 
-If you return a Promise, the widget input stays disabled until it resolves. If you don't return a Promise, the secrets are attached in parallel and the widget opens immediately — the race window is negligible in practice since the user takes several seconds to type their first message.
+If you return a Promise, the first message is sent to the server only once it resolves (the message appears in the UI immediately). If you don't return a Promise, the secrets are attached in parallel and the widget opens immediately — the race window is negligible in practice since the user takes several seconds to type their first message.
 
 **Step 2: Attach secrets from your backend**
 

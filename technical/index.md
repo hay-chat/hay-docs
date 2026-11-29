@@ -40,7 +40,7 @@ Frontend:
 - Pinia for state management
 
 Backend:
-- Node.js with Express
+- Node.js with Express 5
 - tRPC for type-safe APIs
 - TypeORM for database access
 - PostgreSQL for data persistence
@@ -89,7 +89,6 @@ Choose your path:
 
 Join our developer community:
 
-- **Discord**: Developer channel for technical discussions
 - **Contributing**: See our contribution guides:
   - **[Orchestrator](/docs/technical/contributing/orchestrator/)** - AI conversation orchestration
   - **[Plugin System](/docs/technical/contributing/plugin-system-development/)** - Building and extending plugins
@@ -101,5 +100,5 @@ Join our developer community:
 
 Need help with something technical?
 
-- Join our Discord server
+- Contact your account manager
 - Email us at [{{ site.email }}](mailto:{{ site.email }})

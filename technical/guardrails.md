@@ -360,7 +360,7 @@ AI: "Monthly ticket volume refers to the number of support tickets per month."
 
 Stage 0: ✓ PASS - no action claimed
 Stage 1: ✓ PASS - Clarification, no fact check needed
-Stage 2: ⊗ SKIPPED
+Stage 2: ✓ GROUNDING-ONLY PASS (no company claims)
 Result: ✓ DELIVERED
 ```
 

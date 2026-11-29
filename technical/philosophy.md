@@ -28,12 +28,15 @@ We believe that happy developers build better software.
 ```typescript
 // Good: Clear, typed schema (Zod)
 const createConversationSchema = z.object({
-  title: z.string().max(255).optional(),
+  title: z.string().min(1).max(255).optional(),
   language: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
-  status: conversationStatusSchema.optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
+  status: settableStatusSchema.optional(),
   customerId: z.string().uuid().optional(),
-  playbookVersionOverride: z.string().uuid().optional(),
+  playbookVersionOverride: z.object({
+    playbookId: z.string().uuid(),
+    versionId: z.string().uuid(),
+  }).optional(),
 });
 
 // Bad: Unclear, any types
@@ -158,11 +161,10 @@ Repositories extend `BaseRepository<T>` (a generic TypeORM wrapper) — no inter
 describe("DataRetentionService", () => {
   it("should anonymize conversations past the retention window", async () => {
     const service = setupService();
-    const org = createTestOrg({ retentionDays: 30 });
 
-    const result = await service.anonymizeExpired(org);
+    const result = await service.anonymizeExpiredConversations();
 
-    expect(result.anonymizedCount).toBeGreaterThan(0);
+    expect(result.conversationsAnonymized).toBeGreaterThan(0);
   });
 });
 ```
@@ -178,24 +180,18 @@ describe("DataRetentionService", () => {
 /**
  * Processes a conversation through the orchestrator pipeline.
  *
- * @param conversation - The conversation to process
- * @param trigger - What caused this processing run
- * @returns The execution result with the chosen step and response
+ * @param conversationId - The ID of the conversation to process
  *
- * @throws {LockError} If the conversation is already being processed
+ * @throws {ConversationLockedError} If the conversation is already being processed
  *
  * @example
  * ```ts
- * const result = await processConversation(conversation, "customer_message");
- * if (result.step === "RESPOND") {
- *   await sendReply(result.response);
- * }
+ * await processConversation(conversationId);
  * ```
  */
 async function processConversation(
-  conversation: Conversation,
-  trigger: OrchestratorTrigger,
-): Promise<ExecutionResult>;
+  conversationId: string,
+): Promise<void>;
 ````
 
 ### Contribution Guidelines
