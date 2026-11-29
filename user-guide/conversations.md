@@ -39,10 +39,9 @@ Find specific conversations quickly:
 
 **Search by:**
 
-- Conversation title
-- Conversation ID
+- Conversation title, summary, and message content
 
-> **Note:** Search matches conversation title, summary, and message content. Searching by customer name/email is not yet available.
+> **Note:** Searching by customer name/email or conversation ID is not yet available.
 
 **Filter by:**
 
@@ -93,9 +92,9 @@ For each AI response, you can see:
 
 On the right side, view:
 
-- **Customer details** - Name, email, history
-- **Conversation metadata** - Channel, start time, duration
-- **Related documents** and **Previous conversations** with this customer
+- **Customer details** - Name, channel handle, email, phone, first seen
+- **Conversation details** - Status, message count, created date, last updated, legal hold toggle
+- **Previous conversations** with this customer and **Related documents**
 
 ## Taking Over a Conversation
 

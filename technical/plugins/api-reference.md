@@ -63,7 +63,7 @@ node packages/plugin-sdk/dist/runner/index.js --plugin-path=… --org-id=… --p
 
 (`server/services/plugin-runner.service.ts`). Key facts about workers:
 
-- **Config and auth are injected as env JSON** (`HAY_ORG_CONFIG`, `HAY_ORG_AUTH`) — never as raw provider env vars. Read them through `ctx.config` / `ctx.auth`.
+- **Non-secret org settings are injected as env JSON** (`HAY_ORG_SETTINGS` — carries org id, resolved non-secret config values, and auth method id). Secrets (encrypted config fields, OAuth tokens) are **not** in the environment — the worker pulls them on demand from core via the credential store using `HAY_API_TOKEN`. Read settings through `ctx.config` / `ctx.auth`.
 - Each worker receives `HAY_API_URL` and a scoped JWT in `HAY_API_TOKEN` (generated with the plugin's declared capabilities) for calling back into core.
 - Core waits for the worker's `GET /metadata` endpoint before considering it started.
 - Workers are **idle-killed after 5 minutes** of inactivity (checked every minute, `server/services/plugin-manager.service.ts`). When the pool is full, the least recently active worker is evicted via `makeRoomInPool` in `server/services/plugin-runner.service.ts`. Never rely on the process staying alive — this is why crons are scheduled by core, not the worker.
@@ -99,7 +99,7 @@ The fields core actually reads from `package.json → "hay-plugin"` (interface `
 | `displayName`         | `string`   | Human-readable name shown in the marketplace                                                                                                                  |
 | `category`            | `string`   | One of `integration \| channel \| tool \| analytics \| products` (SDK `PluginCategory`); document importers are marked via `documentImporter`, not a category |
 | `marketplaceCategory` | `string`   | Marketplace section: one of `channels \| commerce \| payments \| crm \| knowledge \| security`. Plugins without one are listed under "Other"                  |
-| `capabilities`        | `string[]` | Declared capabilities: `routes`, `mcp`, `auth`, `config`, `ui`, `messages`, `customers`, `sources`, `products`, `disputes`, `tickets`, `privacy`, `cron`, `email`, `webchat` |
+| `capabilities`        | `string[]` | Declared capabilities: `routes`, `mcp`, `auth`, `config`, `ui`, `messages`, `customers`, `sources`, `products`, `disputes`, `tickets`, `privacy`, `cron`, `email`, `webchat`, `state` (persisted key-value store via `ctx.state`), `credentials` (secrets pulled from core on demand; required when the manifest declares a `credentials` block) |
 | `env`                 | `string[]` | Allow-list of host env var names that config fields may fall back to via their `env:` property                                                                |
 | `channel`             | `string`   | Channel plugins only: the channel slug (e.g. `"instagram"`); matched by `pluginManagerService.findPluginIdByChannel()` for outbound delivery                  |
 | `defaultEnabled`      | `boolean`  | If `true`, the plugin is enabled for every org automatically on discovery (default `false`)                                                                    |
@@ -113,6 +113,8 @@ The fields core actually reads from `package.json → "hay-plugin"` (interface `
 | `documentImporter`    | `boolean`  | Legacy: marks a document importer plugin                                                                                                                      |
 | `config`              | `object`   | Legacy: manifest-style config schema, copied into the registry manifest's `configSchema` (new plugins use `register.config` instead)                          |
 | `auth`                | `object`   | Legacy: manifest-style auth config, copied into the registry manifest (new plugins use `register.auth.*` instead)                                             |
+| `oauthProviderInstall`| `boolean`  | The provider's app store can start the install (e.g. Shopify app installs)                                                                                    |
+| `credentials`         | `array`    | Secrets core delivers to the worker on request, each bound to a capability; requires the `credentials` capability                                             |
 
 Two more things feed the marketplace: the top-level `package.json` `homepage` (an `https` URL, shown as the plugin's setup guide link) and a `summary` string in each `i18n/<locale>.json` (one short sentence for the marketplace card; falls back to `description`).
 
@@ -129,7 +131,7 @@ Capabilities are **declarative**: they drive marketplace classification, plugin 
     "displayName": "Instagram",
     "category": "channel",
     "channel": "instagram",
-    "capabilities": ["messages", "customers"],
+    "capabilities": ["messages", "credentials"],
     "env": ["META_APP_ID", "META_APP_SECRET", "META_VERIFY_TOKEN"]
   }
 }
@@ -145,7 +147,7 @@ Capabilities are **declarative**: they drive marketplace classification, plugin 
     "entry": "./dist/index.js",
     "displayName": "Klaviyo",
     "category": "integration",
-    "capabilities": ["mcp", "auth"]
+    "capabilities": ["mcp", "auth", "credentials"]
   }
 }
 ```
@@ -295,6 +297,8 @@ register.auth.oauth2(options: OAuth2AuthOptions): void
 | `scopeSeparator`      | `string`                 | Scope join delimiter; defaults to a space. Instagram needs `","`.                                                                                                          |
 | `tokenExchange`       | `OAuthTokenOp`           | Declarative one-time token transform run by core right after the code exchange (e.g. Instagram `ig_exchange_token` short→long-lived swap). If it fails, the connect fails. |
 | `tokenRefresh`        | `OAuthTokenOp`           | Declarative custom refresh strategy for providers without a standard `refresh_token` grant (e.g. Instagram `ig_refresh_token`)                                             |
+| `connectFlow`         | `"redirect" \| "client"` | Default `"redirect"`. `"client"` means the plugin's own UI obtains the authorization code (e.g. Meta Embedded Signup) and completes the flow via `oauth.completeWithCode` |
+| `tokenRequestFormat`  | `"form" \| "json"`       | Default `"form"`. `"json"` sends the token request body as `application/json` for providers that require it                                                                |
 
 ```typescript
 interface OAuthTokenOp {
@@ -302,6 +306,7 @@ interface OAuthTokenOp {
   grantType: string; // value for the grant_type query param
   tokenParam: string; // query-param name carrying the current access token
   includeClientSecret?: boolean; // append client_secret (needed by token exchange)
+  includeClientId?: boolean;     // append client_id (core knows it; the plugin need not read it from env)
 }
 ```
 
@@ -623,6 +628,7 @@ These labels are not the `tools.<name>.label` in the plugin's [i18n bundle](#int
 ```typescript
 productSource.upsert(products: CanonicalProduct[]): Promise<{ upserted: number; errors: number }>
 productSource.delete(externalId: string): Promise<{ removed: boolean }>
+productSource.prune(keepExternalIds: string[]): Promise<{ removed: number }> // catalogue reconciliation after a full sync
 ```
 
 `CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
@@ -669,7 +675,7 @@ Workers call back into core using the injected `HAY_API_URL` + `HAY_API_TOKEN` (
 | `mcp.registerLocal` / `mcp.registerRemote` | `mcp`       | Register MCP server + tool descriptors with core                                                                                                                                                                                                                                        |
 | `products.upsertMany` / `products.delete`  | `products`  | Product catalog sync (e.g. Shopify); core stamps the product `source` from the authenticated plugin id                                                                                                                                                                                  |
 
-> **This table is not exhaustive.** The full router includes additional procedures for media upload (`media.upload`), connection management (`connection.revoke`), channel health reporting (`channel.reportHealth`), email sending domains (`email.sendingDomain`), webhook routing key updates (`webhooks.setRoutingKeys`), persisted plugin state (`state.get/set/delete`), product pruning (`products.prune`), dispute reporting (`disputes.report`), and GDPR erasure/export (`privacy.eraseCustomer`, `privacy.exportCustomer`). See `server/routes/v1/plugin-api/trpc.ts` for the complete surface.
+> **This table is not exhaustive.** The full router includes additional procedures for media upload (`media.upload`), connection management (`connection.revoke`), channel health reporting (`channel.reportHealth`), email sending domains (`email.sendingDomain`), inbound email handling (`email.receivedMessage`, `email.receivedAttachments`), message delivery status (`messages.updateStatus`), credential retrieval (`credentials.get` — pulls declared secrets from core), webhook routing key updates (`webhooks.setRoutingKeys`), persisted plugin state (`state.get/set/delete`), product pruning (`products.prune`), dispute reporting (`disputes.report`), and GDPR erasure/export (`privacy.eraseCustomer`, `privacy.exportCustomer`). See `server/routes/v1/plugin-api/trpc.ts` for the complete surface.
 
 **Inbound message dedupe is core-side**: if `metadata.mid` is set on `messages.receive`, core claims it atomically via Redis SETNX and silently drops duplicates. Channels that don't pass `mid` get no dedupe.
 
@@ -722,6 +728,9 @@ import { Hay } from "@/utils/api";
 | `Hay.plugins.getPluginTranslations.query({ locale })` | `{ locale: string }`   | i18n bundles for the org's **enabled** plugins, falling back to `en`                     |
 | `Hay.plugins.oauth.isAvailable.query({ pluginId })`   | `{ pluginId }`         | `{ available, ... }` — whether OAuth is registered and client credentials are resolvable |
 | `Hay.plugins.oauth.status.query({ pluginId })`        | `{ pluginId }`         | Current OAuth connection status                                                          |
+| `Hay.plugins.connectionStates.query()`                | —                      | Connection state for each enabled plugin                                                 |
+| `Hay.plugins.setupStatus.query({ pluginId })`         | `{ pluginId }`         | Setup checklist progress                                                                 |
+| `Hay.plugins.getUiAssetUrls.query({ pluginId })`      | `{ pluginId }`         | Signed URLs for plugin UI assets                                                         |
 
 ### Mutations
 
@@ -735,6 +744,8 @@ import { Hay } from "@/utils/api";
 | `Hay.plugins.validateAuth.mutate({ pluginId, authState })`  | `{ pluginId, authState: { methodId, credentials } }` | Proxies to the worker's `/validate-auth`                            |
 | `Hay.plugins.oauth.initiate.mutate({ pluginId })`           | `{ pluginId }`                                       | Returns `{ authorizationUrl, state }` to start the flow             |
 | `Hay.plugins.oauth.revoke.mutate({ pluginId })`             | `{ pluginId }`                                       | Revoke the stored connection                                        |
+| `Hay.plugins.oauth.completeWithCode.mutate({ pluginId, code })` | `{ pluginId, code: string }`                     | Complete OAuth with a code from client-side flow (`connectFlow: "client"`) |
+| `Hay.plugins.callUiRoute.mutate({ pluginId, ... })`         | `{ pluginId, method, path, body? }`                  | Call a plugin's UI route                                            |
 
 ### Non-tRPC HTTP endpoints
 

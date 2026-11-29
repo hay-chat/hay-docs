@@ -39,7 +39,7 @@ The `hay-plugin` block in the plugin's `package.json` is the single source of tr
     "displayName": "Instagram",
     "category": "channel",
     "channel": "instagram",
-    "capabilities": ["messages", "customers"],
+    "capabilities": ["messages", "credentials"],
     "env": ["META_APP_ID", "META_APP_SECRET", "META_VERIFY_TOKEN"]
   }
 }
@@ -51,13 +51,13 @@ Field-by-field (interface `HayPluginBlock` in `server/services/plugin-manager.se
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `category`     | `"channel"`                                                                                                                                                                                       |
 | `channel`      | The channel slug (e.g. `"instagram"`, `"chatwoot"`). This is the value stored on `conversation.channel` and on `agent.channels`, and the key core uses to find your plugin for outbound delivery. |
-| `capabilities` | `["messages", "customers"]` — grants the worker's JWT access to the `messages.*` and `customers.*` plugin API procedures.                                                                         |
+| `capabilities` | `["messages", "credentials"]` — grants the worker's JWT access to the `messages.*` plugin API procedures and to pull declared secrets from core via `credentials.get`.                                  |
 | `env`          | Allow-list of host env var names that config fields may fall back to (optional).                                                                                                                  |
 
 **Channel slug rules:**
 
 - One plugin per slug per org. Core resolves the channel with `pluginManagerService.findPluginIdByChannel(organizationId, channel)`, which returns the first enabled plugin instance whose `hay-plugin.channel` matches (sorted alphabetically) — there is no conflict handling, so pick a slug no other plugin uses.
-- `"web"` is reserved for the built-in webchat/dashboard channel; the delivery service explicitly skips it.
+- `"web"` is reserved for the built-in webchat/dashboard channel. The delivery queue skips `web` for bot and product messages (served by WebSocket instead), but enqueues human-agent replies so the delivery service can email the customer when they have left the chat.
 - The plugin API validates `channel` against the regex `/^[a-z0-9][a-z0-9_-]*$/` — must start with a lowercase letter or digit, then lowercase letters, digits, hyphens, and underscores only.
 
 ---

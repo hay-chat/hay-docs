@@ -62,7 +62,7 @@ The SDK itself lives at `packages/plugin-sdk/` — types under `packages/plugin-
    - Plugin ID = `package.json.name`. Display name = `hay-plugin.displayName` or a Title-Cased version of the package name with the `hay-plugin-` prefix stripped (`parseDisplayName`).
    - Build a manifest from the `hay-plugin` block and persist it as the `manifest` jsonb column. The primary `type` comes from `hay-plugin.category`, plus extra types inferred from capabilities (`inferTypeFromCapabilities`: `mcp` → `mcp-connector`, `routes`/`messages` → `channel`, `sources` → `retriever`, `products` → `products`; if nothing matches, the inferred list defaults to `["mcp-connector"]`) and `documentImporter: true` → `document_importer`. The `hay-plugin.env` allow-list is stored on the manifest as `permissions.env`, and `capabilities` is mirrored into `permissions.api`.
    - Load i18n JSON files from the plugin's `i18n/` directory into `manifest.i18n`.
-   - Calculate a checksum combining two SHA-256 hashes — one over the plugin's `.ts`/`.js` source files (excluding `node_modules` and `dist`) and one over the dependency fields in `package.json` — packed via `packPluginChecksum(sourceHash, depsHash)` for change detection.
+   - Calculate a checksum combining two SHA-256 hashes — one over the plugin's `.ts`/`.js` source files (excluding `node_modules` and `dist`) and one over the dependency fields in both `package.json` and `mcp/package.json` (if present) — packed via `packPluginChecksum(sourceHash, depsHash)` for change detection.
    - Upsert into `plugin_registry` via `pluginRegistryRepository.upsertPlugin()` and the in-memory `registry` map.
 3. `loadRegistryFromDatabase()` — merge DB rows into the in-memory map.
 4. `validateExistingPlugins()` — plugins present in the DB but not found on disk are marked `status = "not_found"`.
@@ -78,7 +78,7 @@ interface HayPluginBlock {
   displayName?: string;
   category?: PluginType;        // mcp-connector | channel | retriever | playbook | document_importer | system | products
   entry?: string;               // e.g. "./dist/index.js"
-  capabilities?: string[];      // routes | mcp | auth | config | ui | messages | customers | sources | products | disputes | tickets | privacy | email | webchat
+  capabilities?: string[];      // routes | mcp | auth | config | ui | messages | customers | sources | products | disputes | tickets | privacy | email | webchat | state | credentials
   config?: ...;                 // config schema (usually declared in code instead)
   env?: string[];               // allow-list of host env vars the worker may inherit → manifest.permissions.env
   auth?: ...;
@@ -90,6 +90,8 @@ interface HayPluginBlock {
   network?: object;             // network requirements (e.g. static IP)
   setup?: object;               // setup checklist hints (business types, group, handles)
   marketplaceCategory?: string; // marketplace filter category (e.g. "payments", "security")
+  oauthProviderInstall?: boolean; // the provider's app store can start the install
+  credentials?: unknown;        // secrets core delivers to the worker on request, each bound to a capability
   autoActivate?: boolean;       // legacy (document importers)
   trpcRouter?: string;          // legacy (document importers)
   documentImporter?: boolean;   // legacy (document importers)
@@ -124,10 +126,13 @@ There is no in-process plugin loading and no generic "process manager" service �
 
 5. Environment injection (`buildSDKEnv`):
    - `HAY_ORG_ID`, `HAY_PLUGIN_ID`, `HAY_WORKER_PORT`
-   - `HAY_ORG_CONFIG` — JSON: `{ org: { id }, config: <resolved config> }`
-   - `HAY_ORG_AUTH` — JSON-serialized `AuthState` (decrypted credentials)
+   - `HAY_WORKER_SECRET` — per-worker authentication secret checked by the HTTP server via the `x-hay-worker-secret` header
+   - `HAY_ORG_SETTINGS` — JSON: `{ org: { id }, config: <resolved non-secret config>, authMethodId: string | null }`
    - `HAY_API_URL` + `HAY_API_TOKEN` — a JWT (`generatePluginJWT`) scoped to `{ organizationId, pluginId, scope: "plugin-api", capabilities }`, expiring in 24h, so the worker can call back into core
-   - Host env vars from the plugin's allow-list (`manifest.permissions.env`, i.e. `hay-plugin.env`) — filtered through a deny-pattern list (`SECRET`, `PASSWORD`, `TOKEN`, `/PRIVATE.?KEY/i`, `CREDENTIAL`, `^DB_`, `^DATABASE`, `^REDIS`, `^RABBITMQ`, `^AWS_`, `^OPENAI`, `^ANTHROPIC`, `^LLM_`, `^JWT`, `^SMTP`, `^GITHUB`, `^NPM`, `^PLUGIN_ENCRYPTION`, `^HAY_`, `^ENCRYPTION`, `^INTERNAL_API`, `^VAPID_PRIVATE`, `^STRIPE_SECRET_KEY$`, `^STRIPE_WEBHOOK_SECRET$`, `^RESEND_EVENTS_WEBHOOK_SECRET$`, `^OTEL_`) so secret-looking names are blocked by default. Core plugins use a narrower deny list (`isCoreReservedEnv` only, no `SECRET_ENV_PATTERNS`) since they are trusted code.
+   - `HAY_PUBLIC_URL` — the external-facing URL for webhook/OAuth callbacks
+   - `NODE_OPTIONS` — `--max-old-space-size=1024` to cap worker heap
+   - Credentials are **not** injected as environment variables. They are pulled from core at runtime by the SDK's `CredentialStore` using the worker's `HAY_API_TOKEN`. The old `HAY_ORG_AUTH` variable was removed.
+   - Host env vars are **not** directly injected into the worker environment. The plugin's allow-list (`manifest.permissions.env`, i.e. `hay-plugin.env`) is used only for config field `env:` fallback resolution in `resolveConfigForWorker`. The deny-pattern list (`SECRET`, `PASSWORD`, `TOKEN`, `/PRIVATE.?KEY/i`, `CREDENTIAL`, `^DB_`, `^DATABASE`, `^REDIS`, `^RABBITMQ`, `^AWS_`, `^OPENAI`, `^ANTHROPIC`, `^LLM_`, `^JWT`, `^SMTP`, `^GITHUB`, `^NPM`, `^PLUGIN_ENCRYPTION`, `^HAY_`, `^ENCRYPTION`, `^INTERNAL_API`, `^VAPID_PRIVATE`, `^STRIPE_SECRET_KEY$`, `^STRIPE_WEBHOOK_SECRET$`, `^RESEND_EVENTS_WEBHOOK_SECRET$`, `^RESEND_API_KEY$`, `^OTEL_`) blocks secret-looking names from being resolved as config field defaults. Core plugins use a narrower deny list (`isCoreReservedEnv` only, no `SECRET_ENV_PATTERNS`) since they are trusted code.
 6. Wait for the worker's **`GET /metadata`** endpoint to respond (up to 20 attempts × 500ms) — not `/health`.
 7. Update the `PluginInstance` row: `runtimeState = "ready"`, `running = true`, `processId`, health `"healthy"`. On failure: `runtimeState = "error"` + `lastError`.
 8. Kick off MCP tool discovery in the background (`fetchAndStoreTools` in `server/services/plugin-tools.service.ts`, which caches the worker's `GET /mcp/list-tools` result).
@@ -149,6 +154,8 @@ The SDK runner's HTTP server (`packages/plugin-sdk/runner/http-server.ts`) expos
 | `POST /config-update`                        | Runs `onConfigUpdate`                                                                                                                                                                    |
 | `POST /disable`                              | Runs `onDisable`                                                                                                                                                                         |
 | `POST /cron/:name`                           | Runs a registered cron handler                                                                                                                                                           |
+| `POST /setup/status`                         | Returns the plugin's setup checklist progress                                                                                                                                            |
+| `POST /webchat/gate/:event`                  | Webchat gate handler (e.g. pre-chat forms, bot-protection challenges)                                                                                                                    |
 | `POST /mcp/call-tool`, `GET /mcp/list-tools` | MCP tool invocation / discovery                                                                                                                                                          |
 | _(dynamic)_                                  | Any route the plugin declared via `register.route(method, path, handler)` — mounted verbatim on the Express app (this is how channel plugins expose `/webhook`, `/deliver`, `/escalate`) |
 
@@ -310,7 +317,8 @@ The surface is grouped by capability area (non-exhaustive — check `server/rout
 - **state**: `get`, `set`, `delete` (persisted key/value store per plugin instance)
 - **connection**: `revoke`
 - **channel**: `reportHealth`
-- **email**: `sendingDomain`
+- **credentials**: `get` (pull declared secrets from core)
+- **email**: `sendingDomain`, `receivedMessage` (fetch a received email body/headers), `receivedAttachments` (list attachment download URLs for a received email)
 - **webhooks**: `setRoutingKeys`
 - **privacy**: `eraseCustomer`, `exportCustomer`
 
@@ -320,8 +328,8 @@ The surface is grouped by capability area (non-exhaustive — check `server/rout
 
 **Files**: `server/routes/v1/plugins/index.ts` (router), `server/routes/v1/plugins/plugins.handler.ts` (implementations). All procedures are `authenticatedProcedure`.
 
-- **Queries**: `plugins.getAll`, `plugins.get`, `plugins.getInstances`, `plugins.getUITemplate`, `plugins.getMCPTools`, `plugins.getMenuItems`, `plugins.testConnection`, `plugins.getPluginTranslations`, `plugins.oauth.isAvailable`, `plugins.oauth.status`
-- **Mutations**: `plugins.enable`, `plugins.disable`, `plugins.restart`, `plugins.configure`, `plugins.refreshMCPTools`, `plugins.validateAuth`, `plugins.oauth.initiate`, `plugins.oauth.revoke`
+- **Queries**: `plugins.getAll`, `plugins.get`, `plugins.getInstances`, `plugins.getUITemplate`, `plugins.getMCPTools`, `plugins.getMenuItems`, `plugins.testConnection`, `plugins.getPluginTranslations`, `plugins.connectionStates`, `plugins.setupStatus`, `plugins.getUiAssetUrls`, `plugins.oauth.isAvailable`, `plugins.oauth.status`
+- **Mutations**: `plugins.enable`, `plugins.disable`, `plugins.restart`, `plugins.configure`, `plugins.refreshMCPTools`, `plugins.validateAuth`, `plugins.callUiRoute`, `plugins.oauth.initiate`, `plugins.oauth.revoke`, `plugins.oauth.completeWithCode`
 
 There is **no** generic `plugins.invokeTool` mutation — MCP tool invocation happens inside the orchestrator via the worker's `POST /mcp/call-tool`.
 
@@ -343,7 +351,7 @@ Things a contributor should know exist (or don't) before building on them:
 - **`onEnable` is dead code** — typed in the SDK but invoked by neither the runner nor core.
 - **Document importers bypass the worker model.** Plugins with `autoActivate: true` + `trpcRouter` (e.g. `plugins/core/atlassian`) load a tRPC router in-process at boot via `server/services/plugin-router-registry.service.ts`, coupled to `@server/*` internals. This is the legacy special case, not the pattern to extend.
 - **`onConfigUpdate` is also uncalled** — the runner exposes `POST /config-update`, but core applies config changes by restarting the worker (see the hooks table).
-- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email`) instead of being an SDK export.
+- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email`, `whatsapp`, `messenger`) instead of being an SDK export.
 - **Webhook signature format** supports `sha256-hmac`, `sha256-hmac-base64`, and `svix` (Standard Webhooks / Svix scheme) in `WebhookRoutingDescriptor`.
 - **Pool eviction is LRU, not queued** — when a plugin's pool is full, `makeRoomInPool` stops the least recently active worker to free a slot. There is no queuing mechanism.
 - The `plugin_instances.status` column is legacy; `runtimeState` is the field the runner actually maintains.

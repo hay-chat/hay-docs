@@ -46,7 +46,8 @@ Your assistant is the AI that answers your customers. Hay has one per organizati
    - **Description:** an internal note
    - **Instructions:** the assistant's general behavior, in the rich text editor (how to greet customers, what topics to avoid, when to escalate)
    - **Initial Greeting Message** _(optional)_**:** the first message customers see
-   - **Tone:** Professional, Casual or Enthusiastic
+   - **Tone:** choose a preset (Professional, Casual or Enthusiastic) or write your own in the text field below
+   - **Things to Avoid** _(optional)_**:** topics or language the assistant should steer clear of
 
 3. Click **Save Changes**
 
@@ -63,7 +64,7 @@ Teach your assistant by adding your existing support materials.
    - **Write Document** - create a document from scratch
    - **Import Document** - upload files (PDF, TXT, MD, DOC, DOCX, PPT, PPTX, HTML, JSON, CSV) or import from a website
 
-3. When importing from a website, choose **Import from Website**, enter the URL, click **Discover Pages**, pick the pages you want and finish the import
+3. When importing from a website, choose **Import from Website**, enter the URL, click **Connect website**, and Hay will crawl and import pages automatically. You can track progress on the source detail page that opens
 4. Wait a few seconds while Hay processes and learns from your documents
 
 **What makes good training material?**
@@ -81,7 +82,7 @@ Teach your assistant by adding your existing support materials.
 Playbooks are step-by-step instructions for handling specific situations.
 
 1. Go to **Playbooks** in the sidebar (under **Knowledge**)
-2. Click **Generate Playbook** (the AI wizard), **From template**, or the **+** button to write one yourself
+2. Click the **+** button to write one yourself, choose **From template** for a ready-made starting point, or use **Generate Playbook** (the AI wizard)
 3. Set up the basics:
 
    - **Title:** "Welcome New Customers"

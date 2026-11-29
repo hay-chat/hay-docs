@@ -193,7 +193,7 @@ Lifecycle:
 - **Close with message** — at the close threshold.
 - **Silent close** — at 2× the threshold; empty conversations older than 2× are deleted outright.
 
-Closures set `status: "resolved"` for satisfied closes or `status: "unresolved"` for unsatisfied/abandoned closes, fire the `conversation.resolved` hook, and trigger title generation (prompt `conversation/title-generation`, first 10 public messages, 255-char cap).
+Inactivity timeout closures provisionally set `status: "resolved"` (with `resolved: false` in `resolution_metadata`); the close-classification scheduled job (`close-classification`) later reclassifies to `"unresolved"` when appropriate. Intent-based closures detected during the inactivity check set `"resolved"` for `close_satisfied` or `"unresolved"` for `close_unsatisfied` immediately. All closures fire the `conversation.resolved` hook and trigger title generation (prompt `conversation/title-generation`, first 10 public messages, 255-char cap).
 
 ## Extending the Orchestrator
 

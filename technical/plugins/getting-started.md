@@ -101,7 +101,7 @@ Key points:
 - **`name`** is the plugin ID used everywhere (API calls, worker routing, UI asset paths). The convention is `hay-plugin-<name>` for integrations and `hay-channel-<name>-<provider>` for channels.
 - **`hay-plugin`** is what makes this directory a plugin — the discovery loop in `server/services/plugin-manager.service.ts` skips any directory without it.
 - **`category`** must be one of `integration | channel | tool | analytics | products`.
-- **`capabilities`** are declarative: `mcp | auth | config | ui | routes | cron | products | disputes | tickets | privacy | email | webchat` (channels additionally use `messages`, `customers`, `sources`). They drive marketplace classification and the scope of the JWT the worker uses to call back into core.
+- **`capabilities`** are declarative: `mcp | auth | config | ui | routes | cron | products | disputes | tickets | privacy | email | webchat | state | credentials` (channels additionally use `messages`, `customers`, `sources`). They drive marketplace classification and the scope of the JWT the worker uses to call back into core.
 - **`env`** is an allow-list of host environment variable names that config fields may fall back to. Leave it empty unless self-hosters need to set credentials via `process.env`.
 - **`"type": "module"`** is required — the loader dynamically `import()`s the entry.
 - The SDK dependency path is `file:../../../packages/plugin-sdk` (note the `packages/` segment).
@@ -441,7 +441,7 @@ Core caches the tool list from the worker's `GET /mcp/list-tools`; the dashboard
 ```
 core server
   └─ spawns per (org, plugin):  node packages/plugin-sdk/dist/runner/index.js
-       ├─ env: HAY_ORG_CONFIG, HAY_ORG_AUTH   (your config + credentials)
+       ├─ env: HAY_ORG_SETTINGS               (non-secret org config); secrets pulled from core at runtime via HAY_API_TOKEN
        ├─ env: HAY_API_URL, HAY_API_TOKEN     (scoped JWT to call back into core)
        ├─ HTTP: /health /metadata /validate-auth /on-connected /config-update /disable /cron/:name /setup/status /webchat/gate/:event /mcp/*  ← core calls these
        └─ your onStart → spawns mcp/index.js over stdio

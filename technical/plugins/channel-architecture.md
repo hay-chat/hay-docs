@@ -38,7 +38,7 @@ There is no `manifest.json`. All metadata lives in the plugin's `package.json` u
     "displayName": "Instagram",
     "category": "channel",
     "channel": "instagram",
-    "capabilities": ["messages", "customers"],
+    "capabilities": ["messages", "credentials"],
     "env": ["META_APP_ID", "META_APP_SECRET", "META_VERIFY_TOKEN"]
   }
 }
@@ -49,14 +49,14 @@ _(verbatim from `plugins/core/instagram/package.json`)_
 The load-bearing fields:
 
 - **`category: "channel"`** — classifies the plugin in the marketplace.
-- **`channel: "<slug>"`** — the channel slug (e.g. `"instagram"`). This is the join key for outbound delivery: `Conversation.channel` is a free-form string, and core resolves which plugin owns a channel via `pluginManagerService.findPluginIdByChannel(organizationId, channel)`, which matches this field per org.
-- **`capabilities: ["messages", "customers"]`** — scopes the worker's Plugin API JWT so it may call `messages.*` and `customers.*` procedures.
+- **`channel: "<slug>"`** — the channel slug (e.g. `"instagram"`). This is the join key for outbound delivery: `Conversation.channel` is a `varchar(64)` validated at API boundaries with `^[a-z0-9][a-z0-9_-]*$`, and core resolves which plugin owns a channel via `pluginManagerService.findPluginIdByChannel(organizationId, channel)`, which matches this field per org.
+- **`capabilities: ["messages", "credentials"]`** — scopes the worker's Plugin API JWT so it may call `messages.*` procedures and pull declared secrets from core via `credentials.get`.
 
 The entry module registers Express-style routes on the worker in `onInitialize`:
 
 ```typescript
 // plugins/core/instagram/src/index.ts
-register.route("POST", "/webhook", async (req, res) => {
+register.route("POST", "/webhook", { public: true }, async (req, res) => {
   /* inbound */
 });
 register.route("POST", "/deliver", async (req, res) => {
@@ -143,6 +143,14 @@ register.webhookRouting({
     itemsPath: "entry", // dot-path to the array of items
     keyPath: "id", // dot-path within each item to the routing key
   },
+  dedupe: {
+    source: "raw-body",
+    windowSeconds: 24 * 60 * 60, // 24h raw-body dedup at the routing layer
+  },
+  deauthorization: {
+    // Meta's signed-request callback for data deletion / deauthorization
+    // (see Meta's App Review requirements)
+  },
 });
 ```
 
@@ -228,7 +236,7 @@ Server side: `server/routes/v1/plugin-api/trpc.ts`, procedure `messages.receive`
 Processing steps, in order:
 
 1. **Customer** — look up by `external_id` within the org (`customerRepository.findByExternalId`). Create if missing, storing channel data under `external_metadata[channel]`; on subsequent messages, backfill `name`/`phone`/`email` if empty and merge the latest metadata. The `from` value is a channel-scoped identity and lives in `external_id` — never in the phone field (a real phone number only lands in `phone` if the channel passes `metadata.phone`).
-2. **Conversation** — `findActiveByCustomerAndChannel(customerId, channel, orgId)`; create a new `open` conversation if none is active. If the plugin passed `externalConversationId`, it is stored under `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
+2. **Conversation** — `findActiveByCustomerAndChannel(customer, identity, channel, organizationId)` (where `customer` is `{ id, external_id }` and `identity` is the channel-scoped external id); create a new `open` conversation if none is active. If the plugin passed `externalConversationId`, it is stored under `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
 3. **Dedupe** — if `metadata.mid` is set, core claims the key `dedupe:msg:<orgId>:<channel>:<mid>` atomically via Redis `SETNX` with a 24h TTL. Duplicates return `{ processed: false, deduped: true }` without creating a message. Redis being down fails open (at-least-once beats dropping). **Channels that don't pass `mid` get no dedupe at all** — of the shipped plugins, both Instagram and WhatsApp pass `mid` (the wamid) and get dedupe. Chatwoot passes `chatwootMessageId` in metadata but not under the `mid` key core checks, so it has no dedupe.
 4. **Message** — added as `MessageType.CUSTOMER`, or `MessageType.HUMAN_AGENT` when `senderType === "human_agent"` (e.g. a Chatwoot agent replied on the provider side). Human-agent messages are tagged `metadata.externalOrigin: true` so outbound delivery never echoes them back to the same channel, and the conversation is flipped to `human-took-over` so the orchestrator stops responding.
 
@@ -321,7 +329,7 @@ Channel plugins call back into core via the Plugin API (`server/routes/v1/plugin
 | `customers.get` / `customers.findByExternalId` / `customers.upsert` | `customers` | Customer lookup and enrichment                                                                                |
 | `sources.register`                                                  | `sources`   | **Stub** — accepts input and returns `{ success: true }`, but persistence is a TODO in the code               |
 
-_(The router also exposes `mcp.registerLocal`, `mcp.registerRemote`, `products.upsertMany`, and `products.delete` for non-channel capabilities.)_
+_(The table above shows the channel-relevant subset. The router also exposes many non-channel procedures: `messages.updateStatus`, `media.upload`, `connection.revoke`, `channel.reportHealth`, `email.sendingDomain`, `email.receivedMessage`, `email.receivedAttachments`, `credentials.get`, `webhooks.setRoutingKeys`, `state.get/set/delete`, `products.upsertMany/delete/prune`, `disputes.report`, `privacy.eraseCustomer/exportCustomer`, `mcp.registerLocal`, `mcp.registerRemote`.)_
 
 Note the router self-describes as a "simplified initial implementation" — full conversation management is planned for a later phase.
 
@@ -364,7 +372,7 @@ One subtlety worth copying: `onStart` does **not** re-run on reconnect, so Insta
 
 ## Building a New Channel Plugin — Checklist
 
-1. `package.json`: `category: "channel"`, `channel: "<slug>"`, `capabilities: ["messages", "customers"]`.
+1. `package.json`: `category: "channel"`, `channel: "<slug>"`, `capabilities: ["messages", "credentials"]`.
 2. `onInitialize`: `register.config` + `register.auth.*`; `register.route("POST", "/webhook", …)` and `register.route("POST", "/deliver", …)`.
 3. If the provider uses one shared webhook URL with no tenant identifier: `register.webhookRouting(...)` + return routing keys from `onConnected`. Otherwise, verify per-instance signatures yourself using the raw bytes from `req.rawBody` / `x-original-url` (see `plugins/core/chatwoot` for the reference implementation: HMAC-SHA256 with `timingSafeEqual` and a replay window — note that Chatwoot's own inbound route is registered at `/messages`, not `/webhook`, matching Chatwoot's "Agent Bot" terminology; `/webhook` is only a convention other plugins are free to deviate from, so follow Chatwoot for the signature-verification pattern, not the route name).
 4. Inbound: filter echoes and out-of-scope events, then call `messages.receive` with a channel-scoped `from` and — **always** — the provider message ID in `metadata.mid` so core can dedupe redeliveries.
