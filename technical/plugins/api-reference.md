@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: md
 layout: docs.njk
 title: API Reference
 description: Complete reference for the Hay plugin SDK and plugin API endpoints
