@@ -138,6 +138,21 @@ When you're done:
   - **Return to Queue** - The conversation is placed back in the queue for another team member to pick up
 - Click **Close Conversation** (a separate button) to mark the conversation as closed
 
+## Conversations in Other Languages
+
+Translation is off until you ask for it, so Hay only spends AI tokens on it when you need it.
+
+When you open a conversation whose customer writes in a language other than your dashboard language, a bar above the messages says so (for example, *This conversation is in Dutch*):
+
+- Click **Translate into English** (your dashboard language) to translate this conversation only. The customer's messages, the AI's replies and the title are shown in your language, with **Show original** on each message. If you take over, your replies are translated into the customer's language before they are sent.
+- Click **Dismiss** to leave it as it is.
+
+After you translate a conversation, Hay asks whether to **translate automatically**. Pick a language and click **Turn on** to translate every conversation that isn't in that language. Click **Not now** and Hay stops asking for the rest of your session.
+
+You can change or turn off automatic translation any time in **Settings → Profile → Language**, under **Translate conversations into**. Each team member has their own setting.
+
+While you reply in a translated conversation, the message box shows **Your reply will be sent in …**. Use **Change** to send in another language, or **Send without translating** to send exactly what you typed.
+
 ## Supervision Mode
 
 Want to review AI responses before they reach customers? Use **Test Mode** (also called Require approval for AI messages).
