@@ -32,9 +32,9 @@ This guide covers how the pieces fit together and where to make changes. For cod
 | `server/services/rabbitmq.service.ts`                                       | amqplib wrapper: reconnect, publish, consume                                        |
 | `server/services/scheduled-jobs.registry.ts`                                | Sweep, inactivity check, stale-message recovery jobs                                |
 | `server/services/core/tool-execution.service.ts`                            | Executes planner tool calls                                                         |
-| `server/services/core/action-claim-guardrail.service.ts`                    | Stage 0 guardrail: action-claim vs. tool-call consistency                           |
-| `server/services/core/company-interest-guardrail.service.ts`                | Stage 1 guardrail: company interest                                                 |
-| `server/services/core/confidence-guardrail.service.ts`                      | Stage 2 guardrail: fact grounding                                                   |
+| `server/services/core/action-claim-guardrail.service.ts`                    | Stage 1 guardrail: action-claim vs. tool-call consistency                           |
+| `server/services/core/company-interest-guardrail.service.ts`                | Stage 2 guardrail: company interest                                                 |
+| `server/services/core/confidence-guardrail.service.ts`                      | Stage 3 guardrail: fact grounding                                                   |
 | `server/prompts/en/{perception,retrieval,execution,conversation,playbook,knowledge,insights,simulation}/` | All LLM prompt templates (also `pt/`, `es/`)                                        |
 
 ## End-to-End Flow
@@ -161,23 +161,23 @@ Caps: `MAX_ITERATIONS = 15`, `MAX_EMPTY_RETRIES = 3` (after which a canned fallb
 
 Applied by `ExecutionLayer.applyConfidenceGuardrails()` **only to `RESPOND` steps**:
 
-The stages decide in the order below, but their LLM calls overlap: unless the reply is exempt (greeting or goodbye without factual specifics), the Stage 1 company-interest check and the Stage 2 grounding check start together with Stage 0, and Stage 2's grounding and certainty calls run in parallel. If an earlier stage stops the reply, the early results are dropped; if the link check rewrites it, Stages 1 and 2 run again on the text that is sent.
+The stages decide in the order below, but their LLM calls overlap: unless the reply is exempt (greeting or goodbye without factual specifics), the Stage 2 company-interest check and the Stage 3 grounding check start together with Stage 1, and Stage 3's grounding and certainty calls run in parallel. If an earlier stage stops the reply, the early results are dropped; if the link check rewrites it, Stages 2 and 3 run again on the text that is sent.
 
 0. **Action-claim consistency** (`action-claim-guardrail.service.ts`, prompt `execution/action-claim-check`) — runs first, _before_ the intent exemption, so a false "I've cancelled it, glad I could help!" on a closing turn is still caught. An LLM extracts state-changing action claims from the drafted response and checks them against the turn's tool ledger (failed calls don't back a claim). On violation the planner gets one corrective re-plan with explicit feedback (`maxRetries: 1` per turn); if the retry still can't back its claim, the result becomes a `HANDOFF` (or the fallback message when `escalateOnFailure` is off). Defaults in `DEFAULT_ACTION_CLAIM_GUARDRAIL_CONFIG` (`server/types/organization-settings.types.ts`): `{ enabled: true, maxRetries: 1, escalateOnFailure: true }`, org-overridable via `settings.actionClaimGuardrail`.
 
-Between Stage 0 and Stages 1–2, two lightweight guardrails run:
+Between Stage 1 and Stages 2–3, two lightweight guardrails run:
 
-- **Link guardrail** (`link-guardrail.service.ts`) — validates URLs in the drafted response; rewrites or removes broken links. If the text changes, Stages 1–2 re-run on the rewritten version.
+- **Link guardrail** (`link-guardrail.service.ts`) — validates URLs in the drafted response; rewrites or removes broken links. If the text changes, Stages 2–3 re-run on the rewritten version.
 - **Date guardrail** (`date-guardrail.service.ts`) — checks date references in the response against known facts; flags or corrects implausible dates.
 
-Stages 1–2 are skipped for `GREET` / `CLOSE_SATISFIED` / `CLOSE_UNSATISFIED` intents (but only when the reply has no factual specifics — numbers, amounts, or links trigger the stages even on exempt intents):
+Stages 2–3 are skipped for `GREET` / `CLOSE_SATISFIED` / `CLOSE_UNSATISFIED` intents (but only when the reply has no factual specifics — numbers, amounts, or links trigger the stages even on exempt intents):
 
-1. **Company interest** (`company-interest-guardrail.service.ts`) — an LLM assesses the drafted response and returns `{ violationType, severity, requiresFactCheck }`. Critical severity blocks the response — but first the planner gets one corrective re-plan carrying the reviewer's reasoning (`maxRetries: 1` per turn, same philosophy as Stage 0); only if that fails does it become a `HANDOFF` with a fallback message, the original text preserved in metadata.
-2. **Fact grounding** (`confidence-guardrail.service.ts`) — runs only when Stage 1 sets `requiresFactCheck`. Weighted score = grounding 0.6 + retrieval 0.3 + certainty 0.1; default tiers `high ≥ 0.8`, `medium ≥ 0.5`, `low < 0.5` (org-overridable via organization settings, merged by `mergeConfig`). Recent successful tool results (last 3 non-error `TOOL` messages) **and the active playbook's rendered instructions** count as authoritative synthetic documents (similarity 0.95) — without the latter, playbook-driven policy statements would be flagged as ungrounded. Medium tier triggers one `performRecheck()` with relaxed retrieval (threshold 0.3, up to 10 docs), kept only if the score improves. Low tier converts to `HANDOFF` (if `enableEscalation`) or a fallback message.
+1. **Company interest** (`company-interest-guardrail.service.ts`) — an LLM assesses the drafted response and returns `{ violationType, severity, requiresFactCheck }`. Critical severity blocks the response — but first the planner gets one corrective re-plan carrying the reviewer's reasoning (`maxRetries: 1` per turn, same philosophy as Stage 1); only if that fails does it become a `HANDOFF` with a fallback message, the original text preserved in metadata.
+2. **Fact grounding** (`confidence-guardrail.service.ts`) — runs only when Stage 2 sets `requiresFactCheck`. Weighted score = grounding 0.6 + retrieval 0.3 + certainty 0.1; default tiers `high ≥ 0.8`, `medium ≥ 0.5`, `low < 0.5` (org-overridable via organization settings, merged by `mergeConfig`). Recent successful tool results (last 3 non-error `TOOL` messages) **and the active playbook's rendered instructions** count as authoritative synthetic documents (similarity 0.95) — without the latter, playbook-driven policy statements would be flagged as ungrounded. Medium tier triggers one `performRecheck()` with relaxed retrieval (threshold 0.3, up to 10 docs), kept only if the score improves. Low tier converts to `HANDOFF` (if `enableEscalation`) or a fallback message.
 
 Fallback messages are no longer only canned: `composeContextualFallbackMessage()` asks an LLM (prompt `execution/contextual-fallback`, tier `"medium"`) to acknowledge the customer's actual request from the last few customer-visible messages — deliberately _without_ seeing the blocked response, so unverified claims can't leak through — and falls back to the static configured message on error.
 
-All Stage 1/2 outcomes are appended to `orchestration_status.guardrailLog` (plus a legacy `confidenceLog`) by `saveConfidenceLog()` in `run.ts`; Stage 0 results ride on message metadata (`actionClaim`, `actionClaimRetryAttempted`). The full guardrail design is documented in [`docs/technical/guardrails.md`](/docs/technical/guardrails/).
+All Stage 2/3 outcomes are appended to `orchestration_status.guardrailLog` (plus a legacy `confidenceLog`) by `saveConfidenceLog()` in `run.ts`; Stage 1 results ride on message metadata (`actionClaim`, `actionClaimRetryAttempted`). The full guardrail design is documented in [`docs/technical/guardrails.md`](/docs/technical/guardrails/).
 
 ## Inactivity Lifecycle
 
@@ -202,13 +202,13 @@ Inactivity closures provisionally set `status: "resolved"` (with `resolved: fals
 - **New processing trigger** — add it to `OrchestratorTrigger` and call `orchestratorQueueService.enqueue()` from wherever the event originates. Never call `runConversation()` directly from request handlers; go through the queue so locking, retries, and the sweep apply.
 - **New always-available tool** — register it in the core tool registry (`server/services/core/core-tools`); it will be merged into the planner's tool list and exempted from the `enabled_tools` gate automatically. A tool that only works in some conversations sets `isAvailable(conversation)`, and the planner is offered it only there: `add_to_cart` and `go_to_checkout` (`core-tools/store-cart.ts`) are offered only while the shopper's widget is connected from the store's own site, and run in the shopper's browser.
 - **New early-exit condition** — if it should not be retried, add its error message to `isNonRetryableError()` in `orchestrator.worker.ts`.
-- **New guardrail stage** — follow the Stage 0 pattern: a service with `getDefaultConfig()`/`mergeConfig()`, a per-turn retry budget in `turnGuardrailState`, and corrective `plannerFeedback` before escalating.
+- **New guardrail stage** — follow the Stage 1 pattern: a service with `getDefaultConfig()`/`mergeConfig()`, a per-turn retry budget in `turnGuardrailState`, and corrective `plannerFeedback` before escalating.
 
 Follow the layering rules in [`server/orchestrator/ARCHITECTURE.md`](https://github.com/hay-chat/hay-core/blob/master/server/orchestrator/ARCHITECTURE.md): DB access through repositories, entity state changes through entity methods, business logic in the layers.
 
 ## Testing and Debugging
 
 - Orchestrator tests live in `server/tests/orchestrator/` (Jest): `cd server && npm test`. Good entry points: `playbook-gating.test.ts`, `execution-action-claim.test.ts`, `execution-company-interest-retry.test.ts`, `execution-confidence-context.test.ts`, `execution-knowledge.test.ts`.
-- Set `LOG_LEVEL=debug` and filter with `DEBUG_MODULES="perception,retrieval,execution"` — the layers log under those module names; the pipeline logs under `orchestrator-run`, the consumer under `orchestrator-worker`, the queue under `orchestrator-queue`, Stage 0 under `action-claim-guardrail`.
+- Set `LOG_LEVEL=debug` and filter with `DEBUG_MODULES="perception,retrieval,execution"` — the layers log under those module names; the pipeline logs under `orchestrator-run`, the consumer under `orchestrator-worker`, the queue under `orchestrator-queue`, Stage 1 under `action-claim-guardrail`.
 - Every log line is a child logger carrying `organizationId` and `conversationId`, so you can trace a single conversation across layers.
 - Stuck conversations are visible in the DB: `is_stuck`, `stuck_reason`, `processing_error_count`, `last_processing_error`. Terminally failed queue messages sit in `orchestrator.process.dead` with the error attached.

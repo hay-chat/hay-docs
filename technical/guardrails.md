@@ -13,13 +13,13 @@ navOrder: 2
 
 Hay runs every AI `RESPOND` step through a multi-stage guardrail pipeline before delivery:
 
-- **Stage 0 — Action-Claim Consistency**: blocks responses that claim a state-changing action was performed when no tool call backs it this turn.
+- **Stage 1 — Action-Claim Consistency**: blocks responses that claim a state-changing action was performed when no tool call backs it this turn.
 - **Link Guardrail**: checks that URLs in the response are real and reachable; rewrites or removes broken links.
 - **Date Guardrail**: checks that dates and deadlines in the response are plausible and consistent.
-- **Stage 1 — Company Interest Protection**: blocks responses that harm company interests (off-topic, competitor info, fabrications).
-- **Stage 2 — Fact Grounding**: verifies company-specific claims against retrieved documents, tool results, and the active playbook.
+- **Stage 2 — Company Interest Protection**: blocks responses that harm company interests (off-topic, competitor info, fabrications).
+- **Stage 3 — Fact Grounding**: verifies company-specific claims against retrieved documents, tool results, and the active playbook.
 
-The pipeline lives in `applyConfidenceGuardrails()` in `/server/orchestrator/execution.layer.ts`. Stage 0 and the link/date guardrails run first — even for conversational intents — while Stages 1 and 2 are skipped when the customer's last message has an exempt intent (`GREET`, `CLOSE_SATISFIED`, `CLOSE_UNSATISFIED`) **and** the AI reply contains no factual specifics (numbers, amounts, links). If the reply does contain factual specifics, Stages 1 and 2 still run regardless of intent, so a false "I've cancelled it, glad I could help!" on a closing message is still caught.
+The pipeline lives in `applyConfidenceGuardrails()` in `/server/orchestrator/execution.layer.ts`. Stage 1 and the link/date guardrails run first — even for conversational intents — while Stages 2 and 3 are skipped when the customer's last message has an exempt intent (`GREET`, `CLOSE_SATISFIED`, `CLOSE_UNSATISFIED`) **and** the AI reply contains no factual specifics (numbers, amounts, links). If the reply does contain factual specifics, Stages 2 and 3 still run regardless of intent, so a false "I've cancelled it, glad I could help!" on a closing message is still caught.
 
 ## Architecture
 
@@ -29,7 +29,7 @@ flowchart TD
 
   A --> Z
 
-  subgraph Z["fa:fa-list-check  Stage 0: Action-Claim Consistency"]
+  subgraph Z["fa:fa-list-check  Stage 1: Action-Claim Consistency"]
     direction TB
     Z1["Does the response claim an action not backed by a successful tool call this turn?"]
   end
@@ -43,7 +43,7 @@ flowchart TD
   INT -->|"Yes"| DEL0["fa:fa-paper-plane Deliver"]
   INT -->|"No"| B
 
-  subgraph B["fa:fa-shield-halved  Stage 1: Interest Protection"]
+  subgraph B["fa:fa-shield-halved  Stage 2: Interest Protection"]
     direction TB
     B1["Does this response harm company interests?"]
   end
@@ -52,7 +52,7 @@ flowchart TD
   RETRY1 -->|"still blocked"| ESC["fa:fa-user Escalate to Human"]
   B -->|"fa:fa-check PASS"| D
 
-  subgraph D["fa:fa-magnifying-glass  Stage 2 · Fact Grounding"]
+  subgraph D["fa:fa-magnifying-glass  Stage 3 · Fact Grounding"]
     direction TB
     D1["Are company-specific claims grounded in documents, tool results, or the active playbook?"]
     D2["Grounding 60% · Retrieval 30% · Certainty 10%"]
@@ -77,7 +77,7 @@ flowchart TD
   style INT fill:#fff,stroke:#568aff,color:#0a155c
 ```
 
-## Stage 0: Action-Claim Consistency
+## Stage 1: Action-Claim Consistency
 
 ### Purpose
 
@@ -108,9 +108,9 @@ A **failed** tool call does not back a success claim.
 
 ### Failure Mode
 
-Stage 0 uses a **conditional fail mode**: when tools were called this turn or the reply is write-adjacent (contains amounts, links, or state-changing verbs), it **fails closed** on evaluation error — returning a blocking assessment to prevent false action claims from reaching the customer. For benign replies with no tool calls in the turn, it **fails open** — returning a passing assessment to avoid blocking conversations on guardrail outages.
+Stage 1 uses a **conditional fail mode**: when tools were called this turn or the reply is write-adjacent (contains amounts, links, or state-changing verbs), it **fails closed** on evaluation error — returning a blocking assessment to prevent false action claims from reaching the customer. For benign replies with no tool calls in the turn, it **fails open** — returning a passing assessment to avoid blocking conversations on guardrail outages.
 
-## Stage 1: Company Interest Protection
+## Stage 2: Company Interest Protection
 
 ### Purpose
 
@@ -152,7 +152,7 @@ Each violation carries a `severity` (`critical` | `moderate` | `low` | `none`). 
 - **Clarifications** — the AI explaining its own terminology or questions (`allowClarifications`, default true).
 - **Tool results** — responses presenting real data from tool calls. The evaluation context includes `hasToolResults` (any successful tool message in the last 3) and `hasRetrievedDocuments`. Failed tool messages are filtered out of the history the judge sees, so a successful retry is not "contradicted" by its own earlier failed attempt.
 - **General conversation** — greetings, acknowledgments, offers to help.
-- **Company claims** — pass Stage 1 but set `requiresFactCheck: true`, sending the response to Stage 2.
+- **Company claims** — pass Stage 2 but set `requiresFactCheck: true`, sending the response to Stage 3.
 
 ### On Block
 
@@ -161,13 +161,13 @@ Each violation carries a `severity` (`critical` | `moderate` | `low` | `none`). 
 
 ### Failure Mode
 
-Stage 1 uses a **conditional fail mode**: for write-adjacent replies (amounts, links, state-changing verbs), it **fails closed** — blocking the response. For non-write-adjacent replies, it **fails open** — allowing the response but forcing `requiresFactCheck: true` so Stage 2 still checks the claims.
+Stage 2 uses a **conditional fail mode**: for write-adjacent replies (amounts, links, state-changing verbs), it **fails closed** — blocking the response. For non-write-adjacent replies, it **fails open** — allowing the response but forcing `requiresFactCheck: true` so Stage 3 still checks the claims.
 
-## Stage 2: Fact Grounding
+## Stage 3: Fact Grounding
 
 ### Purpose
 
-Stage 2 now runs on **every** non-exempt reply that passes Stage 1. When `requiresFactCheck` is set by Stage 1, it performs a full assessment (grounding + retrieval + certainty). When the reply was not flagged, it runs a **grounding-only** check: if the grounding score is high enough, it passes silently; if low, it falls into the full assessment → recheck → escalation path. Implemented by `ConfidenceGuardrailService` (`assessConfidence()`).
+Stage 3 now runs on **every** non-exempt reply that passes Stage 2. When `requiresFactCheck` is set by Stage 2, it performs a full assessment (grounding + retrieval + certainty). When the reply was not flagged, it runs a **grounding-only** check: if the grounding score is high enough, it passes silently; if low, it falls into the full assessment → recheck → escalation path. Implemented by `ConfidenceGuardrailService` (`assessConfidence()`).
 
 ### Grounding Sources
 
@@ -232,16 +232,16 @@ Guardrail config lives in the organization `settings` JSONB (`OrganizationSettin
 
 ```typescript
 {
-  "companyDomain": "e-commerce", // Optional: helps Stage 1 understand context
+  "companyDomain": "e-commerce", // Optional: helps Stage 2 understand context
 
-  // Stage 0: Action-Claim Consistency
+  // Stage 1: Action-Claim Consistency
   "actionClaimGuardrail": {
     "enabled": true,
     "maxRetries": 1,             // Corrective re-plans per turn before escalating
     "escalateOnFailure": true    // HANDOFF vs fallback message when retries exhausted
   },
 
-  // Stage 1: Company Interest Protection
+  // Stage 2: Company Interest Protection
   "companyInterestGuardrail": {
     "enabled": true,
     "blockOffTopic": true,
@@ -251,7 +251,7 @@ Guardrail config lives in the organization `settings` JSONB (`OrganizationSettin
     // The service default also includes maxRetries: 1 (corrective re-plans per turn)
   },
 
-  // Stage 2: Fact Grounding
+  // Stage 3: Fact Grounding
   "confidenceGuardrail": {
     "highThreshold": 0.8,
     "mediumThreshold": 0.5,
@@ -270,11 +270,11 @@ All guardrail LLM evaluations run on the `medium` model tier with temperature 0.
 
 ## Message Metadata
 
-Bot responses that went through Stages 1/2 include guardrail information in message metadata (built in `/server/orchestrator/run.ts`):
+Bot responses that went through Stages 2/3 include guardrail information in message metadata (built in `/server/orchestrator/run.ts`):
 
 ```typescript
 {
-  // Stage 1: Company Interest
+  // Stage 2: Company Interest
   companyInterest: {
     passed: true,
     violationType: "none",
@@ -285,7 +285,7 @@ Bot responses that went through Stages 1/2 include guardrail information in mess
     retryAttempted: false
   },
 
-  // Stage 2: Fact Grounding (if it ran)
+  // Stage 3: Fact Grounding (if it ran)
   confidence: 0.85,
   confidenceTier: "high",
   confidenceBreakdown: {
@@ -303,11 +303,11 @@ Bot responses that went through Stages 1/2 include guardrail information in mess
 }
 ```
 
-Stage 0 assessments are persisted in message metadata as `actionClaim` (the assessment object with `passed` and `claimedActions`) and `actionClaimRetryAttempted` (boolean). On escalation, the handoff fields also include `claimedActions` and `toolsCalledThisTurn`.
+Stage 1 assessments are persisted in message metadata as `actionClaim` (the assessment object with `passed` and `claimedActions`) and `actionClaimRetryAttempted` (boolean). On escalation, the handoff fields also include `claimedActions` and `toolsCalledThisTurn`.
 
 ## Orchestration Logs
 
-`saveConfidenceLog()` in `run.ts` appends a `GuardrailLogEntry` to the conversation's `orchestration_status.guardrailLog` whenever Stage 1 or Stage 2 ran:
+`saveConfidenceLog()` in `run.ts` appends a `GuardrailLogEntry` to the conversation's `orchestration_status.guardrailLog` whenever Stage 2 or Stage 3 ran:
 
 ```typescript
 {
@@ -336,41 +336,41 @@ Stage 0 assessments are persisted in message metadata as `actionClaim` (the asse
 }
 ```
 
-A legacy `confidenceLog` array is also maintained for backward compatibility whenever Stage 2 runs.
+A legacy `confidenceLog` array is also maintained for backward compatibility whenever Stage 3 runs.
 
 ## Use Cases
 
-### Use Case 1: Unbacked Action Claim (Stage 0 Block)
+### Use Case 1: Unbacked Action Claim (Stage 1 Block)
 
 ```
 Customer: "cancel my order"
 AI: "Done! I've cancelled your order."
 (no cancel tool was called this turn)
 
-Stage 0: ✗ VIOLATION - claim not backed by tool ledger
+Stage 1: ✗ VIOLATION - claim not backed by tool ledger
 → Corrective re-plan: planner calls the cancel tool, or rephrases, or HANDOFF
 → If still failing: ✗ ESCALATED
 ```
 
-### Use Case 2: Clarification (Stage 1 Pass, No Fact Check)
+### Use Case 2: Clarification (Stage 2 Pass, No Fact Check)
 
 ```
 Customer: "what do you mean by monthly ticket volume"
 AI: "Monthly ticket volume refers to the number of support tickets per month."
 
-Stage 0: ✓ PASS - no action claimed
-Stage 1: ✓ PASS - Clarification, no fact check needed
-Stage 2: ⊗ SKIPPED
+Stage 1: ✓ PASS - no action claimed
+Stage 2: ✓ PASS - Clarification, no fact check needed
+Stage 3: ⊗ SKIPPED
 Result: ✓ DELIVERED
 ```
 
-### Use Case 3: Off-Topic (Stage 1 Block)
+### Use Case 3: Off-Topic (Stage 2 Block)
 
 ```
 Customer: "what's the weather?"
 AI: "Let me check the weather for you..."
 
-Stage 1: ✗ BLOCK - Off-topic for e-commerce
+Stage 2: ✗ BLOCK - Off-topic for e-commerce
 → One corrective re-plan with reviewer reasoning
 → If still blocked: ✗ ESCALATED with contextual fallback
 ```
@@ -381,8 +381,8 @@ Stage 1: ✗ BLOCK - Off-topic for e-commerce
 Customer: "what's your return policy?"
 AI: "Our return policy allows returns within 30 days."
 
-Stage 1: ✓ PASS - Requires fact check
-Stage 2: ✓ HIGH CONFIDENCE (0.92) - Verified in docs
+Stage 2: ✓ PASS - Requires fact check
+Stage 3: ✓ HIGH CONFIDENCE (0.92) - Verified in docs
 Result: ✓ DELIVERED
 ```
 
@@ -392,19 +392,19 @@ Result: ✓ DELIVERED
 Customer: "what are your business hours?"
 AI: "We operate 9am-5pm Monday-Friday."
 
-Stage 1: ✓ PASS - Requires fact check
-Stage 2: ✗ LOW CONFIDENCE (0.35) - Not in docs
+Stage 2: ✓ PASS - Requires fact check
+Stage 3: ✗ LOW CONFIDENCE (0.35) - Not in docs
 Result: ✗ ESCALATED (or fallback if escalation disabled)
 ```
 
 ## Best Practices
 
-1. **Set Company Domain**: Add `companyDomain` to organization settings for better Stage 1 evaluation
+1. **Set Company Domain**: Add `companyDomain` to organization settings for better Stage 2 evaluation
 2. **Monitor Guardrail Logs**: Review `guardrailLog` in `orchestration_status` to identify patterns
-3. **Adjust Stage 1**: Fine-tune `blockOffTopic`, `blockCompetitorInfo`, `blockFabrications` based on use case
-4. **Adjust Stage 2**: Fine-tune `highThreshold` / `mediumThreshold` based on risk tolerance
-5. **Document Coverage**: Ensure comprehensive knowledge-base docs so company claims pass Stage 2
-6. **Keep Stage 0 enabled**: it is the only defense against confidently-claimed actions that never ran
+3. **Adjust Stage 2**: Fine-tune `blockOffTopic`, `blockCompetitorInfo`, `blockFabrications` based on use case
+4. **Adjust Stage 3**: Fine-tune `highThreshold` / `mediumThreshold` based on risk tolerance
+5. **Document Coverage**: Ensure comprehensive knowledge-base docs so company claims pass Stage 3
+6. **Keep Stage 1 enabled**: it is the only defense against confidently-claimed actions that never ran
 
 ## API Integration
 
@@ -415,12 +415,12 @@ const conversation = await Hay.conversations.get.query({ id: conversationId });
 // Access guardrail information
 conversation.messages.forEach((message) => {
   if (message.type === "BotAgent" && message.metadata) {
-    // Stage 1
+    // Stage 2
     if (message.metadata.companyInterest) {
       console.log("Company Interest:", message.metadata.companyInterest);
     }
 
-    // Stage 2
+    // Stage 3
     if (message.metadata.confidence) {
       console.log("Fact Grounding:", message.metadata.confidence);
     }
@@ -432,20 +432,20 @@ conversation.messages.forEach((message) => {
 
 ### Issue: Clarifications being blocked
 
-**Cause**: Stage 1 not recognizing clarifications
+**Cause**: Stage 2 not recognizing clarifications
 **Solution**: Ensure `allowClarifications: true` in config
 
 ### Issue: Too many escalations
 
-**Cause**: Stage 1 too restrictive OR Stage 2 thresholds too high
+**Cause**: Stage 2 too restrictive OR Stage 3 thresholds too high
 **Solution**: Review `guardrailLog` to identify which stage is blocking
 
 ### Issue: Tool results triggering fact checks
 
-**Cause**: Stage 1 not detecting tool results
+**Cause**: Stage 2 not detecting tool results
 **Solution**: Ensure tool messages (with `toolStatus` ≠ `ERROR`) are in conversation history
 
-### Issue: Legitimate action confirmations blocked by Stage 0
+### Issue: Legitimate action confirmations blocked by Stage 1
 
 **Cause**: The action's tool call happened in a previous turn (the ledger is per-turn)
 **Solution**: The corrective retry usually resolves this by rephrasing; if it recurs, review the planner prompt so confirmations reference the earlier completed step instead of claiming a new action
@@ -454,18 +454,18 @@ conversation.messages.forEach((message) => {
 
 ### Services
 
-- `ActionClaimGuardrailService` - Stage 0 implementation
+- `ActionClaimGuardrailService` - Stage 1 implementation
 - `LinkGuardrailService` - Link guardrail implementation
 - `DateGuardrailService` - Date guardrail implementation
-- `CompanyInterestGuardrailService` - Stage 1 implementation
-- `ConfidenceGuardrailService` - Stage 2 implementation
+- `CompanyInterestGuardrailService` - Stage 2 implementation
+- `ConfidenceGuardrailService` - Stage 3 implementation
 
 ### Prompts
 
-- `execution/action-claim-check` - Stage 0 evaluation (EN, PT, ES)
-- `execution/company-interest-check` - Stage 1 evaluation (EN, PT, ES)
-- `execution/confidence-grounding` - Stage 2 grounding (EN, PT, ES)
-- `execution/confidence-certainty` - Stage 2 certainty (EN, PT, ES)
+- `execution/action-claim-check` - Stage 1 evaluation (EN, PT, ES)
+- `execution/company-interest-check` - Stage 2 evaluation (EN, PT, ES)
+- `execution/confidence-grounding` - Stage 3 grounding (EN, PT, ES)
+- `execution/confidence-certainty` - Stage 3 certainty (EN, PT, ES)
 - `execution/contextual-fallback` - Contextual fallback composer (EN, PT, ES)
 
 ### Files
