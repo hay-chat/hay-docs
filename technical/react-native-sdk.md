@@ -13,6 +13,14 @@ navOrder: 2
 
 Source: `packages/react-native` in the Hay repository.
 
+Current version: **0.1.1** ([npm](https://www.npmjs.com/package/@hay-chat/react-native)).
+
+## Requirements
+
+- React 18 or newer
+- React Native 0.72 or newer
+- `react-native-webview` 13 or newer
+
 ## Install
 
 ```bash
