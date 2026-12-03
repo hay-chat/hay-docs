@@ -53,6 +53,14 @@ Configure how AI responses are evaluated for confidence and accuracy:
 - **Enable Human Escalation** — when confidence is low, escalate to a human agent instead of sending the AI response
 - **Fallback Message** — message shown when confidence is low and escalation is disabled. It is automatically translated to match the conversation language.
 
+### Closing Quiet Conversations
+
+How long a conversation stays open after the customer stops replying, set per channel: Web Chat plus every channel integration you have enabled. Each channel starts on its own default (Web Chat 30 minutes; WhatsApp, Messenger and Instagram 2 hours; Email 2 days). Pick **Default** to keep it, or a time from 15 minutes up to **3 days**, the longest any conversation can wait. Click **Save** on the card.
+
+When the time is up, the AI closes the conversation with a short sign-off. On channels that check in first (Web Chat at 15 minutes, WhatsApp, Messenger and Instagram at 1 hour), the check-in still happens when it comes before the close time you choose. A longer close time suits a chat embedded in your own app, where customers come back hours later to the same thread.
+
+WhatsApp only allows replies within 24 hours of the customer's last message. If you set WhatsApp longer than that, the conversation still closes on time, but without the sign-off.
+
 ### Danger Zone
 
 Visible to **Owners only**.
