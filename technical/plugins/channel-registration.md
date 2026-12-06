@@ -27,7 +27,7 @@ Once the plugin is enabled for an organization, the channel automatically appear
 
 ## Declaring the channel
 
-The `hay-plugin` block in the plugin's `package.json` is the single source of truth. Real example from `plugins/core/instagram/package.json`:
+The `hay-plugin` block in the plugin's `package.json` is the single source of truth. Abbreviated example from `plugins/core/instagram/package.json` (the actual file contains additional fields such as `rendering`, `network`, `credentials`, `marketplaceCategory`, `inactivity`, and `oauthHosts`):
 
 ```json
 {
@@ -166,7 +166,7 @@ Other plugin API procedures useful to channel plugins (same auth, capability-gat
 
 When the orchestrator (or a human agent in the dashboard) produces a reply on a non-web channel, `ChannelDeliveryQueueService` enqueues a delivery job into a durable RabbitMQ queue (`channel.deliver`). `ChannelDeliveryService` consumes the queue and delivers it via your plugin:
 
-1. Only `BotAgent`, `HumanAgent`, and `ProductRecommendation` messages with `deliveryState === "sent"` are delivered. Messages queued for approval by test mode (`deliveryState === "queued"`) are skipped until approved, and messages tagged `externalOrigin: true` are never echoed back.
+1. `ChannelDeliveryQueueService` only enqueues `BotAgent`, `HumanAgent`, and `ProductRecommendation` messages with `deliveryState === "sent"`. Messages queued for approval by test mode (`deliveryState === "queued"`) are held until approval flips them to `sent`, and messages tagged `externalOrigin: true` are never enqueued.
 2. Core looks up your plugin with `findPluginIdByChannel(organizationId, conversation.channel)`, starts the org's worker if needed, and POSTs to the worker's `/deliver` route:
 
 ```typescript
@@ -180,7 +180,7 @@ When the orchestrator (or a human agent in the dashboard) produces a reply on a 
   conversationMetadata: Record<string, unknown> | null;  // includes metadata[channel].conversationId if set
   language: string | null;                           // detected conversation language
   messageMetadata: Record<string, unknown> | null;
-  attachments: Array<{ url, name, type, size }>;     // signed attachment URLs
+  attachments: Array<{ id, url, name, type, size }>;  // signed attachment URLs
 }
 
 // Expected response body

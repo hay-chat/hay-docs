@@ -63,7 +63,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 **Security**
 
-- [Bot protection (Turnstile)](/docs/user-guide/integrations/turnstile/) - Stop bots from opening webchat conversations with Cloudflare Turnstile
+- [Bot protection (Cloudflare Turnstile)](/docs/user-guide/integrations/turnstile/) - Stop bots from opening webchat conversations with Cloudflare Turnstile
 
 ### Web Chat
 

@@ -18,7 +18,7 @@ Before writing any code, understand what a Hay plugin actually is:
 - A plugin is a **directory under `plugins/core/<name>/`** whose `package.json` contains a **`hay-plugin` block**. That block is the only metadata the loader reads — **there is no `manifest.json`**.
 - The **plugin ID is the npm package name** (e.g. `hay-plugin-klaviyo`).
 - The entry file (`src/index.ts`, compiled to `dist/index.js`) **default-exports the result of `defineHayPlugin(...)`** from `@hay/plugin-sdk`.
-- Plugins do **not** run inside the core server process. For each `(organization, plugin)` pair, core spawns a **separate HTTP worker process** from the SDK runner, injects the org's config and credentials, and talks to it over HTTP. Idle workers are killed after a configurable inactivity timeout (5 minutes by default) and respawned on demand.
+- Plugins do **not** run inside the core server process. For each `(organization, plugin)` pair, core spawns a **separate HTTP worker process** from the SDK runner, injects the org's config and credentials, and talks to it over HTTP. Idle workers are stopped when the per-plugin worker pool needs room (least recently active worker first) or when the host process is no longer reachable, and respawned on demand.
 - You **declare** everything (config fields, auth methods, routes, UI) in `onInitialize`, and **wire up runtime behavior** (MCP servers, API clients) in `onStart`. After OAuth tokens are stored, core calls `onConnected` so the plugin can return webhook routing keys and connected-account info.
 
 ### What You'll Build
@@ -441,13 +441,13 @@ Core caches the tool list from the worker's `GET /mcp/list-tools`; the dashboard
 ```
 core server
   └─ spawns per (org, plugin):  node packages/plugin-sdk/dist/runner/index.js
-       ├─ env: HAY_ORG_CONFIG, HAY_ORG_AUTH   (your config + credentials)
+       ├─ env: HAY_ORG_ID, HAY_ORG_SETTINGS, HAY_PLUGIN_ID  (identity and non-secret settings; credentials pulled from core's API at runtime)
        ├─ env: HAY_API_URL, HAY_API_TOKEN     (scoped JWT to call back into core)
        ├─ HTTP: /health /metadata /validate-auth /on-connected /config-update /disable /cron/:name /setup/status /webchat/gate/:event /disputes/evidence /tickets/form /tickets/create /mcp/*  ← core calls these (dispute/ticket routes only for plugins with those capabilities)
        └─ your onStart → spawns mcp/index.js over stdio
 ```
 
-Workers are killed after a period of inactivity (5 minutes by default) and respawned on demand — never rely on in-memory state surviving between requests, and never schedule work with `setInterval` inside a plugin (the platform provides `register.cron` for that; see the [API Reference](/docs/technical/plugins/api-reference/)).
+Workers are stopped when idle and the pool needs room (LRU eviction) or when the host process exits, and respawned on demand — never rely on in-memory state surviving between requests, and never schedule work with `setInterval` inside a plugin (the platform provides `register.cron` for that; see the [API Reference](/docs/technical/plugins/api-reference/)).
 
 ## Next Steps
 
@@ -489,4 +489,4 @@ It's only called when auth fields change on save (`plugins.configure` checks for
 
 ### Worker seems to "forget" state
 
-Workers are idle-killed after 5 minutes. Persist anything important via config/auth or core callbacks; re-establish runtime state in `onStart`.
+Workers are stopped when idle and the pool needs room (LRU eviction). Persist anything important via config/auth or core callbacks; re-establish runtime state in `onStart`.

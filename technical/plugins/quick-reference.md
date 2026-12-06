@@ -200,7 +200,7 @@ const authState = ctx.auth.get(); // { methodId, credentials } | null
 // oauth2 method → credentials.accessToken / refreshToken? / expiresAt?
 ```
 
-Config/auth arrive via `HAY_ORG_CONFIG`/`HAY_ORG_AUTH` env injected by core — never read secrets from raw `process.env` in the entry. A config field's `env:` property is only a host-env _fallback_, gated by the `hay-plugin.env` allow-list.
+Non-secret org settings arrive via `HAY_ORG_SETTINGS` env injected by core; credentials are pulled from core at startup via `HAY_API_URL`/`HAY_API_TOKEN`. Never read secrets from raw `process.env` in the entry. A config field's `env:` property is only a host-env _fallback_, gated by the `hay-plugin.env` allow-list.
 
 ### HTTP Routes (Webhooks, Delivery)
 

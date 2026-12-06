@@ -177,9 +177,9 @@ async onConnected(ctx) {
   // account: { ids, username, profilePictureUrl }
   return {
     routingKeys: account.ids,
-    ...(account.username && {
-      account: { label: account.username, avatarUrl: account.profilePictureUrl },
-    }),
+    account: account.username
+      ? { label: `@${account.username}`, avatarUrl: account.profilePictureUrl }
+      : undefined,
   };
 }
 ```
@@ -245,7 +245,7 @@ Server side: `server/routes/v1/plugin-api/trpc.ts`, procedure `messages.receive`
 Processing steps, in order:
 
 1. **Customer** — look up by `external_id` within the org (`customerRepository.findByExternalId`). Create if missing, storing channel data under `external_metadata[channel]`; on subsequent messages, backfill `name`/`phone`/`email` if empty and merge the latest metadata. The `from` value is a channel-scoped identity and lives in `external_id` — never in the phone field (a real phone number only lands in `phone` if the channel passes `metadata.phone`).
-2. **Conversation** — `findActiveByCustomerAndChannel(customerId, channel, orgId)`; create a new `open` conversation if none is active. If the plugin passed `externalConversationId`, it is stored under `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
+2. **Conversation** — `findActiveByCustomerAndChannel(customer, identity, channel, organizationId)` (takes a customer object, an identity string, the channel slug, and the organization ID); create a new `open` conversation if none is active. If the plugin passed `externalConversationId`, it is stored under `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
 3. **Dedupe** — if `metadata.mid` is set, core claims the key `dedupe:msg:<orgId>:<channel>:<mid>` atomically via Redis `SETNX` with a 24h TTL. Duplicates return `{ processed: false, deduped: true }` without creating a message. Redis being down fails open (at-least-once beats dropping). **Channels that don't pass `mid` get no dedupe at all** — of the shipped plugins, both Instagram and WhatsApp pass `mid` (the wamid) and get dedupe. Chatwoot passes `chatwootMessageId` in metadata but not under the `mid` key core checks, so it has no dedupe.
 4. **Message** — added as `MessageType.CUSTOMER`, or `MessageType.HUMAN_AGENT` when `senderType === "human_agent"` (e.g. a Chatwoot agent replied on the provider side). Human-agent messages are tagged `metadata.externalOrigin: true` so outbound delivery never echoes them back to the same channel, and the conversation is flipped to `human-took-over` so the orchestrator stops responding.
 
@@ -338,7 +338,7 @@ Channel plugins call back into core via the Plugin API (`server/routes/v1/plugin
 | `customers.get` / `customers.findByExternalId` / `customers.upsert` | `customers` | Customer lookup and enrichment                                                                                |
 | `sources.register`                                                  | `sources`   | **Stub** — accepts input and returns `{ success: true }`, but persistence is a TODO in the code               |
 
-_(The router exposes many more procedures for non-channel capabilities — `mcp.registerLocal`, `mcp.registerRemote`, `products.upsertMany`, `products.delete`, `credentials.get`, `email.receivedMessage`, `messages.updateStatus`, `channel.reportHealth`, `state.get/set/delete`, `privacy.*`, and others. See `server/lib/plugin-capabilities.ts` for the complete list.)_
+_(The router exposes many more procedures for non-channel capabilities — `mcp.registerLocal`, `mcp.registerRemote`, `products.upsertMany`, `products.delete`, `products.prune`, `credentials.get`, `email.receivedMessage`, `messages.updateStatus`, `channel.reportHealth`, `state.get/set/delete`, `connection.revoke`, `media.upload`, `webhooks.setRoutingKeys`, `disputes.report`, `privacy.eraseCustomer`, `privacy.exportCustomer`, and others. See `server/lib/plugin-capabilities.ts` for the complete list.)_
 
 Note the router self-describes as a "simplified initial implementation" — full conversation management is planned for a later phase.
 
