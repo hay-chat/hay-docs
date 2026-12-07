@@ -34,7 +34,7 @@ Once connected, your agent gets 6 monday.com tools:
 - **Get Item**: read one item with all its columns and its latest updates, to tell the customer where their request stands.
 - **Create Item**: open an item (a support request, a lead, a bug report) in a group of a board it may change, after confirming the details with the customer. Status and dropdown columns must use one of their existing labels, so the agent never invents new ones.
 - **Add Update**: add an update to an item, such as what the customer said or a summary of the chat. Your team sees it on the item like any other update.
-- **Change Status**: set a status column to one of its existing labels (for example "Waiting for customer" or "Done"). It reports the old and new status, so a mistake is easy to undo.
+- **Change Status**: set a status column to one of its existing labels (for example "Waiting for customer" or "Done"). It reports the old and new status, so a mistake is easy to undo. Only your team can use it, for example from the dashboard: where a request or lead stands is your call, so when a customer asks for a change the agent adds an update for your team instead.
 
 The agent never deletes items, boards or updates, and never changes board settings.
 
@@ -45,9 +45,10 @@ Boards like Support requests or Orders hold your customers' details, and anyone 
 - The agent only finds, shows or changes items whose email matches the customer Hay verified in the conversation (for example a customer signed in on your website's chat).
 - If the customer isn't verified, the agent can't open those items and offers to hand the conversation to your team instead.
 - When it creates an item for a verified customer, their email is filled in for them.
+- An email typed by a customer who isn't verified is never put in that column, because the item would then show up as that person's own. The agent adds it as an update on the new item, marked "Unverified chat input", and items opened by an unverified customer start with "[Unverified]".
 - You and your team, testing in the playground, can see every item.
 
-Boards without that column (a product roadmap, a public status board) can be read by anyone in the chat, so only list boards there that you're happy to share.
+Boards without that column (a product roadmap, a public status board) can be read by anyone in the chat, so only list boards there that you're happy to share. If you let the agent change such a board, updates it adds for a customer are marked "Unverified chat input", since the item isn't theirs.
 
 ## Limits
 

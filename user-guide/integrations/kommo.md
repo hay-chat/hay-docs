@@ -35,14 +35,14 @@ The integration gives the agent 7 tools.
 
 ### Hand a sales conversation to your team
 
-When a customer asks about pricing, a quote or a demo, the agent creates a lead linked to their contact, with a note summarising the request. If nobody in Kommo has that email or phone, the contact is created too. The lead goes to the first stage of your main pipeline unless the playbook names another pipeline or stage; the agent can list your pipelines and stages to pick the right one.
+When a customer asks about pricing, a quote or a demo, the agent creates a lead linked to their contact, with a note summarising the request. If nobody in Kommo has that email or phone, the contact is created too. The lead goes to the first stage of your main pipeline, or of another pipeline the playbook names; the agent can list your pipelines and stages to pick the right one. A lead opened from a customer chat always starts in the first stage and without a value: those are your team's call. When your team uses the agent from the dashboard, they can name the stage and value.
 
 This works for any visitor, verified or not. An existing contact is linked but never changed. For a verified customer, an open lead with the same name is reused instead of creating a duplicate. For a visitor who is not verified, the agent is not told whether the contact already existed, and the note starts with **[Unverified chat input]** so your team knows the sender was not confirmed.
 
 ### Move a lead through the pipeline
 
-- Move the customer's lead to another stage by name, for example "Proposal sent", or to a stage in another pipeline
-- A verified customer can only move their own lead. Closing a lead as won or lost is for your team only, from the dashboard
+- Move a lead to another stage by name, for example "Proposal sent", or to a stage in another pipeline, or close it as won or lost
+- This is for your team only, when they use the agent from the dashboard. When a customer says they want to go ahead or are not buying, the agent saves that as a note for your team instead of moving the lead
 
 ### Notes and tasks for your team
 

@@ -48,14 +48,14 @@ The integration gives the agent 8 tools.
 - Create a person, with their company, when the customer is not in Attio yet
 - Add a new name, email, phone number, job title or company to an existing person. Existing emails and phone numbers are kept
 - Find the customer's company by its website, or add it. Email providers such as Gmail are never added as a company
-- Changing an existing person only works for that verified customer. For anyone else the agent records the new details as a note instead
+- Changing an existing person only works for that verified customer. For anyone else the agent records the new details as a note, marked as unverified chat input
 
 Attio stores phone numbers with their country code. When a customer gives a number without one, the agent asks for it.
 
 ### Deals
 
-- Open a deal for a verified customer, or reuse their open deal with the same name instead of creating a duplicate. You can name the stage; otherwise it starts at the first stage
-- Move the customer's deal to another stage, including won or lost
+- Open a deal for a verified customer, or reuse their open deal with the same name instead of creating a duplicate. A deal the customer opens always starts at the first stage, and any amount they mention is not used: the stage and value are your team's call
+- Move a deal to another stage, including won or lost, only when a team member asks (for example from the dashboard). When a customer says they want to go ahead or are not buying, the agent saves that as a note for your team instead
 
 Deals are switched off in new Attio workspaces. A workspace admin turns them on in Attio's workspace settings, under objects. Until then the agent uses lists and notes instead.
 
@@ -68,7 +68,7 @@ Deals are switched off in new Attio workspaces. A workspace admin turns them on 
 
 When a visitor asks about pricing, a demo or a quote, the agent adds them to your lead list, at a stage if you use one, and saves a note summarising the request. It links the visitor's existing record, or creates the person. For a list of companies it adds their company instead.
 
-This works for any visitor, verified or not. An existing person is linked but never changed, an existing list entry keeps its stage, and the agent is not shown anything about them.
+This works for any visitor, verified or not. An existing person is linked but never changed, an existing list entry keeps its stage, and the agent is not shown anything about them: it gets the same answer whether or not the visitor was already in Attio. Notes, tasks and leads from a visitor whose identity is not verified are marked "Unverified chat input" so your team checks them before acting.
 
 ## Limits
 

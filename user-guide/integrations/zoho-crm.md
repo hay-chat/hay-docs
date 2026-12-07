@@ -21,7 +21,7 @@ There are no API keys to copy. The agent acts as the Zoho user who connected, so
 
 Hay.chat asks to read and search leads, contacts, companies and deals, to create and update leads, contacts and deals, to create companies, notes and tasks, and to read your deal stages and organization settings. It never asks to delete anything.
 
-**Data centers:** Zoho keeps each account in one data center (US, EU, India, Australia, Japan, Canada, Saudi Arabia or China), and Hay.chat sends every request to the one your account lives in. For now, the one-click connection works for accounts in the US data center (zoho.com); support for the other data centers is on its way.
+**Data centers:** Zoho keeps each account in one data center (US, EU, India, Australia, Japan, Canada, Saudi Arabia or China). You don't need to choose: when you sign in, Zoho tells Hay.chat which one your account lives in, and Hay.chat connects and sends every request there.
 
 **Pipelines:** if your Zoho CRM uses pipelines, open the **Advanced** tab and set **Default pipeline** to the pipeline new deals should go into, exactly as it is named in Zoho.
 
@@ -37,8 +37,8 @@ The integration gives the agent 7 tools.
 ### Sales
 
 - **Create lead**: turn a sales question (pricing, a demo, a quote) into a new lead with what the visitor asked. If the person is already a contact or lead, the request is added to their record as a note instead of creating a duplicate
-- **Find or create deal**: open a deal for the customer's contact, linked to their company, in the stage you name (or the first stage). If they already have an open deal with that name, the agent uses it
-- **Update deal stage**: move one of the customer's deals to another stage, for example when they accept a proposal. The stage is matched to your own stage names, so "proposal" finds "Proposal/Price Quote"
+- **Find or create deal**: open a deal for the customer's contact, linked to their company. If they already have an open deal with that name, the agent uses it. A deal opened from a customer chat always starts in the first stage and without an amount: those are your team's call. When your team uses the agent from the dashboard, they can name the stage and amount
+- **Update deal stage**: move a deal to another stage. The stage is matched to your own stage names, so "proposal" finds "Proposal/Price Quote". Only your team can use it, for example from the dashboard; when a customer says they accept a proposal or are not buying, the agent saves that as a note for your team instead
 
 ### Notes and follow-ups
 
@@ -48,7 +48,7 @@ The integration gives the agent 7 tools.
 ## Privacy and limits
 
 - The agent only reads or changes a customer's record, deals and stages when Hay.chat has verified who the customer is (for example a signed-in customer on your website chat), and only their own record. Your team can look anyone up from the dashboard playground
-- Anyone chatting can leave a lead, a note or a follow-up request, because those only add information for your team. The agent never reveals details of an existing record to someone who is not its verified owner
+- Anyone chatting can leave a lead, a note or a follow-up request, because those only add information for your team. The agent never reveals details of an existing record to someone who is not its verified owner, and gets the same answer whether or not that person is already in Zoho CRM (if nobody is, a lead is created to hold the note). Notes, tasks and leads from a visitor whose identity is not verified are marked "Unverified chat input" so your team checks them before acting
 - Deals belong to contacts in Zoho CRM. When a customer is still a lead, the agent records the request as a note and your team converts the lead
 - Closed deals are reopened only by your team
 - The agent never deletes records, converts leads, sends emails or touches quotes and invoices

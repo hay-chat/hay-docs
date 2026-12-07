@@ -30,15 +30,15 @@ It works with any Bitrix24 cloud address (`.com`, `.com.br`, `.eu` and others) a
 - **Recognise the customer**: find them by email or phone and see their contact details, open deals (with the current stage) and any leads
 - **Capture a lead**: turn a new prospect into a lead for your sales team, with their name, email or phone and what they asked for. If they already have an open lead, the new message is added to it instead of creating a duplicate
 - **Update a contact**: change the name or job title, or add or remove an email or phone
-- **Open a deal**: start a deal for the customer in the pipeline you choose, or reuse the open one they already have
-- **Move a deal**: move the customer's deal to another stage of its pipeline, such as "Proposal sent" or "Negotiation"
+- **Open a deal**: start a deal for the customer in the pipeline you choose, or reuse the open one they already have. A deal opened from a customer chat has no amount: that is your team's call
+- **Move a deal**: move a deal to another stage of its pipeline, such as "Proposal sent" or "Negotiation". Only your team can do this, for example from the playground; when a customer says they want to go ahead, the agent adds a comment for your team instead
 - **Add a comment**: write what was said or agreed in the chat on the customer's timeline
 - **Schedule a follow-up**: create a to-do with a deadline and a reminder, such as "Call back about the quote tomorrow at 2 pm"
 
 ## Privacy and limits
 
-- Customer details and deals are only read or changed for the customer Hay has verified in the conversation (or by your team in the playground). Someone who just types an email address can leave a lead or a comment for your team, but sees nothing from your CRM.
-- Marking a deal as won or lost, and reopening a closed deal, are left to your team.
+- Customer details and deals are only read or changed for the customer Hay has verified in the conversation (or by your team in the playground). Someone who just types an email address can leave a lead or a comment for your team, but sees nothing from your CRM: the agent gets the same answer whether or not that email is already in Bitrix24, and what they wrote is marked "Unverified chat input" so your team checks it before acting.
+- Moving a deal between stages, marking it won or lost, and reopening a closed deal are left to your team.
 - Bitrix24 limits how many requests an app can make per second. When that limit is hit, the agent is told to wait and try again a few minutes later.
 - Deals are found through the customer's main contact on the deal.
 - Connecting through a Bitrix24 Market app (OAuth), instead of a webhook, is not available yet.
