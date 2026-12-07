@@ -66,6 +66,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Zendesk](/docs/user-guide/integrations/zendesk/) - Tickets, users, macros, and Help Center articles
 - [Freshdesk](/docs/user-guide/integrations/freshdesk/) - Contacts, tickets, notes, replies, assignment, and help-center articles
+- [Help Scout](/docs/user-guide/integrations/help-scout/) - Customers, conversations, hand-offs, notes, replies, and Docs articles
 - [Atlassian (Jira & Confluence)](/docs/user-guide/integrations/atlassian/) - Jira issues plus Confluence page import
 - [Notion](/docs/user-guide/integrations/notion/) - Import Notion pages into your knowledge base
 - [Spacebring](/docs/user-guide/integrations/spacebring/) - Room bookings, guest invites, and issue reporting for co-working spaces
