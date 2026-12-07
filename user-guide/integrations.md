@@ -43,6 +43,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
 - [Yampi](/docs/user-guide/integrations/yampi/) - Orders, tracking, Pix and boleto details, abandoned carts, stock, and cancellations with approval
 - [Olist ERP (Tiny)](/docs/user-guide/integrations/olist-erp/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
+- [Bling](/docs/user-guide/integrations/bling/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
 - [Kiwify](/docs/user-guide/integrations/kiwify/) - Look up a buyer's purchases, payment and access, and refund with approval
 - [Hotmart](/docs/user-guide/integrations/hotmart/) - Purchases, boletos, subscriptions, course access, and refunds with approval
 
