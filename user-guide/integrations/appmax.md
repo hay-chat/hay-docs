@@ -26,7 +26,7 @@ Use the credentials from the **API** screen of your own store. Credentials of an
 
 - Open an order by its Appmax order number and tell the customer whether it is pending, approved, refused by anti-fraud, refunded or under a chargeback, in plain words.
 - Give the payment method, when it was paid, the installments and the card brand with its last four digits, the amounts, and the date of a refund.
-- The customer gives the email they used at checkout, and Hay only opens the order when it matches. A CPF alone never opens an order. A verified customer (for example, signed in on your site) can open their own orders directly.
+- The customer gives the email they used at checkout, and Hay only opens the order when it matches. A wrong email and a wrong order number get the same answer, so nobody can find out which order numbers exist. A CPF alone never opens an order. A verified customer (for example, signed in on your site) can open their own orders directly.
 
 ### Subscriptions
 
@@ -38,7 +38,7 @@ Use the credentials from the **API** screen of your own store. Credentials of an
 - Refund all or part of a paid card or Pix order, never more than was paid.
 - Only your team, or the verified customer the order belongs to, can ask for a refund. A typed email is not enough.
 - Orders already refunded, under review for a refund, under a chargeback or not paid are refused.
-- After one refund request on an order, another one the same day is refused and handed to your team, so a customer is not refunded twice.
+- Hay allows one refund request per order. It records the request in the order's metadata in Appmax (keys `hay_refund_requested_at` and `hay_refund_id`; customers never see them), so any later refund request on that order is refused and handed to your team, so a customer is not refunded twice. To refund an order again, do it in the Appmax panel. If Appmax clearly refuses a request, the record is removed so it can be corrected and asked again.
 - Check a refund's status afterwards. A refund Appmax has not confirmed yet is reported as being processed, and the agent does not tell the customer the money has arrived. For cards, when the refund shows on the statement depends on the customer's card issuer.
 
 Refunds wait for a person to approve them by default; see [Action approvals](/docs/user-guide/action-approvals/).

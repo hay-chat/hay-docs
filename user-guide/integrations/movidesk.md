@@ -34,7 +34,7 @@ The integration gives the agent 5 tools.
 
 - **Create a ticket** with a subject and a summary of what the customer needs, optionally with the conversation and tags. The customer only sees a short neutral message; the summary and conversation go in an internal note for your team. Every ticket Hay.chat opens is tagged `hay_chat_handoff`, so you can build a view or trigger on it.
 - If the customer is already registered in Movidesk with that email, the ticket is filed under them. Otherwise Hay.chat registers them as a new customer.
-- If the customer is not verified (Hay.chat could not confirm they own the email or phone they typed), the ticket is also tagged `hay_identity_unverified` and its internal note starts with "Identity not verified". Check who you are talking to before sharing account details.
+- If the customer is not verified (Hay.chat could not confirm they own the email or phone they typed), the ticket is also tagged `hay_identity_unverified` and its internal note starts with "Identity not verified". Check who you are talking to before sharing account details. A phone number an unverified customer typed is written in the internal note, not saved on their Movidesk customer record.
 - When nobody on your team is available, Hay.chat can also raise a Movidesk ticket for the conversation by itself. The customer sees a short neutral message; an internal note holds the summary, the conversation and a link back to it in Hay.chat. You can prefill the category, urgency and tags (type the category and urgency exactly as they are named in Movidesk).
 
 ### Working on tickets

@@ -53,7 +53,7 @@ The integration gives the agent 9 tools.
 
 - Refund an invoice paid by card, in full or in part, up to 180 days after payment
 - Refund an invoice paid by Pix, in full only, up to 90 days after payment
-- Never more than what is still refundable, and never twice for the same request
+- Never more than what is still refundable, and never twice for the same request. Within 10 minutes of a refund on an invoice, the agent does not send another one on it; after that, a further partial card refund is possible
 - Check whether an invoice was refunded, and how much
 - Iugu cannot refund boleto payments. The agent does not promise a refund for these and hands the conversation to your team, who return the money by bank transfer
 - Your Iugu account needs available balance for a refund to go through
