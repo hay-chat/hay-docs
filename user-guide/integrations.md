@@ -78,6 +78,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Gorgias](/docs/user-guide/integrations/gorgias/) - Customers, tickets, hand-offs, notes, replies, assignment, and tags
 - [Atlassian (Jira & Confluence)](/docs/user-guide/integrations/atlassian/) - Jira issues plus Confluence page import
 - [Notion](/docs/user-guide/integrations/notion/) - Import Notion pages into your knowledge base
+- [Airtable](/docs/user-guide/integrations/airtable/) - Look up, add, and update rows in the tables you choose
 - [Spacebring](/docs/user-guide/integrations/spacebring/) - Room bookings, guest invites, and issue reporting for co-working spaces
 
 **Security**
