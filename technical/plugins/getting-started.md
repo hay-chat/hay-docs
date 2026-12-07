@@ -219,7 +219,7 @@ export default defineHayPlugin((globalCtx) => ({
       command: "node",
       args: ["index.js"],
       cwd: "./mcp", // relative to the plugin directory
-      env: { NASA_API_KEY: apiKey }, // creds reach the child via env
+      env: { NASA_API_KEY: apiKey }, // creds reach the child via env (a function for OAuth tokens, see below)
     });
 
     ctx.logger.info("NASA MCP server started", { orgId: ctx.org.id });
@@ -248,7 +248,7 @@ What's happening here:
 - **`onInitialize`** runs once per worker, before the worker starts serving HTTP. It must be descriptor-only: `ctx.register.*` calls, no network requests, no org data.
 - **`onValidateAuth`** is invoked by core when the user saves credentials. Do a real API round-trip and return `true`/`false`. If the hook throws, the runner catches it and treats the result as invalid — the message lands in the worker log, and the dashboard shows a generic "Auth validation failed" error. If you don't implement the hook at all, credentials are assumed valid.
 - **`onStart`** runs per org whenever the worker starts (including respawns after idle-kill). Credentials may legitimately be absent — a user can enable a plugin before configuring it — so gate and return instead of throwing.
-- Config and credentials arrive through `ctx.config` / `ctx.auth`, **not** through `process.env` in the entry. Core injects them into the worker; per-org secrets never sit in raw host environment variables.
+- Config and credentials arrive through `ctx.config` / `ctx.auth`, **not** through `process.env` in the entry. Core injects them into the worker; per-org secrets never sit in raw host environment variables. An OAuth access token changes while the worker runs, so pass `env` (or `authHeaders` for `startExternal`) as a function, e.g. `env: () => ({ MY_ACCESS_TOKEN: String(ctx.auth.get()?.credentials.accessToken ?? "") })`: the SDK reads it before every call.
 - Do **not** implement `onEnable` — it exists in the SDK types but the runner never calls it.
 
 ### Step 5: Write the MCP Server

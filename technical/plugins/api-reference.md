@@ -584,12 +584,18 @@ await ctx.mcp.startLocalStdio({
   cwd: "./mcp",
   env: { KLAVIYO_API_KEY: ctx.config.get("apiKey") },
 });
+// OAuth access tokens expire while the worker runs: pass a function instead. The SDK
+// reads it before every call and restarts the child when the result changed.
+//   env: () => ({ MY_ACCESS_TOKEN: String(ctx.auth.get()?.credentials.accessToken ?? "") }),
+// Keep it synchronous and cheap, and return the same values while nothing changed.
 
 // 2. Provider-hosted (remote) MCP server.
 await ctx.mcp.startExternal({
   id: "stripe-mcp",
   url: "https://mcp.stripe.com",
   authHeaders: { Authorization: `Bearer ${apiKey}` },
+  // OAuth: authHeaders: () => ({ Authorization: `Bearer ${ctx.auth.get()?.credentials.accessToken}` }),
+  // is read before every call, so the refreshed token is sent.
 });
 
 // 3. In-process MCP server (advanced).

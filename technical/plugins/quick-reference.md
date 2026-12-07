@@ -134,6 +134,12 @@ async onStart(ctx) {
 }
 ```
 
+OAuth access tokens expire while the worker runs, so pass `env` as a function: the SDK reads it before every call and restarts the server when it changed. Keep it synchronous and cheap, and keep the "not connected" gate above it.
+
+```typescript
+env: () => ({ MY_ACCESS_TOKEN: String(ctx.auth.get()?.credentials.accessToken ?? "") }),
+```
+
 `mcp/index.js` is a stdio server using `@modelcontextprotocol/sdk` that reads credentials from `process.env`. Gold-standard reference: `plugins/core/klaviyo/mcp/index.js`.
 
 > **`mcp/` deps:** `mcp/` is not part of the npm workspace, but its dependencies are installed for you — enabling the plugin (`installPlugin`) and `scripts/build-plugins.sh` both run `npm install` inside `mcp/` when `mcp/node_modules` is missing. Commit `mcp/package-lock.json` (not the modules) and keep the dependency list minimal.
@@ -170,6 +176,8 @@ async onStart(ctx) {
   });
 }
 ```
+
+For an OAuth access token, pass ``authHeaders: () => ({ Authorization: `Bearer ${ctx.auth.get()?.credentials.accessToken}` })`` so each call sends the refreshed token.
 
 References: `plugins/core/stripe` (API key), `plugins/core/hubspot` (OAuth access token).
 
