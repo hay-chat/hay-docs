@@ -28,6 +28,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Instagram](/docs/user-guide/integrations/instagram/) - Answer Instagram DMs
 - [Chatwoot](/docs/user-guide/integrations/chatwoot/) - Run Hay as an agent bot inside Chatwoot inboxes
 - [Telegram](/docs/user-guide/integrations/telegram/) - Answer private messages sent to your Telegram bot
+- [Twilio SMS](/docs/user-guide/integrations/twilio-sms/) - Answer text messages sent to your Twilio number
 - [TikTok](/docs/user-guide/integrations/tiktok/) - Answer TikTok direct messages sent to your business account
 - [Email inbox](/docs/user-guide/integrations/email-inbox/) - Forward your support mailbox, answer customer emails in-thread, and let the agent email your team
 
