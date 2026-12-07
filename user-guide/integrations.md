@@ -91,6 +91,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Atlassian (Jira & Confluence)](/docs/user-guide/integrations/atlassian/) - Jira issues plus Confluence page import
 - [Notion](/docs/user-guide/integrations/notion/) - Import Notion pages into your knowledge base
 - [Airtable](/docs/user-guide/integrations/airtable/) - Look up, add, and update rows in the tables you choose
+- [monday.com](/docs/user-guide/integrations/monday/) - Find, create and update items on the boards you choose
 - [Spacebring](/docs/user-guide/integrations/spacebring/) - Room bookings, guest invites, and issue reporting for co-working spaces
 
 **Security**
