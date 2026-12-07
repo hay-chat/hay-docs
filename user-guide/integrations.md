@@ -91,6 +91,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Zendesk](/docs/user-guide/integrations/zendesk/) - Tickets, users, macros, and Help Center articles
 - [Freshdesk](/docs/user-guide/integrations/freshdesk/) - Contacts, tickets, notes, replies, assignment, and help-center articles
+- [Zoho Desk](/docs/user-guide/integrations/zoho-desk/) - Tickets, replies, private comments, hand-offs, and help-center articles
 - [Help Scout](/docs/user-guide/integrations/help-scout/) - Customers, conversations, hand-offs, notes, replies, and Docs articles
 - [Intercom](/docs/user-guide/integrations/intercom/) - Customers, conversations, hand-offs to your team, notes, replies, and Help Center articles
 - [Gorgias](/docs/user-guide/integrations/gorgias/) - Customers, tickets, hand-offs, notes, replies, assignment, and tags
