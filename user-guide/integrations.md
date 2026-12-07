@@ -79,6 +79,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Bitrix24](/docs/user-guide/integrations/bitrix24/) - Contacts, leads, deals, comments, and follow-ups
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
 - [Calendly](/docs/user-guide/integrations/calendly/) - Find open times, book or send a booking link, and manage meetings
+- [Cloudbeds](/docs/user-guide/integrations/cloudbeds/) - Hotel info, availability, reservations, date changes and cancellations with approval
 - [Google Calendar](/docs/user-guide/integrations/google-calendar/) - Offer open times, book, move and cancel appointments straight in Google Calendar
 
 **Help desk & knowledge**
