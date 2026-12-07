@@ -27,38 +27,90 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Messenger](/docs/user-guide/integrations/messenger/) - Answer Facebook Page messages
 - [Instagram](/docs/user-guide/integrations/instagram/) - Answer Instagram DMs
 - [Chatwoot](/docs/user-guide/integrations/chatwoot/) - Run Hay as an agent bot inside Chatwoot inboxes
+- [Telegram](/docs/user-guide/integrations/telegram/) - Answer private messages sent to your Telegram bot
+- [Twilio SMS](/docs/user-guide/integrations/twilio-sms/) - Answer text messages sent to your Twilio number
+- [TikTok](/docs/user-guide/integrations/tiktok/) - Answer TikTok direct messages sent to your business account
 - [Email inbox](/docs/user-guide/integrations/email-inbox/) - Forward your support mailbox, answer customer emails in-thread, and let the agent email your team
 
 **E-commerce**
 
 - [Shopify](/docs/user-guide/integrations/shopify/) - Orders, refunds, returns, exchanges, customers, products, and catalog sync
 - [WooCommerce](/docs/user-guide/integrations/woocommerce/) - Orders, tracking, cancellations, refunds, goodwill coupons, and products
+- [BigCommerce](/docs/user-guide/integrations/bigcommerce/) - Orders, tracking, products, address changes, and cancellations and refunds with approval
 - [Magento](/docs/user-guide/integrations/magento/) - Orders, tracking, cancellations, refunds, and products
 - [Wix Stores](/docs/user-guide/integrations/wix/) - Orders, tracking, cancellations, refunds, and products
 - [Nuvemshop / Tiendanube](/docs/user-guide/integrations/nuvemshop/) - Orders, Pix payment links, tracking, goodwill coupons, and products
+- [VTEX](/docs/user-guide/integrations/vtex/) - Orders, invoices, tracking, stock, order notes, and cancellations with approval
+- [Tray](/docs/user-guide/integrations/tray/) - Orders, tracking, order status, products, and cancellations with approval
+- [Wake Commerce](/docs/user-guide/integrations/wake/) - Orders, tracking, nota fiscal, customers and product stock, read-only
+- [Bagy](/docs/user-guide/integrations/bagy/) - Orders, tracking, stock answers, and cancellations of unshipped orders with approval
+- [Mercado Livre](/docs/user-guide/integrations/mercado-livre/) - Sales, shipment tracking, pre-sale questions, claims, and post-sale messages
+- [Magalu](/docs/user-guide/integrations/magalu/) - Marketplace orders, delivery tracking, and customer service tickets with replies by your team
+- [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
+- [Yampi](/docs/user-guide/integrations/yampi/) - Orders, tracking, Pix and boleto details, abandoned carts, stock, and cancellations with approval
+- [Olist ERP (Tiny)](/docs/user-guide/integrations/olist-erp/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
+- [Bling](/docs/user-guide/integrations/bling/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
+- [Omie](/docs/user-guide/integrations/omie/) - Orders, invoices (NF-e), open bills with boleto links, products and stock
+- [Conta Azul](/docs/user-guide/integrations/conta-azul/) - Customers, sales, charges with payment links, products and services
+- [Kiwify](/docs/user-guide/integrations/kiwify/) - Look up a buyer's purchases, payment and access, and refund with approval
+- [Hotmart](/docs/user-guide/integrations/hotmart/) - Purchases, boletos, subscriptions, course access, and refunds with approval
+- [Eduzz](/docs/user-guide/integrations/eduzz/) - Look up purchases and subscriptions, send a card-update email, and cancel subscriptions with approval
 
 **Shipping**
 
 - [Correios](/docs/user-guide/integrations/correios/) - Track parcels posted under your Correios contract
 - [Melhor Envio](/docs/user-guide/integrations/melhor-envio/) - Shipment status, carrier, and tracking for labels bought through Melhor Envio
+- [Frenet](/docs/user-guide/integrations/frenet/) - Shipping quotes and parcel tracking across the carriers on your Frenet account
+- [Intelipost](/docs/user-guide/integrations/intelipost/) - Shipment tracking by code or order number, and shipping quotes across your carriers
+- [Loggi](/docs/user-guide/integrations/loggi/) - Parcel tracking and shipping quotes for stores that ship with Loggi
 
 **Payments & marketing**
 
 - [Stripe](/docs/user-guide/integrations/stripe/) - Payments, refunds, subscriptions, and invoices
 - [Klaviyo](/docs/user-guide/integrations/klaviyo/) - Profiles, lists, segments, campaigns, flows, events, and templates
+- [Mailchimp](/docs/user-guide/integrations/mailchimp/) - Subscribers, sign-ups, tags, unsubscribes, and recent activity
+- [Brevo](/docs/user-guide/integrations/brevo/) - Contacts, lists, unsubscribes, deals, notes, and events
+- [Drip](/docs/user-guide/integrations/drip/) - Subscribers, tags, events, unsubscribes, and starting approved email sequences
 - [Mercado Pago](/docs/user-guide/integrations/mercadopago/) - Payments, Pix codes, and refunds
+- [Pagar.me](/docs/user-guide/integrations/pagarme/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
+- [PagBank](/docs/user-guide/integrations/pagbank/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
+- [Iugu](/docs/user-guide/integrations/iugu/) - Invoices and subscriptions, resend Pix or boleto, second copies, and refunds with approval
+- [Appmax](/docs/user-guide/integrations/appmax/) - Check an order's payment, see subscriptions, and refund card or Pix orders with approval
+- [PayPal](/docs/user-guide/integrations/paypal/) - Find payments, check refunds and disputes, refund with approval, and send invoices
+- [Asaas](/docs/user-guide/integrations/asaas/) - Pix, boleto and card charges, second copies, subscriptions, and refunds with approval
 
 **CRM & scheduling**
 
 - [HubSpot](/docs/user-guide/integrations/hubspot/) - Contacts, companies, deals, and tickets
+- [RD Station](/docs/user-guide/integrations/rd-station/) - Leads and conversions, tags, contacts, plus CRM deals, notes, and tasks
+- [ActiveCampaign](/docs/user-guide/integrations/activecampaign/) - Contacts, lists, tags, notes, and deals
 - [Twenty CRM](/docs/user-guide/integrations/twenty/) - People, companies, notes, and tasks
+- [Pipedrive](/docs/user-guide/integrations/pipedrive/) - Contacts, deals, leads, notes, and follow-up activities
+- [Kommo](/docs/user-guide/integrations/kommo/) - Contacts, leads, pipeline stages, notes, and follow-up tasks
+- [Attio](/docs/user-guide/integrations/attio/) - People, companies, deals, notes, tasks, and lead lists
+- [Zoho CRM](/docs/user-guide/integrations/zoho-crm/) - Contacts, leads, deals, notes, and follow-up tasks
+- [Bitrix24](/docs/user-guide/integrations/bitrix24/) - Contacts, leads, deals, comments, and follow-ups
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
+- [Calendly](/docs/user-guide/integrations/calendly/) - Find open times, book or send a booking link, and manage meetings
+- [Cloudbeds](/docs/user-guide/integrations/cloudbeds/) - Hotel info, availability, reservations, date changes and cancellations with approval
+- [Mews](/docs/user-guide/integrations/mews/) - Hotel info, availability, reservations, staff notes and booking requests with approval
+- [Guesty](/docs/user-guide/integrations/guesty/) - Reservations, check-in details, availability, and requests for short-term rentals
+- [Google Calendar](/docs/user-guide/integrations/google-calendar/) - Offer open times, book, move and cancel appointments straight in Google Calendar
+- [Google Sheets](/docs/user-guide/integrations/google-sheets/) - Look up, add and update rows in a spreadsheet Hay.chat creates for you
 
 **Help desk & knowledge**
 
 - [Zendesk](/docs/user-guide/integrations/zendesk/) - Tickets, users, macros, and Help Center articles
+- [Freshdesk](/docs/user-guide/integrations/freshdesk/) - Contacts, tickets, notes, replies, assignment, and help-center articles
+- [Movidesk](/docs/user-guide/integrations/movidesk/) - Hand conversations off as tickets, look up customers and tickets, and add replies and notes
+- [Zoho Desk](/docs/user-guide/integrations/zoho-desk/) - Tickets, replies, private comments, hand-offs, and help-center articles
+- [Help Scout](/docs/user-guide/integrations/help-scout/) - Customers, conversations, hand-offs, notes, replies, and Docs articles
+- [Intercom](/docs/user-guide/integrations/intercom/) - Customers, conversations, hand-offs to your team, notes, replies, and Help Center articles
+- [Gorgias](/docs/user-guide/integrations/gorgias/) - Customers, tickets, hand-offs, notes, replies, assignment, and tags
 - [Atlassian (Jira & Confluence)](/docs/user-guide/integrations/atlassian/) - Jira issues plus Confluence page import
 - [Notion](/docs/user-guide/integrations/notion/) - Import Notion pages into your knowledge base
+- [Airtable](/docs/user-guide/integrations/airtable/) - Look up, add, and update rows in the tables you choose
+- [monday.com](/docs/user-guide/integrations/monday/) - Find, create and update items on the boards you choose
 - [Spacebring](/docs/user-guide/integrations/spacebring/) - Room bookings, guest invites, and issue reporting for co-working spaces
 
 **Security**
@@ -137,7 +189,7 @@ Admins can delete an integration their organisation uploaded with **Delete plugi
 
 1. Go to **Integrations** → **Marketplace**
 2. Search by name or by what you need (for example "refunds")
-3. Narrow the list with a category: Channels, E-commerce, Payments and shipping, CRM and support, Knowledge and bookings, or Security
+3. Narrow the list with a category: Channels, E-commerce, Payments, Shipping, CRM and support, Knowledge, Bookings, or Security
 4. Click any integration to open its page
 
 Each card shows what the integration adds (for example "Agent tools · Catalog sync"). A green dot after the name means it is connected; an amber dot means it needs setup.
