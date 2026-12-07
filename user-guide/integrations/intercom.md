@@ -33,7 +33,7 @@ The integration gives the agent 10 tools.
 - Look a customer up by email or phone and see their profile and their five most recent conversations with your team: open, snoozed or closed, who has them, tags and ticket state
 - Read one conversation: its latest messages, status and assignee
 
-These only run for a customer whose identity is verified, and only show their own records. Internal notes are never shown to the agent while it talks to a customer.
+These only run for a customer whose identity is verified, and only show their own records. Internal notes, your custom attributes on the contact and other team-only activity are never shown to the agent while it talks to a customer.
 
 ### Hand a conversation to your team
 
@@ -41,6 +41,8 @@ These only run for a customer whose identity is verified, and only show their ow
 - Assign it to your hand-off team, or to the team the agent was told to use, and tag it `hay_chat_handoff`
 
 Your team then replies to the customer from Intercom. Build a view or a rule on the `hay_chat_handoff` tag to see everything the agent handed over.
+
+If the customer is not verified, the agent opens the conversation from a new lead with the email or phone they gave, never from an existing contact, so nothing is posted in someone else's name. These conversations are also tagged `hay_identity_unverified` and the internal note starts with "Identity not verified". Check who you are talking to before sharing account details, and merge the lead into the right contact if it is them.
 
 ### Work a conversation
 

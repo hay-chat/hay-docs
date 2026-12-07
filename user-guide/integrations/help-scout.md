@@ -33,6 +33,7 @@ The integration gives the agent up to 10 tools.
 - Create a Help Scout conversation for the customer, in the inbox you chose, with their request in their own words
 - Add an internal note with the agent's summary of the case: what the customer wants and what was already checked
 - Every hand-off is tagged `hay-handoff`, so you can build a view or a workflow for it in Help Scout
+- If Hay.chat could not verify that the customer owns the email they gave, the conversation is also tagged `hay-identity-unverified`. The customer's message then shows a short neutral line, and their request goes in the internal note, which starts with "Identity not verified". Check who you are talking to before sharing account details
 - Your team replies from Help Scout as usual, and the customer gets the reply by email
 
 ### Follow up on conversations
@@ -50,9 +51,10 @@ The integration gives the agent up to 10 tools.
 ## Privacy and safety
 
 - The agent only looks a customer's history up for a customer whose identity is verified, and only their own
-- A customer who is not verified must give the email the conversation was opened with before the agent can open or change it
-- Internal notes and your private notes about a customer are never shown to customers
-- A reply to the customer is emailed in your team's name and cannot be unsent. If you use approvals, you can hold this action for review
+- A customer who is not verified must give the email the conversation was opened with before the agent can open it or add a note to it
+- Replying, assigning, tagging and changing a conversation's status only work for a verified customer's own conversations (or from your team in the dashboard)
+- Internal notes, phone call logs and your private notes about a customer are never shown to customers, and neither are your teammates' email addresses
+- A reply to the customer is emailed in your team's name and cannot be unsent. If you use approvals, you can hold replies, assignments, tag changes and status changes for review
 
 ## Limits
 

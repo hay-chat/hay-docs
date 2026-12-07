@@ -26,7 +26,7 @@ The integration gives the agent 9 tools.
 
 ### Look up customers and tickets
 
-- Find a customer by email, with their name, other emails and phones, language, your team's note about them, and their 5 most recent tickets
+- Find a customer by email, with their name, other emails and phones, language and their 5 most recent tickets (deleted tickets are left out). Your team's note about the customer is only shown to your team in the dashboard, never to the customer
 - Read a ticket: its status (open, closed or snoozed), who it is assigned to, its tags and its latest messages
 
 Customer details are only shown to a customer whose identity Hay.chat verified, and only their own records. Your team's internal notes are never shown to customers.
@@ -36,6 +36,7 @@ Customer details are only shown to a customer whose identity Hay.chat verified, 
 - Create a ticket for the customer with a summary of what they need (and the conversation, if useful) as an internal note
 - Set the priority and assign it to a team or an agent by name
 - Every ticket Hay.chat creates is tagged `hay-handoff`, so you can build a view or a rule for them
+- If Hay.chat could not verify that the customer owns the email they gave, the ticket is also tagged `hay-identity-unverified` and the internal note starts with "Identity not verified". Check who you are talking to before sharing account details
 
 When nobody on your team is available, Hay.chat can also raise a Gorgias ticket on its own. In the hand-off settings you can choose the team, priority and tags every such ticket gets.
 
@@ -47,10 +48,11 @@ When nobody on your team is available, Hay.chat can also raise a Gorgias ticket 
 - Add tags
 - Reopen, close, or snooze a ticket until a date
 
-A customer can only have the agent act on their own tickets: Hay.chat checks that the ticket belongs to the verified customer, or to the email address they give.
+A customer can only have the agent act on their own tickets. Replies, assignments, tags and status changes need a customer whose identity Hay.chat verified. An internal note can also be added when the customer gives the email address on the ticket.
 
 ## Good to Know
 
 - Hay.chat cannot delete tickets or customers, edit customer profiles, or change your macros, rules and views.
 - The agent replies only on tickets the customer started. On a ticket Hay.chat created, it adds a note and your team writes the first reply from Gorgias.
+- If Gorgias does not say which address a customer's message came in on (some chat, SMS or social channels), the agent cannot reply there and hands the conversation to your team instead.
 - Gorgias limits how many requests an account can make (40 every 20 seconds with an API key, 80 with the one-click connection). If the limit is hit, the agent waits and retries.
