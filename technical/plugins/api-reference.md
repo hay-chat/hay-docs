@@ -63,10 +63,10 @@ node packages/plugin-sdk/dist/runner/index.js --plugin-path=… --org-id=… --p
 
 (`server/services/plugin-runner.service.ts`). Key facts about workers:
 
-- **Config and auth are injected as env JSON** (`HAY_ORG_CONFIG`, `HAY_ORG_AUTH`) — never as raw provider env vars. Read them through `ctx.config` / `ctx.auth`.
+- **Non-secret org settings are injected as env JSON** (`HAY_ORG_SETTINGS`, a single blob containing `{ org, config, authMethodId }`) — never as raw provider env vars. Secrets declared in the manifest's `credentials` block are pulled at runtime by the credential store via `HAY_API_URL` / `HAY_API_TOKEN`, not injected as env. Read resolved values through `ctx.config` / `ctx.auth`.
 - Each worker receives `HAY_API_URL` and a scoped JWT in `HAY_API_TOKEN` (generated with the plugin's declared capabilities) for calling back into core.
 - Core waits for the worker's `GET /metadata` endpoint before considering it started.
-- Workers are **idle-killed after 5 minutes** of inactivity (checked every minute, `server/services/plugin-manager.service.ts`). When the pool is full, the least recently active worker is evicted via `makeRoomInPool` in `server/services/plugin-runner.service.ts`. Never rely on the process staying alive — this is why crons are scheduled by core, not the worker.
+- Workers are **idle-killed after 5 minutes** of inactivity (checked every 5 minutes, `server/services/plugin-runner.service.ts`). When the pool is full, the least recently active worker is evicted via `makeRoomInPool` in `server/services/plugin-runner.service.ts`. Never rely on the process staying alive — this is why crons are scheduled by core, not the worker.
 
 ### Canonical directory layout
 
@@ -108,7 +108,7 @@ The fields core actually reads from `package.json → "hay-plugin"` (interface `
 | `inactivity`          | `object`   | Channel-specific inactivity timing: `{ warningMinutes, closeMinutes }` — overrides the global default for conversations on this channel                        |
 | `network`             | `object`   | Network constraints for the worker (e.g. allowed outbound hosts)                                                                                               |
 | `oauthProviderInstall`| `boolean`  | If `true`, the provider's app store can start the install flow (the plugin's own callback URL is sent as `redirect_uri`)                                        |
-| `credentials`         | `array`    | Array of secret declarations (`{ key, label, description?, required? }`); the worker pulls values at runtime via the `credentials.get` plugin API procedure     |
+| `credentials`         | `array`    | Array of `CredentialDeclaration` objects (`{ name, source: "config" \| "auth", capability, hosts?, allowEnv? }`). `name` is a config field key or `"auth"` for the connected-account credentials; `source` says whether the secret comes from config or auth state; `capability` gates which workers can pull it; `hosts` documents where the credential is sent; `allowEnv` controls whether the field's server-wide env fallback is accepted. The worker pulls values at runtime via the `credentials.get` plugin API procedure |
 | `setup`               | `object`   | `HayPluginSetupHints`: declares setup checklist items, business types, group, and handles for guided onboarding                                                |
 | `autoActivate`        | `boolean`  | Legacy (document importers)                                                                                                                                    |
 | `trpcRouter`          | `string`   | Legacy (document importers): path to a tRPC router loaded in-process                                                                                          |
@@ -692,9 +692,12 @@ These labels are not the `tools.<name>.label` in the plugin's [i18n bundle](#int
 ```typescript
 productSource.upsert(products: CanonicalProduct[]): Promise<{ upserted: number; errors: number }>
 productSource.delete(externalId: string): Promise<{ removed: boolean }>
+productSource.prune(keepExternalIds: string[]): Promise<{ removed: number }>
 ```
 
-`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
+`prune` is for catalog reconciliation after a full sync: pass the ids of every product still in the upstream catalog and core removes the rest.
+
+`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `descriptionShortHtml` (raw HTML; core converts to sanitized markdown), `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
 
 ---
 
@@ -748,7 +751,7 @@ Workers call back into core using the injected `HAY_API_URL` + `HAY_API_TOKEN` (
 
 ### Legacy REST callback endpoints
 
-An older Express router still exists alongside the tRPC callback API, mounted at `/v1/plugin-api` (`server/routes/v1/plugin-api/index.ts`), authenticated with the same worker JWT: `POST /send-email` (requires an `email` capability — a legacy value outside the SDK's `PluginCapability` union, used by the Email inbox plugin, `plugins/core/email-channel`), `POST /mcp/register-local`, `POST /mcp/register-remote`, and `GET /health`. New plugins should use the tRPC procedures; the REST surface is kept for the Email inbox send path.
+An older Express router still exists alongside the tRPC callback API, mounted at `/v1/plugin-api` (`server/routes/v1/plugin-api/index.ts`), authenticated with the same worker JWT: `POST /send-email` (requires an `email` capability — a legacy value outside the SDK's `PluginCapability` union, used by the Email inbox plugin, `plugins/core/email-channel`) and `GET /health`. MCP registration is handled exclusively by the tRPC procedures (`mcp.registerLocal` / `mcp.registerRemote`). New plugins should use the tRPC procedures; the REST surface is kept for the Email inbox send path.
 
 ---
 

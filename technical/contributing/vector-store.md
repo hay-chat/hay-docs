@@ -94,6 +94,7 @@ The `embeddings` table structure:
 2. **HNSW index** (`embeddings_embedding_hnsw_idx`) on `embedding` using cosine distance for similarity search (`m=16, ef_construction=64`)
 3. **B-tree index** (`idx_embeddings_org_metadata_conversation`) on `(organization_id, (metadata->>'conversationId'))` — supports the GDPR-related `deleteByConversationIds` and `findByConversationIds` methods
 4. **B-tree index** (`idx_embeddings_org_metadata_message`) on `(organization_id, (metadata->>'messageId'))` — supports `deleteByMessageIds` and `findByMessageIds`
+5. **B-tree index** (`embeddings_document_id_idx`) on `document_id` — supports FK cascade deletes when documents are removed (without it, Postgres does a full table scan on every document delete)
 
 ### Performance Optimization
 
@@ -160,6 +161,10 @@ Find all embeddings associated with the given conversation IDs.
 #### `findByMessageIds(orgId: string, messageIds: string[])`
 
 Find all embeddings associated with the given message IDs.
+
+#### `deleteByOrganizationIdInBatches(organizationId: string, batchSize?: number)`
+
+Delete all embeddings for an organization in batches (default 2 000 rows per statement) to stay within statement timeout limits on large organizations. Runs outside any transaction. Use `deleteByOrganizationId` for single-statement deletion within a transaction.
 
 #### `getStatistics(organizationId)`
 

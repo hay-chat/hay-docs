@@ -55,7 +55,7 @@ Sensible defaults that work out of the box.
 
 ```typescript
 // Core plugins are auto-discovered from plugins/core/ at startup via PluginManagerService.discoverPlugins()
-// Custom plugins are uploaded via the plugin upload service to plugins/custom/{orgId}/
+// Custom plugins are uploaded via the plugin upload service to plugins/custom/{organizationId}/
 ```
 
 #### 3. Fail Fast, Fail Loud
@@ -162,7 +162,7 @@ describe("DataRetentionService", () => {
     const service = setupService();
     const org = createTestOrg({ retentionDays: 30 });
 
-    const result = await service.anonymizeExpired(org);
+    const result = await service.anonymizeExpiredConversations();
 
     expect(result.anonymizedCount).toBeGreaterThan(0);
   });
@@ -180,9 +180,10 @@ describe("DataRetentionService", () => {
 /**
  * Processes a conversation through the orchestrator pipeline.
  *
- * The trigger (customer_message, inactivity, etc.) comes from the
- * RabbitMQ queue message, not as a parameter. The method acquires
- * a lock internally and skips processing if the lock is held.
+ * Delegates to `runConversation`, which handles perception, retrieval,
+ * and execution layers. Locking and RabbitMQ queue consumption are
+ * handled by the separate `OrchestratorWorker` — this method is
+ * invoked after the worker has already acquired the lock.
  *
  * @param conversationId - The ID of the conversation to process
  *

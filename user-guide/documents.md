@@ -90,8 +90,8 @@ After upload:
 
   > **Note:** Category isn't a separate field stored alongside Type — it maps directly to the document's **Type** (see [Viewing Documents](#viewing-documents)). "API" and "Technical" both map to the **Reference** type.
 
-- Set the document status: **Draft**, **Published**, or **Archived**. Hay also sets a document to **Processing** while it's being ingested, or **Error** if ingestion fails — these two are system-managed and not chosen manually. A document can also briefly be in an internal **Under Review** state, which isn't user-selectable.
-- Click **Save**
+- Check **Make available** to publish the document immediately (unchecked saves it as Draft). Status management (Draft, Published, Archived) is available on the document detail page after upload.
+- Click **Start Upload**
 
 ## Types of Documents to Upload
 

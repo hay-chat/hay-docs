@@ -23,8 +23,8 @@ Hay works where your team already does. You can connect integrations now or skip
 
 1. Go to **Integrations** → **Marketplace** in the left sidebar _(admin/owner only)_
 2. Browse available integrations (Shopify, WhatsApp, Zendesk, etc.)
-3. Click **Connect** on an integration you want to add
-4. Follow the connection steps on its settings page
+3. Click on an integration to open its detail page, then click **Connect**
+4. Follow the connection steps
 
 **Popular integrations:**
 
@@ -47,6 +47,7 @@ Your assistant is the AI that answers your customers. Hay has one per organizati
    - **Instructions:** the assistant's general behavior, in the rich text editor (how to greet customers, what topics to avoid, when to escalate)
    - **Initial Greeting Message** _(optional)_**:** the first message customers see
    - **Tone:** Professional, Casual or Enthusiastic
+   - **Things to Avoid** _(optional)_**:** topics or behaviors the assistant should steer clear of
 
 3. Click **Save Changes**
 
@@ -63,7 +64,7 @@ Teach your assistant by adding your existing support materials.
    - **Write Document** - create a document from scratch
    - **Import Document** - upload files (PDF, TXT, MD, DOC, DOCX, PPT, PPTX, HTML, JSON, CSV) or import from a website
 
-3. When importing from a website, choose **Import from Website**, enter the URL, click **Discover Pages**, pick the pages you want and finish the import
+3. When importing from a website, choose **Import from Website**, enter the URL and click **Connect website**. Pick the pages you want on the source page that opens and finish the import
 4. Wait a few seconds while Hay processes and learns from your documents
 
 **What makes good training material?**
