@@ -50,7 +50,7 @@ The agent cannot act on a claim. Refunds, return labels, evidence and messages t
 ### Post-sale messages
 
 - **Read** a sale's conversation with the buyer, without marking it as read, and see whether you can reply
-- **Reply to the buyer** in that conversation
+- **Reply to the buyer** in that conversation. Only your own team can ask the agent to send a reply (in the playground). A customer chatting with the agent cannot get it to post in a buyer-seller conversation, even with the sale number and nickname
 
 Mercado Livre limits post-sale messaging, and the agent follows its rules:
 
@@ -67,7 +67,7 @@ Your store plugins (Shopify, Nuvemshop, WooCommerce and others) recognise order 
 
 ## Approvals
 
-Reading tools run straight away. Answering a question publishes a permanent public answer in your name, so it always waits for a person's approval while action approvals are on. Replying to a buyer in a sale's conversation runs without approval by default, because it moves no money and the tool checks Mercado Livre's rules and the buyer's sale number and nickname before posting. See [Action approvals](/docs/user-guide/action-approvals/).
+Reading tools run straight away. Answering a question publishes a permanent public answer in your name, so it always waits for a person's approval while action approvals are on. Replying to a buyer in a sale's conversation only works for your own team, and runs without approval by default because it moves no money and the tool checks Mercado Livre's rules before posting. See [Action approvals](/docs/user-guide/action-approvals/).
 
 ## Limits
 

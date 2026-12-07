@@ -57,7 +57,7 @@ New payments can take up to 3 hours to show up when searching by order number or
 ### Payment links and invoices
 
 - Resend the payment link of an unpaid PayPal order or invoice, only after the email or phone the customer gives matches the one on it
-- Send a new PayPal invoice the customer can pay by PayPal or card. The agent confirms the amount, what it is for and the email first. If you pass an order or booking number, asking twice returns the same open invoice instead of a second one. Sending an invoice is not a refund and runs without approval
+- Send a new PayPal invoice the customer can pay by PayPal or card. The agent confirms the amount, what it is for and the email first. If you pass an order or booking number, asking twice returns the same open invoice instead of a second one (its link is only shown to you or to the verified customer it was sent to). The amount is chosen in the conversation, so Hay.chat holds every new invoice for a person's approval under your action policy
 
 ## Limits
 

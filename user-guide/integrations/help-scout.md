@@ -51,7 +51,8 @@ The integration gives the agent up to 10 tools.
 ## Privacy and safety
 
 - The agent only looks a customer's history up for a customer whose identity is verified, and only their own
-- A customer who is not verified must give the email the conversation was opened with before the agent can open it or add a note to it
+- The agent only opens a conversation for a verified customer whose email is on it (or for your team in the dashboard). A customer who is not verified cannot read a conversation, even by typing its email
+- A customer who is not verified must give the email the conversation was opened with before the agent can add a note to it
 - Replying, assigning, tagging and changing a conversation's status only work for a verified customer's own conversations (or from your team in the dashboard)
 - Internal notes, phone call logs and your private notes about a customer are never shown to customers, and neither are your teammates' email addresses
 - A reply to the customer is emailed in your team's name and cannot be unsent. If you use approvals, you can hold replies, assignments, tag changes and status changes for review

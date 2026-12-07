@@ -38,7 +38,7 @@ The integration gives the agent 5 tools. All of them only read: the agent never 
 - Open a sale by the number the customer has
 - See its status, what is still pending, the items with their prices, the totals, the payment method and the installments
 - For each installment still to be paid, get the boleto, Pix or payment link you issued in Conta Azul
-- The customer must be verified, or give the CPF/CNPJ, email or phone you have on file for them, before anything is shared
+- The customer must be verified, or give the email or phone you have on file for them, before anything is shared. A CPF/CNPJ alone is never enough, because it is printed on invoices and boletos; if the customer also gives one, it must match too
 
 ### Charges and payment links
 

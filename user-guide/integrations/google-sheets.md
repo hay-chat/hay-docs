@@ -61,6 +61,7 @@ Tabs without the email column can be read by anyone in the chat, so only list ta
 
 - Hay can only open spreadsheets it created. Pasting the link of a spreadsheet you made yourself won't work; copy its tabs into Hay's spreadsheet instead.
 - Google allows about 60 reads and 60 changes per minute for each connected account. On a very busy day the agent may be told to wait a minute and try again.
+- To stop a chat from filling your sheet with junk rows, customer conversations can only add a few rows in a short time: in any 10 minutes, 10 rows per verified customer and 30 rows in total from customers who aren't verified. Past that, the agent hands the conversation to your team instead. Your team in the playground has no limit.
 - The agent reads up to 5,000 rows per tab. Split bigger tabs or archive old rows.
 - Each search returns up to 20 rows; the agent asks the customer for more detail when there are more.
 - Columns without a header, and hidden columns, are ignored.

@@ -38,7 +38,7 @@ The integration gives the agent 7 tools.
 
 ### Handing off to your team
 
-- **Create a ticket** with a subject and a summary of what the customer needs, optionally with the conversation, a priority and a department (by name, e.g. "Billing"). If the customer is not a contact yet, Zoho Desk creates the contact
+- **Create a ticket** with a subject and a summary of what the customer needs, optionally with the conversation, a priority and a department (by name, e.g. "Billing"). If the customer is not a contact yet, Zoho Desk creates the contact. The customer only sees a short neutral line as the ticket's message; the summary and conversation go in a private comment for your team
 - **Add a private comment** to a ticket, visible only to your team
 - When nobody on your team is available, Hay.chat can also raise a Zoho Desk ticket for the conversation by itself. The ticket holds the conversation, and a private comment holds the summary for your team and a link back to the conversation in Hay.chat. You can prefill the department, priority, classification and category
 
@@ -56,7 +56,7 @@ Replies and ticket updates run straight away unless you turn on approval for the
 ## Privacy and limits
 
 - The agent only shows, replies to, comments on or changes a ticket when Hay.chat has verified who the customer is (for example a signed-in customer on your website chat), and only their own tickets. An email typed in the chat is not enough. Your team can look anyone up from the dashboard playground
-- Anyone chatting can ask for a ticket to be opened, because that only adds a ticket for your team. A verified customer can only open a ticket for themselves
+- Anyone chatting can ask for a ticket to be opened, because that only adds a ticket for your team. A verified customer can only open a ticket for themselves. If Hay.chat could not verify that the customer owns the email or phone they gave, the private comment starts with "Identity not verified": check who you are talking to before sharing account details
 - Only the standard statuses and priorities are used; custom ones you added in Zoho Desk are not offered
 - A reply needs a support email address in the ticket's department. Without one, the agent leaves a private comment instead
 - New or changed tickets and articles can take a few minutes to show up in search

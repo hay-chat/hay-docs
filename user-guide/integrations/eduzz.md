@@ -52,7 +52,7 @@ When a buyer asks for their money back, the agent hands the conversation to your
 - **Send the change-card email:** Eduzz emails the subscriber a link to change the card their subscription is charged to, for a declined or expired card
 - **Cancel a subscription** so it is not charged again. Cancelling does not refund anything. If the buyer has more than one subscription, the agent asks which one
 
-Cancellations wait for a person to approve them by default. See [Action approvals](/docs/user-guide/action-approvals/).
+Sending the change-card email and cancelling only work for a buyer who is verified in the conversation and is the subscriber; for anyone else the agent hands off to your team. Cancellations also wait for a person to approve them by default. See [Action approvals](/docs/user-guide/action-approvals/).
 
 ### Products
 
@@ -61,7 +61,7 @@ Cancellations wait for a person to approve them by default. See [Action approval
 
 ## Privacy
 
-The agent only shows a buyer their own purchases and subscriptions: the buyer must be verified in the conversation, or give the email, phone or CPF/CNPJ used at checkout, and it must match. CPF/CNPJ, phone numbers and addresses are used to match the buyer but never shown in the conversation.
+The agent only shows a buyer their own purchases and subscriptions: the buyer must be verified in the conversation, or give the email or phone used at checkout, and it must match. A CPF/CNPJ alone is never enough, because it is printed on invoices and boletos; if the buyer also gives one, it must match too. CPF/CNPJ, phone numbers and addresses are used to match the buyer but never shown in the conversation.
 
 ## Limits
 
