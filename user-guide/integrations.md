@@ -80,6 +80,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
 - [Calendly](/docs/user-guide/integrations/calendly/) - Find open times, book or send a booking link, and manage meetings
 - [Cloudbeds](/docs/user-guide/integrations/cloudbeds/) - Hotel info, availability, reservations, date changes and cancellations with approval
+- [Guesty](/docs/user-guide/integrations/guesty/) - Reservations, check-in details, availability, and requests for short-term rentals
 - [Google Calendar](/docs/user-guide/integrations/google-calendar/) - Offer open times, book, move and cancel appointments straight in Google Calendar
 
 **Help desk & knowledge**
