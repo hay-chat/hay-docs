@@ -67,6 +67,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Mercado Pago](/docs/user-guide/integrations/mercadopago/) - Payments, Pix codes, and refunds
 - [Pagar.me](/docs/user-guide/integrations/pagarme/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
 - [PagBank](/docs/user-guide/integrations/pagbank/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
+- [Appmax](/docs/user-guide/integrations/appmax/) - Check an order's payment, see subscriptions, and refund card or Pix orders with approval
 - [PayPal](/docs/user-guide/integrations/paypal/) - Find payments, check refunds and disputes, refund with approval, and send invoices
 - [Asaas](/docs/user-guide/integrations/asaas/) - Pix, boleto and card charges, second copies, subscriptions, and refunds with approval
 
