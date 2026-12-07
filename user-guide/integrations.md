@@ -59,6 +59,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Stripe](/docs/user-guide/integrations/stripe/) - Payments, refunds, subscriptions, and invoices
 - [Klaviyo](/docs/user-guide/integrations/klaviyo/) - Profiles, lists, segments, campaigns, flows, events, and templates
+- [Drip](/docs/user-guide/integrations/drip/) - Subscribers, tags, events, unsubscribes, and starting approved email sequences
 - [Mercado Pago](/docs/user-guide/integrations/mercadopago/) - Payments, Pix codes, and refunds
 - [Pagar.me](/docs/user-guide/integrations/pagarme/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
 - [PagBank](/docs/user-guide/integrations/pagbank/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
