@@ -39,6 +39,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Nuvemshop / Tiendanube](/docs/user-guide/integrations/nuvemshop/) - Orders, Pix payment links, tracking, goodwill coupons, and products
 - [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
 - [Kiwify](/docs/user-guide/integrations/kiwify/) - Look up a buyer's purchases, payment and access, and refund with approval
+- [Hotmart](/docs/user-guide/integrations/hotmart/) - Purchases, boletos, subscriptions, course access, and refunds with approval
 
 **Shipping**
 
