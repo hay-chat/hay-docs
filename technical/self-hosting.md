@@ -1,7 +1,7 @@
 ---
 layout: docs.njk
 title: Self-Hosting Configuration
-description: Environment variables for self-hosted Hay.chat installations - AI providers, EU-only processing, push alerts, telemetry, help centers and operator integrations.
+description: Environment variables for self-hosted Hay.chat installations - AI providers, the Jev fast classifier, EU-only processing, push alerts, telemetry, help centers and operator integrations.
 section: technical
 navGroup: Introduction
 navOrder: 4
@@ -32,6 +32,25 @@ Chat models can come from OpenAI, Anthropic, Gemini, or any OpenAI-compatible en
 - `custom`: loose JSON that Hay.chat validates and repairs, for unknown hosts
 
 The `LLM_*` settings are the default for calls with no organization and the fallback for organizations that have not chosen their own provider under **Settings** → **AI Models**. Embeddings ignore them and always use `OPENAI_API_KEY`, because the vector column and index are sized for one embedding model.
+
+## Fast classifier (Jev)
+
+Some steps of a turn only classify: they pick a label or answer yes or no. Hay.chat can send these to [Jev](https://docs.typesafe.ai/), a typed classifier from TypeSafe AI that answers in about 0.2 seconds, and keep the language model as the fallback. It is off unless you turn it on.
+
+| Variable | What it does |
+| --- | --- |
+| `JEV_ENABLED` | Set to `true` to turn it on. Default `false`. |
+| `JEV_API_KEY` | Key from the [TypeSafe console](https://console.typesafe.ai/keys). Required when enabled. |
+| `JEV_MODEL` | Model version. Default `jev-1.14.0`. The confidence thresholds were tuned against this version, so test before you change it. |
+| `JEV_TIMEOUT_MS` | How long a step waits for Jev before it uses the language model. Default `1500`. |
+
+When enabled, these steps ask Jev first: intent, sentiment and language detection, playbook selection, the check that a "thanks, bye" really ends the conversation, the spam classifier, and a first pass on three reply guardrails (action claim, company interest and fact grounding).
+
+- **The language model still decides whenever Jev is unsure, fails or times out.** After three failed calls in a row, Jev is skipped for 60 seconds.
+- **On the guardrails Jev can only clear a reply, never block one.** A reply it does not clear goes through the full language-model check.
+- **Not every organization uses it.** Organizations with **Process AI in the EU only** turned on, and organizations that chose their own provider under **Settings** → **AI Models**, never send data to Jev.
+
+Jev is hosted in the United States. If you turn it on, customer messages, draft replies and the documents a reply is checked against are sent to TypeSafe AI, so add it to your own list of processors.
 
 ## EU-only AI processing
 
