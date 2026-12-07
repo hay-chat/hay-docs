@@ -14,7 +14,9 @@ Tray (Tray Commerce) is a Brazilian e-commerce platform. Connecting your store t
 1. In your Tray admin, go to **Meus aplicativos** → **Instalar novos aplicativos**, find **Hay.chat** and install it
 2. Back in **Meus aplicativos**, find Hay.chat and click **Acessar**. Copy the code shown there
 3. In the Hay.chat dashboard, go to **Integrations** → **Marketplace**, find **Tray** and click **Connect**
-4. Enter your **store address** (for example `https://www.minhaloja.com.br`) and paste the **authorization code**, then save
+4. Enter your store's **Tray address**, the one ending in `.commercesuite.com.br` (for example `https://minhaloja.commercesuite.com.br`), and paste the **authorization code**, then save
+
+Use the `commercesuite.com.br` address even if your store runs on its own domain. Hay.chat sends its Tray app key only to servers Tray runs, never to an address on a domain someone else controls.
 
 Hay.chat checks the code with your store when you save. It renews the access to your store by itself, so there is nothing to refresh by hand. If Tray stops accepting it (for example after you uninstall and reinstall the app), the agent tells customers it cannot look up orders and hands them to your team: copy the new code from **Meus aplicativos** and paste it again.
 
@@ -29,12 +31,12 @@ The integration gives the agent 9 tools. There is no store-wide order browsing, 
 - Track an order: carrier, tracking code and link, shipping date, estimated delivery and whether it was delivered
 - Add an internal note to an order for your team
 
-Before the agent shows or changes an order, the customer must be verified in the conversation, or give the email or phone used on the order. Tracking needs only the order number, because it shows no personal data.
+Before the agent shows, tracks or changes an order, the customer must be verified in the conversation, or give the email or phone used on the order.
 
 ### Cancellations and status changes
 
 - **Cancel an order** only while it has not left the store: no tracking code, no shipping date, and a status that does not say it was sent or delivered. Paid orders need an explicit confirmation, and the agent never says the money was returned: refunds are made by your team through your payment provider.
-- **Change an order's status** to another of your own statuses, by name (for example "A ENVIAR"). Cancelling always goes through the cancel tool and its checks.
+- **Change an order's status** to another of your own statuses, by name (for example "A ENVIAR"). Only your team can do this, never on a customer's request, and it always waits for a person's approval. Cancelling always goes through the cancel tool and its checks.
 
 The agent writes a note on the order each time it cancels it or changes its status.
 

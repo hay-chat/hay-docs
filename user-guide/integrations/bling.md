@@ -31,7 +31,7 @@ The integration gives the agent 8 tools.
 
 - Open an order by the number the customer has: the number from your online store, the marketplace order number (for example a Mercado Livre sale) or the Bling number
 - See the status, sales channel, items, totals, installments, carrier, delivery address, tracking codes and invoice
-- The customer must be verified, or give the email, phone or CPF/CNPJ used on the order, before anything is shared
+- The customer must be verified, or give the email or phone used on the order, before anything is shared. A CPF/CNPJ alone is not enough, because it is printed on invoices and boletos; when the customer gives one it is checked as well
 - If the number looks like a marketplace order that is not in Bling, the agent tells the customer how to get help on that marketplace
 
 ### Track the delivery

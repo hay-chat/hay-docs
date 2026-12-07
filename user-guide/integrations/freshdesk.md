@@ -28,19 +28,22 @@ The integration gives the agent 8 tools.
 ### Customers and tickets
 
 - **Find a customer** by email or phone, with their 5 most recently updated tickets. A customer can only look up themselves.
-- **Open a ticket** by its number to see its status, priority, whether someone is assigned, and the latest public replies. Private notes are never shown. The customer must be verified, or give the email or phone on the ticket, before anything about it is shared or changed.
+- **Open a ticket** by its number to see its status, priority, whether someone is assigned, and the latest public replies. Private notes are never shown. Only a verified customer can open their own tickets.
 
 ### Handing off to your team
 
-- **Create a ticket** with a subject and a summary of what the customer needs, optionally with the conversation, a priority, a group (by name, e.g. "Billing") and tags. Every ticket Hay.chat opens is tagged `hay_chat_handoff`, so you can build a view or automation on it.
-- **Add a private note** to a ticket, visible only to your team.
-- When nobody on your team is available, Hay.chat can also raise a Freshdesk ticket for the conversation by itself. The ticket holds the conversation, and a private note holds the summary for your team and a link back to the conversation in Hay.chat. You can prefill the group, priority, type, tags and your custom ticket fields.
+- **Create a ticket** with a subject and a summary of what the customer needs, optionally with the conversation, a priority, a group (by name, e.g. "Billing") and tags. The customer only sees a short neutral description; the summary and conversation go in a private note for your team. Every ticket Hay.chat opens is tagged `hay_chat_handoff`, so you can build a view or automation on it.
+- If the customer is not verified (Hay.chat could not confirm they own the email or phone they typed), the ticket is also tagged `hay_identity_unverified` and its private note starts with "Identity not verified". Check who you are talking to before sharing account details.
+- **Add a private note** to a ticket, visible only to your team. The customer must be verified, or give the email or phone on the ticket.
+- When nobody on your team is available, Hay.chat can also raise a Freshdesk ticket for the conversation by itself. The customer sees a short neutral description; a private note holds the summary, the conversation and a link back to it in Hay.chat. You can prefill the group, priority, type, tags and your custom ticket fields.
 
 ### Working on tickets
 
+Replying, assigning and updating only work on a verified customer's own tickets (or from your team in the dashboard). Typing the email on a ticket is not enough.
+
 - **Reply** on a ticket. Freshdesk emails the reply to the customer.
 - **Assign** a ticket to an agent (by email or name) or a group. If a name matches more than one agent or group, the AI asks which one you mean instead of guessing.
-- **Update** a ticket's status (open, pending, resolved, closed), priority (low, medium, high, urgent) and tags. Tags are added or removed; the ones already on the ticket are kept.
+- **Update** a ticket's status (open, pending, resolved, closed), priority (low, medium, high, urgent) and tags. Tags are added; the ones already on the ticket are kept. Removing tags is only possible from your team in the dashboard.
 
 ### Help center
 

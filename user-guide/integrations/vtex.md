@@ -21,7 +21,7 @@ Hay.chat connects with a VTEX **application key** and **token**. Create one with
    | OMS | OMS access | **List Orders** | Find a customer's orders by email or CPF |
    | OMS | OMS access | **Cancel order** | Cancel orders (leave out if the agent should never cancel) |
    | Checkout | CheckoutResources | **Orders Full Access** | Add notes to an order's history (leave out if you don't want notes) |
-   | Dynamic Storage | Dynamic storage generic resources | **Read only documents** | Find customer profiles (CL) and the customer's real email on an order |
+   | Dynamic Storage | Dynamic storage generic resources | **Read only documents** | Find customer profiles (CL), the customer's real email on an order, and list a customer's orders |
    | Logistics | Logistics access | **Logistics inventory read only** | Check stock per warehouse |
 
    Product search uses VTEX's public search and needs no extra permission. "Orders Full Access" also allows changing orders through other VTEX APIs; Hay.chat only uses it to add notes, but you can leave it out.
@@ -44,7 +44,7 @@ The integration gives the agent 8 tools, one for each support task. It does not 
 - Open an order by the number the customer has (for example `1234567890123-01`, or the short number `501456`): status, items, payment (including the boleto or Pix link of an unpaid order), delivery address and estimate
 - Add an internal note to the order's history in VTEX. The customer does not see it.
 
-Before showing or changing an order, the agent checks it belongs to the person asking: a verified customer sees only their own orders, and anyone else must give the email, phone or CPF/CNPJ used on the order.
+Before showing or changing an order, the agent checks it belongs to the person asking: a verified customer sees only their own orders, and anyone else must give the email or phone used on the order. A CPF/CNPJ alone is not enough, because it is printed on invoices and boletos.
 
 ### Tracking and invoices
 

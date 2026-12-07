@@ -29,7 +29,7 @@ The integration gives the agent 8 tools. The agent only opens an order after the
 
 ### Orders and tracking
 
-- Look up an order by the number the customer sees, once the customer's email, phone or CPF/CNPJ matches the order (customers verified by your website skip this step)
+- Look up an order by the number the customer sees, once the customer's email or phone matches the order (customers verified by your website skip this step). A CPF/CNPJ alone is not enough, because it is printed on invoices and boletos; when the customer gives one it is checked as well
 - Explain the order status in plain words (Aguardando Pagamento, Pedido Pago, Em Separação, Faturado, Pedido Enviado…), with the status history
 - Show items, totals, payment method, card brand and installments, shipping method and delivery time
 - Give the tracking code and, for labels bought through Enviali, the carrier's latest updates. For other carriers the agent gives the code so the customer can check the carrier's site
@@ -37,7 +37,7 @@ The integration gives the agent 8 tools. The agent only opens an order after the
 
 ### Customers
 
-- Find the customer's account by email, with saved addresses and recent orders, and list their order history. Loja Integrada can only search customers by email, so a CPF is used to confirm an order, not to search for one
+- Find the customer's account by email, with saved addresses and recent orders, and list their order history. Loja Integrada can only search customers by email, so a CPF is only used as an extra check on an order, not to search for one
 
 ### Cancellations
 
