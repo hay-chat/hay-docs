@@ -58,3 +58,4 @@ The integration gives the agent 7 tools. Their names match the [Cal.com](/docs/u
 - It does not book recurring appointments, or into calendars the connected account doesn't own.
 - If two customers grab the same time at the very same moment, both bookings can go through; the agent re-checks right before booking to make this rare.
 - Appointments you create yourself in Google Calendar are not visible to the agent as bookings (they only block the time).
+- **Booking limits:** anyone in the chat can book, so the agent books at most 3 appointments per email address in an hour, and at most 30 appointments an hour in total for customers Hay.chat has not verified. Past that, it hands the conversation to your team.

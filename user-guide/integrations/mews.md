@@ -34,7 +34,7 @@ The integration gives the agent 6 tools. The agent only opens a reservation afte
 
 ### Reservations
 
-- **Find a reservation** by its confirmation number, or by the booking reference of the travel site the guest booked on, once the guest gives the last name, email or phone the reservation is under (guests verified by your website skip this step)
+- **Find a reservation** by its confirmation number, or by the booking reference of the travel site the guest booked on, once the guest gives the last name, email or phone the reservation is under (guests verified by your website skip this step). A wrong number and a wrong name get the same answer, so nobody can use the chat to find out whether a reservation exists. Reservations booked by a company are left to your team
 - Explain the reservation in plain words: arrival and departure dates, check-in and check-out times, status (enquiry, confirmed, checked in, checked out, cancelled), room type, rate and number of guests
 - Show the **balance**: what has been charged, what has been paid and what is left to pay. Payments made on a separate bill may not show, so the agent tells the guest that the front desk confirms the final amount
 - **List a verified guest's stays** when they do not have their confirmation number
@@ -50,7 +50,7 @@ The integration gives the agent 6 tools. The agent only opens a reservation afte
 
 ### Passing requests to your team
 
-- **Add a staff note**: the agent creates a task in Mews for your team (late arrival, extra bed, invoice, complaint, special occasion), linked to the guest's reservation when there is one. The agent tells the guest your team has the request and does not promise the outcome
+- **Add a staff note**: the agent creates a task in Mews for your team (late arrival, extra bed, invoice, complaint, special occasion), linked to the guest's reservation when there is one. When the guest is not verified, the task says the contact details were typed in the chat and not checked. The agent tells the guest your team has the request and does not promise the outcome
 
 ## Limits
 

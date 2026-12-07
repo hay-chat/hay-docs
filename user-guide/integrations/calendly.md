@@ -49,3 +49,4 @@ These three only work for a customer whose identity Hay.chat has verified (for e
 - **Rescheduling:** Calendly does not let apps move a meeting. The agent sends the customer their own reschedule link, which keeps the meeting's history in Calendly.
 - **Group meetings:** the agent will not cancel a meeting that other people are also booked on, because Calendly would cancel it for everyone. It gives the customer their own cancel link instead.
 - Meetings that have already started or ended cannot be cancelled.
+- **Booking limits:** anyone in the chat can book, so the agent books at most 3 meetings per email address (the customer's or a guest's) in an hour, and at most 30 meetings an hour in total for customers Hay.chat has not verified. Past that, it hands the conversation to your team.
