@@ -121,14 +121,38 @@ All LLM calls go through `LLMService` (`server/services/core/llm.service.ts`). I
 
 Prompts are file-based markdown templates resolved by `PromptService.getPrompt()` from `server/prompts/{lang}/` — to change what a layer says to the LLM, edit the prompt file, not the layer code.
 
+### Jev: the fast path for classification steps
+
+Steps that only classify can ask Jev (TypeSafe System One, a typed classifier, ~0.2 s per request) before they call the LLM. It is off unless `JEV_ENABLED=true` and `JEV_API_KEY` are set (see [Self-Hosting Configuration](../self-hosting.md)).
+
+- `server/services/jev/jev.service.ts` — `askJev({ caller, organizationId, state, questions })` sends one request with typed questions (`choice`, `noul` = yes/no probability). It **never throws**: it returns `null` when Jev is off, the organization is not eligible, the request fails or times out (`JEV_TIMEOUT_MS`, default 1500), an answer is malformed, or the breaker is open (3 failures in a row → skipped for 60 s). `null` always means "run the LLM path".
+- Eligibility is `llmProviderFactory.usesManagedDefault(organizationId)`: EU-only organizations and organizations with their own provider never reach Jev.
+- `server/orchestrator/jev-steps.ts` — perception and playbook selection.
+- `server/services/jev/jev-checks.ts` — guardrail pass-gates, closure validation and the spam classifier.
+- Every call emits a usage event with provider `typesafe`, and logs `"Jev completed"` at debug under the module `jev`.
+
+| Step | Jev decides when | Otherwise |
+| --- | --- | --- |
+| Perception | intent and language confidence ≥ 0.5 | LLM, tier `medium` |
+| Playbook selection | confidence ≥ 0.6 (one `choice` option per playbook plus `none`; at most 254 playbooks) | LLM, tier `medium` |
+| Action-claim guardrail | the reply claims no action (probability ≤ 0.1) → pass | full LLM check |
+| Company-interest guardrail | `none` with confidence ≥ 0.9 → pass | full LLM check |
+| Grounding guardrail | grounded or claim-free (probability ≥ 0.9) → that score | full LLM check |
+| Closure validation | probability ≥ 0.85 or ≤ 0.15 | LLM, tier `medium` |
+| Spam classifier | probability ≥ 0.85 or ≤ 0.15 | LLM, tier `easy` |
+
+On the guardrails Jev is a **pass-gate only**: it can clear a reply and never blocks one, so every block, re-plan and escalation still carries the LLM's reasoning. The certainty check is not sent to Jev. The thresholds are constants next to each function; they were tuned against `jev-1.14.0` on labelled cases, so re-run those cases before changing the model or a threshold.
+
+When adding a step, keep the same contract: a function that returns `null` for "LLM decides", called at the top of the existing LLM path.
+
 ### Perception (`perception.layer.ts`)
 
-- `perceive(message, conversationId, organizationId)` — one structured-output LLM call (tier `"medium"`, prompt `perception/intent-analysis`) returning `{ intent: {label, score}, sentiment: {label, score}, language }`. Intent/sentiment labels are schema-enum-constrained to `MessageIntent` / `MessageSentiment`; language is an ISO 639-1 code enforced by the JSON-schema pattern `^[a-z]{2}(-[A-Za-z]{2,4})?$` (supports subtags like `pt-PT`, `zh-Hant`).
+- `perceive(message, conversationId, organizationId)` — asks Jev first when enabled (see above), else one structured-output LLM call (tier `"medium"`, prompt `perception/intent-analysis`) returning `{ intent: {label, score}, sentiment: {label, score}, language }`. Intent/sentiment labels are schema-enum-constrained to `MessageIntent` / `MessageSentiment`; language is an ISO 639-1 code enforced by the JSON-schema pattern `^[a-z]{2}(-[A-Za-z]{2,4})?$` (supports subtags like `pt-PT`, `zh-Hant`).
 - Agent selection happens at **conversation creation** with a fallback to the organization default — there is no runtime agent-routing step in the perception layer.
 
 ### Retrieval (`retrieval.layer.ts`)
 
-- `getPlaybookCandidate(messages, playbooks, orgId)` — an LLM (tier `"medium"`) scores active playbooks against the conversation (prompt `retrieval/playbook-selection`); accepted only if score > 0.7, otherwise `null`. Because of the playbook gate, this ideally runs once per conversation rather than every turn.
+- `getPlaybookCandidate(messages, playbooks, orgId)` — asks Jev first when enabled (see above); else an LLM (tier `"medium"`) scores active playbooks against the conversation (prompt `retrieval/playbook-selection`); accepted only if score > 0.7, otherwise `null`. Because of the playbook gate, this ideally runs once per conversation rather than every turn.
 - `getRelevantDocuments(messages, orgId)` — builds the query from the **last 3 customer messages**, runs `vectorStoreService.search(orgId, query, 5)` (top-5 chunks, pgvector), and keeps results with similarity >= 0.25 (`MIN_DOCUMENT_SIMILARITY`). Errors return `[]` — retrieval failure never fails the run.
 
 ### Execution (`execution.layer.ts`)
