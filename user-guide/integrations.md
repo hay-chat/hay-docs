@@ -70,6 +70,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Twenty CRM](/docs/user-guide/integrations/twenty/) - People, companies, notes, and tasks
 - [Pipedrive](/docs/user-guide/integrations/pipedrive/) - Contacts, deals, leads, notes, and follow-up activities
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
+- [Calendly](/docs/user-guide/integrations/calendly/) - Find open times, book or send a booking link, and manage meetings
 
 **Help desk & knowledge**
 
