@@ -61,6 +61,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Klaviyo](/docs/user-guide/integrations/klaviyo/) - Profiles, lists, segments, campaigns, flows, events, and templates
 - [Mercado Pago](/docs/user-guide/integrations/mercadopago/) - Payments, Pix codes, and refunds
 - [Pagar.me](/docs/user-guide/integrations/pagarme/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
+- [PagBank](/docs/user-guide/integrations/pagbank/) - Check Pix, boleto and card payments, resend payment details, and refund with approval
 - [PayPal](/docs/user-guide/integrations/paypal/) - Find payments, check refunds and disputes, refund with approval, and send invoices
 - [Asaas](/docs/user-guide/integrations/asaas/) - Pix, boleto and card charges, second copies, subscriptions, and refunds with approval
 
