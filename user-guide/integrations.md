@@ -59,6 +59,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Stripe](/docs/user-guide/integrations/stripe/) - Payments, refunds, subscriptions, and invoices
 - [Klaviyo](/docs/user-guide/integrations/klaviyo/) - Profiles, lists, segments, campaigns, flows, events, and templates
+- [Mailchimp](/docs/user-guide/integrations/mailchimp/) - Subscribers, sign-ups, tags, unsubscribes, and recent activity
 - [Brevo](/docs/user-guide/integrations/brevo/) - Contacts, lists, unsubscribes, deals, notes, and events
 - [Drip](/docs/user-guide/integrations/drip/) - Subscribers, tags, events, unsubscribes, and starting approved email sequences
 - [Mercado Pago](/docs/user-guide/integrations/mercadopago/) - Payments, Pix codes, and refunds
