@@ -40,6 +40,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Nuvemshop / Tiendanube](/docs/user-guide/integrations/nuvemshop/) - Orders, Pix payment links, tracking, goodwill coupons, and products
 - [VTEX](/docs/user-guide/integrations/vtex/) - Orders, invoices, tracking, stock, order notes, and cancellations with approval
 - [Tray](/docs/user-guide/integrations/tray/) - Orders, tracking, order status, products, and cancellations with approval
+- [Wake Commerce](/docs/user-guide/integrations/wake/) - Orders, tracking, nota fiscal, customers and product stock, read-only
 - [Bagy](/docs/user-guide/integrations/bagy/) - Orders, tracking, stock answers, and cancellations of unshipped orders with approval
 - [Mercado Livre](/docs/user-guide/integrations/mercado-livre/) - Sales, shipment tracking, pre-sale questions, claims, and post-sale messages
 - [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
