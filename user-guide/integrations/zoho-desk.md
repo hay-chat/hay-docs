@@ -21,7 +21,7 @@ There are no API keys to copy. The agent acts as the Zoho Desk agent who connect
 
 Hay.chat asks to read and search tickets, contacts and articles, to create tickets (and the customer's contact when they are new), to reply to and update tickets, and to read your departments and support email addresses. It never asks to delete anything.
 
-**Data centers:** Zoho keeps each account in one data center (US, EU, India, Australia, Japan, Canada, Saudi Arabia, Singapore or UAE), and Hay.chat sends every request to the one your help desk lives in. For now, the one-click connection works for accounts in the US data center (zoho.com); support for the other data centers is on its way. Zoho's China data center is not supported.
+**Data centers:** Zoho keeps each account in one data center (US, EU, India, Australia, Japan, Canada, Saudi Arabia, Singapore or UAE). You don't need to choose: when you sign in, Zoho tells Hay.chat which one your help desk lives in, and Hay.chat connects and sends every request there. Zoho's China data center is not supported.
 
 **Organization ID:** only if the connection fails with an organization error, open the **Advanced** tab and enter your Zoho Desk organization ID (in Zoho Desk: **Setup** → **Developer Space** → **API**).
 

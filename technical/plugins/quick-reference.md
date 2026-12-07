@@ -195,7 +195,7 @@ ctx.register.auth.oauth2({
 });
 ```
 
-The platform runs the entire OAuth dance and auto-refreshes tokens — plugins never touch OAuth endpoints. For non-standard flows, add declarative `tokenExchange`/`tokenRefresh` ops and `scopeSeparator` (see `plugins/core/instagram/src/index.ts` for Instagram's `ig_exchange_token`/`ig_refresh_token`).
+The platform runs the entire OAuth dance and auto-refreshes tokens — plugins never touch OAuth endpoints. Non-standard providers declare the difference instead of writing code: `scopeSeparator`, `clientIdParam`, `redirectUriTrailingSlash`, `codeParam`, `tokenRequestFormat: "json"`, `tokenResponse: { dataPath, errorCodePath }`, `refreshTokenUrl`, `tokenEndpointAuth` (`"basic"` or `{ type: "headers", idHeader, secretHeader }`), `tokenRequestHeaders`, `tokenRequestEnvHeaders` (a header read from a server env var, e.g. an app-owner Bearer token), `tokenHostFromCallbackParam` (per-region accounts server named on the callback, e.g. Zoho's `accounts-server`), and the `tokenExchange`/`tokenRefresh` ops. See the [API Reference](/docs/technical/plugins/api-reference/), `plugins/core/tiktok/src/index.ts`, `plugins/core/zoho-crm/src/index.ts` and `plugins/core/instagram/src/index.ts` (Instagram's `ig_exchange_token`/`ig_refresh_token`).
 
 ### Reading Config & Auth at Runtime
 
@@ -241,7 +241,7 @@ Crons are scheduled by **core**, not the worker (workers are idle-killed after ~
 ctx.register.webhookRouting({
   signature: {
     header: "x-hub-signature-256",
-    format: "sha256-hmac", // also: "sha256-hmac-base64", "svix"
+    format: "sha256-hmac", // also: "sha256-hmac-base64", "svix", "sha256-hmac-timestamped" (+ signatureKey)
     secretEnv: "META_APP_SECRET",
   },
   verificationChallenge: {
@@ -255,6 +255,8 @@ ctx.register.webhookRouting({
 ```
 
 Core verifies the HMAC, answers the GET challenge, extracts routing keys, resolves key → org using the keys returned by `onConnected`, and fans out to each org's worker `POST /webhook`. Reference: `plugins/core/instagram`.
+
+Core answers the provider 200 before forwarding. For a provider that retries a non-2xx answer, add `ack: "after-forward"` so a worker failure becomes a 503 the provider retries (reference: `plugins/core/tiktok`).
 
 ### UI Page (Settings Extension)
 

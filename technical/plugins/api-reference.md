@@ -298,7 +298,16 @@ register.auth.oauth2(options: OAuth2AuthOptions): void
 | `tokenExchange`       | `OAuthTokenOp`           | Declarative one-time token transform run by core right after the code exchange (e.g. Instagram `ig_exchange_token` short→long-lived swap). If it fails, the connect fails. |
 | `tokenRefresh`        | `OAuthTokenOp`           | Declarative custom refresh strategy for providers without a standard `refresh_token` grant (e.g. Instagram `ig_refresh_token`)                                             |
 | `connectFlow`         | `"redirect" \| "client"` | `"redirect"` (default) for a standard server-side redirect; `"client"` for providers that use a client-side code exchange (e.g. Meta Embedded Signup)                       |
-| `tokenRequestFormat`  | `"form" \| "json"`       | Body encoding for the token exchange POST; defaults to `"form"` (URL-encoded). Set to `"json"` for providers that require a JSON body.                                     |
+| `tokenRequestFormat`  | `"form" \| "json"`       | Body encoding of the code exchange and the `refresh_token` grant; defaults to `"form"` (URL-encoded). `"json"` sends the same fields as JSON. |
+| `clientIdParam`       | `string`                 | Name of the authorize-URL parameter carrying the client id; defaults to `"client_id"` (TikTok: `"client_key"`). Token requests always send `client_id`. |
+| `redirectUriTrailingSlash` | `boolean`           | Send the redirect URI with a trailing slash (`…/oauth/callback/`), on the authorize URL and in the code exchange, for providers that require one. Defaults to `false`. |
+| `codeParam`           | `string`                 | Name of the code-exchange field carrying the authorization code; defaults to `"code"` (TikTok: `"auth_code"`). |
+| `tokenResponse`       | `{ dataPath, errorCodePath? }` | For providers that wrap the token response: tokens are read from the object at `dataPath`; a value other than `0` at `errorCodePath` fails the request even on HTTP 200. Applies to the exchange and the refresh. |
+| `refreshTokenUrl`     | `string`                 | Endpoint of the `refresh_token` grant when it is not `tokenUrl`. Takes the same `{shop}` / `{client_id}` placeholders. |
+| `tokenEndpointAuth`   | `"body" \| "basic" \| { type: "headers", idHeader, secretHeader }` | How the client credentials reach the token endpoint: `client_id` / `client_secret` body fields (default), an `Authorization: Basic` header, or two named headers (e.g. `X_CLIENT_ID` / `X_CLIENT_SECRET`). With `"basic"` and `"headers"` neither field is in the body. |
+| `tokenRequestHeaders` | `Record<string, string>` | Extra static headers on the code exchange and the refresh. `Authorization`, `Content-Type`, `Content-Length`, `Accept`, `Host` and `Cookie` cannot be declared. |
+| `tokenRequestEnvHeaders` | `Record<string, { env, prefix? }>` | Token-request headers whose value core reads from a server environment variable (e.g. an app-owner token: `{ Authorization: { env: "MY_PLUGIN_OWNER_TOKEN", prefix: "Bearer " } }`). The value never reaches the plugin. The variable must be in `hay-plugin.env` and the token host in `hay-plugin.oauthHosts`; otherwise, or when the variable is unset, the connect fails without calling the provider. `Authorization` is allowed here unless `tokenEndpointAuth` is `"basic"`. |
+| `tokenHostFromCallbackParam` | `string`          | Name of a callback query parameter in which the provider names the accounts server that issued the code (Zoho: `"accounts-server"`). When present, the code exchange and every refresh go to that origin, on the path of `tokenUrl` / `refreshTokenUrl`. The value must be a bare `https://host` whose host is in `hay-plugin.oauthHosts`; anything else fails the connect. `tokenExchange` / `tokenRefresh` URLs are not changed. |
 
 ```typescript
 interface OAuthTokenOp {
@@ -335,6 +344,32 @@ register.auth.oauth2({
   },
 });
 ```
+
+Scalar fields of the token response other than the standard ones (an account or store id) are kept in the stored credentials under the provider's name. An `expires_in` sent as a string of digits (`"3600"`) is read as a number.
+
+A provider that departs from OAuth 2.0 in other ways declares each difference; every option defaults to the standard behaviour:
+
+```typescript
+register.auth.oauth2({
+  id: "oauth",
+  label: "Connect",
+  authorizationUrl: "https://provider.example/authorize",
+  tokenUrl: "https://accounts.provider.example/oauth/v2/token",
+  clientIdParam: "client_key",
+  redirectUriTrailingSlash: true,
+  tokenRequestFormat: "json",
+  codeParam: "auth_code",
+  tokenResponse: { dataPath: "data", errorCodePath: "code" },
+  refreshTokenUrl: "https://accounts.provider.example/oauth/v2/refresh_token/",
+  tokenEndpointAuth: { type: "headers", idHeader: "X_CLIENT_ID", secretHeader: "X_CLIENT_SECRET" },
+  tokenRequestEnvHeaders: { Authorization: { env: "MY_PLUGIN_OWNER_TOKEN", prefix: "Bearer " } },
+  tokenHostFromCallbackParam: "accounts-server",
+  clientId: ctx.config.field("clientId"),
+  clientSecret: ctx.config.field("clientSecret"),
+});
+```
+
+`tokenRequestEnvHeaders` and `tokenHostFromCallbackParam` only work against hosts the plugin's `package.json` lists in `hay-plugin.oauthHosts`. References: `plugins/core/tiktok/src/index.ts`, `plugins/core/zoho-crm/src/index.ts`.
 
 ### register.route
 
@@ -430,11 +465,12 @@ For providers that deliver **every org's events to a single shared webhook URL w
 
 | Field                   | Description                                                                                                                                                                                                                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `signature`             | `{ header, format, secretEnv }` — core verifies the signature over the exact raw request bytes with the secret from `process.env[secretEnv]` (must be in the `hay-plugin.env` allow-list); timing-safe compare. `format` is one of: `"sha256-hmac"` (hex digest, `sha256=` prefix stripped), `"sha256-hmac-base64"` (base64 digest), or `"svix"` (Standard Webhooks / Svix verification scheme). |
+| `signature`             | `{ header, format, secretEnv, signatureKey? }` — core verifies the signature over the exact raw request bytes with the secret from `process.env[secretEnv]` (must be in the `hay-plugin.env` allow-list); timing-safe compare. `format` is one of: `"sha256-hmac"` (hex digest, `sha256=` prefix stripped), `"sha256-hmac-base64"` (base64 digest), `"svix"` (Standard Webhooks / Svix verification scheme), or `"sha256-hmac-timestamped"` (the header carries `t=<unix seconds>,<signatureKey>=<hex>`, the signature being the HMAC-SHA256 of `{t}.{raw body}`; `signatureKey` defaults to `"v1"` as Stripe uses, TikTok uses `"s"`; a missing or non-integer `t`, or one more than five minutes from now, is rejected). |
 | `verificationChallenge` | Optional GET handshake: `{ modeParam, verifyTokenParam, challengeParam, verifyTokenEnv? \| verifyTokenConfigField? }` — core echoes the challenge when mode is `subscribe` and the token matches.                                                                                        |
 | `routeKeyPath`          | `{ itemsPath, keyPath, nested?, keyTransform? }` — dot-paths (no eval, no DSL) to the events array and the per-event routing key. `"."` as `itemsPath` means the body itself is the single event; `"."` as `keyPath` means the item itself is the key. Optional `keyTransform: "email-address"` normalizes extracted keys. Optional `nested: { itemsPath, keyPath }` names a sub-array inside each item whose elements carry their own routing key (see below). |
 | `deauthorization`       | Optional `WebhookDeauthorizationDescriptor` — declares how a provider signals that a user revoked access (event type and field paths), so core can auto-revoke the connection.                                                                                                            |
 | `dedupe`                | Optional `WebhookDedupeDescriptor` — declares how to extract a provider message id for inbound deduplication at the webhook-router level.                                                                                                                                                  |
+| `ack`                   | Optional, `"immediate"` (default) or `"after-forward"`. By default core answers the provider 200 as soon as the delivery is verified and routed, then forwards it; a worker that fails afterwards loses the event unless the provider re-sends by itself. With `"after-forward"` core forwards first and answers 200 only when every routed org's worker accepted the delivery; if one fails or times out it answers 503 with `Retry-After` and releases the dedupe claim of the failed orgs so the provider's retry is accepted. Use it for providers that retry a non-2xx answer; keep `/webhook` fast, answer non-2xx when the event could not be taken, and declare `dedupe` when one delivery can reach several orgs. |
 
 Routing keys are matched against the keys persisted from `onConnected` to resolve the target org.
 
@@ -472,6 +508,20 @@ register.webhookRouting({
     keyPath: "id",
     nested: { itemsPath: "changes", keyPath: "value.metadata.phone_number_id" },
   },
+});
+
+// Single-event bodies with a timestamped signature, acknowledged only once the
+// worker has the event (TikTok).
+register.webhookRouting({
+  signature: {
+    header: "tiktok-signature",
+    format: "sha256-hmac-timestamped",
+    signatureKey: "s",
+    secretEnv: "TIKTOK_CLIENT_SECRET",
+  },
+  routeKeyPath: { itemsPath: ".", keyPath: "user_openid" },
+  dedupe: { source: "raw-body", windowSeconds: 86400 },
+  ack: "after-forward",
 });
 ```
 
