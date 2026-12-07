@@ -43,6 +43,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Wake Commerce](/docs/user-guide/integrations/wake/) - Orders, tracking, nota fiscal, customers and product stock, read-only
 - [Bagy](/docs/user-guide/integrations/bagy/) - Orders, tracking, stock answers, and cancellations of unshipped orders with approval
 - [Mercado Livre](/docs/user-guide/integrations/mercado-livre/) - Sales, shipment tracking, pre-sale questions, claims, and post-sale messages
+- [Magalu](/docs/user-guide/integrations/magalu/) - Marketplace orders, delivery tracking, and customer service tickets with replies by your team
 - [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
 - [Yampi](/docs/user-guide/integrations/yampi/) - Orders, tracking, Pix and boleto details, abandoned carts, stock, and cancellations with approval
 - [Olist ERP (Tiny)](/docs/user-guide/integrations/olist-erp/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
