@@ -32,7 +32,7 @@ The integration gives the agent 8 tools.
 
 ### See what a customer owes
 
-- Find the customer by CPF or CNPJ
+- Find a verified customer by their own email, or by CPF or CNPJ
 - List their open and overdue charges with the total owed, their recent paid or refunded charges, and their subscriptions with the next due date
 - Look up one subscription: active or not, value, how often it charges, next due date and its latest charges
 
@@ -45,20 +45,21 @@ The integration gives the agent 8 tools.
 
 - Create a Pix, boleto or card charge (or let the customer choose) for a customer already registered in Asaas, and send them the payment link
 - The agent confirms the amount, due date and what it is for with the customer first. If you pass an order or booking reference, asking twice returns the same charge instead of a second one
+- Every new charge waits for a person on your team to approve it while action approvals are on, whatever you set per category. The description the customer sees is limited to 100 characters
 
 ### Refunds
 
 - Refund all or part of a charge paid by Pix or card, never more than what is still refundable, and never twice for the same request
-- A boleto can only be refunded in full. Asaas sends the customer a link where they enter their bank details, and returns the money after that
+- A boleto can only be refunded in full. Asaas gives a link where the payer enters the bank account the money goes to, so the agent starts a boleto refund only for the verified customer of that charge (or your team in the playground). For anyone else it hands the conversation to your team, who start the refund in Asaas and send the link to the payer
 - Check each refund's status. A refund Asaas has not finished is reported as being processed: the agent does not tell the customer the money has arrived
-- Refunds move money, so Hay.chat holds them for a person's approval under your action policy. Creating a charge is not a refund and runs without approval
+- Refunds move money, so Hay.chat holds them for a person's approval under your action policy
 
 ## Who Can See Billing Details
 
-The agent shares charges, subscriptions, Pix codes and boletos only with the right customer:
+The agent shares billing details only with the right customer:
 
-- A customer Hay.chat has already verified (for example a signed-in customer on your website) whose email or phone matches the one in Asaas
-- Anyone else must give their CPF or CNPJ **and** the email or phone registered in Asaas. An email alone is not enough
+- A customer's list of charges and their subscriptions are shown only to a customer Hay.chat has already verified (for example a signed-in customer on your website) whose email or phone matches the one in Asaas, and only their own
+- The second copy of one charge (Pix code, boleto) goes to that verified customer, or to someone who gives the email or phone registered in Asaas for that charge
 
 When the details do not match, the agent says so and shares nothing from the record.
 

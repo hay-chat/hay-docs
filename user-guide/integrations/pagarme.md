@@ -34,7 +34,7 @@ If your Pagar.me account only accepts requests from allowed IP addresses or doma
 
 ### Refunds
 
-- Refund all or part of a paid charge, never more than what is still refundable. Asking twice does not refund twice.
+- Refund all or part of a paid charge, never more than what is still refundable. Asking twice does not refund twice. Because Pagar.me reports only the total refunded, a different refund on the same charge within about 10 minutes of the last one is refused: the agent checks the refund status and hands it to your team instead of risking a second refund.
 - Check the refund status. A Pix or boleto refund that Pagar.me has not confirmed yet is reported as being processed, and the agent does not tell the customer the money has arrived. For cards, when the refund shows on the statement depends on the customer's card issuer.
 
 Refunds wait for a person to approve them by default; see [Action approvals](/docs/user-guide/action-approvals/).

@@ -51,14 +51,14 @@ Kiwify's API does not say whether a subscription was cancelled or when it renews
 
 - **Refund a purchase** in full. Kiwify refunds the whole sale (there are no partial refunds), the buyer loses access to the product and Kiwify emails them
 - Only paid purchases can be refunded. A purchase that is already refunded, has a refund in progress or has a chargeback is refused
-- Boleto purchases are refunded by Pix: the agent asks the buyer for their Pix key first
+- Boleto purchases are refunded by Pix, and only to a Pix key that is the buyer's own CPF/CNPJ, email or phone on the purchase. The person approving sees the key. For a random key or anyone else's key, the agent refunds nothing and hands the conversation to your team
 - The agent never says the money has arrived. For card refunds, it explains that the card issuer decides when it shows on the statement
 
 Refunds wait for a person to approve them by default. See [Action approvals](/docs/user-guide/action-approvals/).
 
 ## Privacy
 
-The agent only shows a buyer their own purchases: the buyer must be verified in the conversation, or give the email, phone or CPF/CNPJ used at checkout, and it must match the purchase. CPF/CNPJ, phone number, address and card holder details are used to match the buyer but never shown in the conversation.
+The agent only shows a buyer their own purchases: the buyer must be verified in the conversation, or give the email or phone used at checkout, and it must match the purchase. A CPF/CNPJ alone is not enough, because it is printed on invoices and receipts: when the buyer gives one it must match too, but the email or phone is what proves who they are. CPF/CNPJ, phone number, address and card holder details are used to match the buyer but never shown in the conversation.
 
 ## Limits
 

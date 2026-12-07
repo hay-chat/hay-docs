@@ -35,7 +35,7 @@ The integration gives the agent 10 tools.
 
 - **List questions** on your listings, unanswered first
 - **Open a question** with everything needed to answer it: price, real stock per variation, shipping, warranty, attributes, description and your earlier answers on the same listing
-- **Answer a question**. Answers are public on the listing and cannot be edited, so the agent only answers questions still waiting for an answer, keeps to 2,000 characters, and never includes emails, phone numbers or links (Mercado Livre removes those)
+- **Answer a question**. Answers are public on the listing and cannot be edited, so only your own team can ask the agent to answer (in the playground), every answer waits for a person to approve it, and the agent only answers questions still waiting for an answer, keeps to 2,000 characters, and never includes emails, phone numbers or links (Mercado Livre removes those). A buyer chatting with the agent cannot get it to publish an answer
 
 ### Listings
 
@@ -67,7 +67,7 @@ Your store plugins (Shopify, Nuvemshop, WooCommerce and others) recognise order 
 
 ## Approvals
 
-Reading tools run straight away. Answering a question and replying to a buyer are writes that run without approval by default, because they move no money and the tools check Mercado Livre's rules before posting. If you want to review answers before they go public, turn on approval for those tools. See [Action approvals](/docs/user-guide/action-approvals/).
+Reading tools run straight away. Answering a question publishes a permanent public answer in your name, so it always waits for a person's approval while action approvals are on. Replying to a buyer in a sale's conversation runs without approval by default, because it moves no money and the tool checks Mercado Livre's rules and the buyer's sale number and nickname before posting. See [Action approvals](/docs/user-guide/action-approvals/).
 
 ## Limits
 
