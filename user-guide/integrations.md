@@ -66,6 +66,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [HubSpot](/docs/user-guide/integrations/hubspot/) - Contacts, companies, deals, and tickets
 - [Twenty CRM](/docs/user-guide/integrations/twenty/) - People, companies, notes, and tasks
+- [Pipedrive](/docs/user-guide/integrations/pipedrive/) - Contacts, deals, leads, notes, and follow-up activities
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
 
 **Help desk & knowledge**
