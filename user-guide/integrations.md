@@ -27,6 +27,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Messenger](/docs/user-guide/integrations/messenger/) - Answer Facebook Page messages
 - [Instagram](/docs/user-guide/integrations/instagram/) - Answer Instagram DMs
 - [Chatwoot](/docs/user-guide/integrations/chatwoot/) - Run Hay as an agent bot inside Chatwoot inboxes
+- [Telegram](/docs/user-guide/integrations/telegram/) - Answer private messages sent to your Telegram bot
 - [Email inbox](/docs/user-guide/integrations/email-inbox/) - Forward your support mailbox, answer customer emails in-thread, and let the agent email your team
 
 **E-commerce**
@@ -41,6 +42,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Correios](/docs/user-guide/integrations/correios/) - Track parcels posted under your Correios contract
 - [Melhor Envio](/docs/user-guide/integrations/melhor-envio/) - Shipment status, carrier, and tracking for labels bought through Melhor Envio
+- [Frenet](/docs/user-guide/integrations/frenet/) - Shipping quotes and parcel tracking across the carriers on your Frenet account
 
 **Payments & marketing**
 
