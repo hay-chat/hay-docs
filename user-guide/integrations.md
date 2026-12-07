@@ -35,6 +35,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 - [Shopify](/docs/user-guide/integrations/shopify/) - Orders, refunds, returns, exchanges, customers, products, and catalog sync
 - [WooCommerce](/docs/user-guide/integrations/woocommerce/) - Orders, tracking, cancellations, refunds, goodwill coupons, and products
+- [BigCommerce](/docs/user-guide/integrations/bigcommerce/) - Orders, tracking, products, address changes, and cancellations and refunds with approval
 - [Magento](/docs/user-guide/integrations/magento/) - Orders, tracking, cancellations, refunds, and products
 - [Wix Stores](/docs/user-guide/integrations/wix/) - Orders, tracking, cancellations, refunds, and products
 - [Nuvemshop / Tiendanube](/docs/user-guide/integrations/nuvemshop/) - Orders, Pix payment links, tracking, goodwill coupons, and products
