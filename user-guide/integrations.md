@@ -47,6 +47,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Bling](/docs/user-guide/integrations/bling/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
 - [Kiwify](/docs/user-guide/integrations/kiwify/) - Look up a buyer's purchases, payment and access, and refund with approval
 - [Hotmart](/docs/user-guide/integrations/hotmart/) - Purchases, boletos, subscriptions, course access, and refunds with approval
+- [Eduzz](/docs/user-guide/integrations/eduzz/) - Look up purchases and subscriptions, send a card-update email, and cancel subscriptions with approval
 
 **Shipping**
 
