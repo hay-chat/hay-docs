@@ -77,6 +77,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [ActiveCampaign](/docs/user-guide/integrations/activecampaign/) - Contacts, lists, tags, notes, and deals
 - [Twenty CRM](/docs/user-guide/integrations/twenty/) - People, companies, notes, and tasks
 - [Pipedrive](/docs/user-guide/integrations/pipedrive/) - Contacts, deals, leads, notes, and follow-up activities
+- [Kommo](/docs/user-guide/integrations/kommo/) - Contacts, leads, pipeline stages, notes, and follow-up tasks
 - [Attio](/docs/user-guide/integrations/attio/) - People, companies, deals, notes, tasks, and lead lists
 - [Zoho CRM](/docs/user-guide/integrations/zoho-crm/) - Contacts, leads, deals, notes, and follow-up tasks
 - [Bitrix24](/docs/user-guide/integrations/bitrix24/) - Contacts, leads, deals, comments, and follow-ups
