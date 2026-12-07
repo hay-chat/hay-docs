@@ -49,7 +49,11 @@ The agent only looks up a customer whose identity is verified, and only their ow
 
 **Record conversion** creates or updates the lead in RD Station Marketing with a conversion, so your usual automation flows run. The agent uses it when a visitor leaves their details in the chat, or to mark that a customer talked to support. It can include name, company, phone, tags, custom fields and the visitor's consent to receive marketing communications.
 
-Because capturing new leads is the point, this tool works for visitors who are not verified.
+Because capturing new leads is the point, this tool works for visitors who are not verified, with limits so nobody can change someone else's contact by typing their email:
+
+- Only your **Conversion name** is used, and tags and custom fields are left out
+- Name, company and the other details are saved only for a new lead. An existing contact's details are not changed
+- Consent to marketing is only recorded when the customer's identity is verified and it is their own email or phone
 
 ### Update a contact (Marketing)
 
@@ -63,6 +67,10 @@ These only change the verified customer's own contact.
 - **Create deal**: open a deal for the customer in your pipeline, creating their CRM contact or linking the existing one, with a first note about what they asked for. If they already have an open deal with the same name, the agent uses that one instead of creating a duplicate.
 - **Add note to deal**: leave the sales team a note on the customer's open deal
 - **Create follow-up task**: schedule a call, email, WhatsApp, meeting or other task on the deal, with a date and time (Brasília time), assigned to the deal's owner
+
+For a visitor who is not verified, the agent is only told that the request was passed to your team: it does not learn whether the contact or deal already existed, and it never gets deal IDs. A specific deal can only be named by your team or by the verified customer it belongs to.
+
+When a new deal is linked to an existing CRM contact, Hay.chat reads the whole contact and saves it back with the new deal added, so none of its details are lost.
 
 ### Approval
 

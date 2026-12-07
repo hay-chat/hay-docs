@@ -19,9 +19,9 @@ You need a Telegram account to create the bot. It takes about two minutes.
 4. In the Hay dashboard, go to **Integrations** → **Marketplace**
 5. Find **Telegram** and install it
 6. Paste the token into **Bot token** and save. Hay checks the token with Telegram and connects the bot straight away
-7. Message your bot from Telegram to try it: your Hay assistant answers
+7. Message your bot from Telegram to try it: your Hay assistant answers. Pressing **Start** on its own gets no reply; write a question
 
-Use a bot that only Hay answers for. Connecting a bot points all of its messages at Hay, which replaces any other system that was answering for it.
+Use a bot that only Hay answers for. Connecting a bot points all of its messages at Hay, which replaces any other system that was answering for it. A bot can be connected to only one Hay workspace: if it is already connected to another one, Hay refuses the token and says so. Disconnect it there first, or create a new bot for this workspace.
 
 To change bots, paste the new token and save. If you think the token leaked, open @BotFather, send `/mybots`, pick your bot, choose **API Token** → **Revoke current token**, and paste the new token into Hay.
 
@@ -37,6 +37,7 @@ To change bots, paste the new token and save. If you think the token leaked, ope
 - **Text only.** When a customer sends a photo, voice message, file or sticker, the AI sees a note saying so (plus any caption) and can ask them to describe it in text. Hay's replies are sent as text; files attached to a reply are not sent to Telegram yet
 - **Private chats only.** Messages in groups and channels the bot belongs to are ignored
 - **Customers write first.** Telegram bots can only message people who have started a chat with them, and a customer who blocks the bot no longer receives replies
-- **One bot per workspace**
+- **One bot per workspace, one workspace per bot**
+- **Commands and old messages are skipped.** The `/start` Telegram sends when someone opens the bot, and commands with nothing after them (like `/help`), do not start a conversation. Messages older than five minutes when they reach Hay (for example after an outage) are not answered, and changing the token skips messages Telegram was still holding for the old setup
 
 Telegram has no reply window: Hay can answer whenever the customer last wrote, as long as they have not blocked the bot.

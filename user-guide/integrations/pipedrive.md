@@ -26,30 +26,31 @@ The integration gives the agent 7 tools.
 ### Recognise the customer
 
 - Look up the customer by email or phone: their contact details, organization (name, address, website), deals with their stage and value, open leads and upcoming activities
-- Optionally read the last three internal notes, as background for the agent only
+- When your team uses the agent from the dashboard, it can also read the last three internal notes. Customers never get your internal notes
 - This only runs for a customer whose identity is verified, and only returns their own record
 
 ### Keep the contact up to date
 
 - Create a contact, with their company, when the customer is not in Pipedrive yet
 - Add a new name, email, phone number or company to an existing contact. Existing emails and phone numbers are kept
-- Changing an existing contact only works for that verified customer. For anyone else the agent records the new details as a note instead
+- Changing an existing contact only works for that verified customer. For anyone else the agent records the new details as a note marked as unverified, and its answer does not say whether the contact already existed
 
 ### Deals
 
-- Open a deal for a verified customer, or reuse their open deal with the same title instead of creating a duplicate. You can name the pipeline and stage; otherwise it goes to the first stage of your main pipeline
-- Move the customer's deal to another stage, or mark it won or lost with a reason
+- Open a deal for a verified customer, or reuse their open deal with the same title instead of creating a duplicate. A deal opened from a customer chat always starts in the first stage of its pipeline, without a value: your team decides what it is worth and how far it has got
+- Your team (using the agent from the dashboard) can also choose the stage and value, move a deal to another stage, or mark it won or lost with a reason. Customers cannot move or close a deal, even their own
 
 ### Notes and follow-ups for your team
 
 - Add a note to the customer's contact, and to their deal or lead, with what they asked or what was promised
+- When the customer is not verified, their notes and follow-ups start with **[Unverified chat input: …]**, so your team knows the sender was not confirmed as that contact. If nobody in Pipedrive has the email or phone they gave, a contact is created for it
 - Schedule a call, email, meeting or task ("call her back tomorrow at 3pm"), assigned to the deal's owner or the contact's owner. Times are read in the customer's time zone when the agent knows it
 
 ### Turn a chat into a lead
 
 When a visitor asks about pricing, a demo or a quote, the agent creates a lead in **Leads Inbox** with a note summarising the request. It links the lead to the visitor's existing contact, or creates the contact and company. If the contact already has an open lead with the same title, the request is added to it.
 
-This works for any visitor, verified or not. An existing contact is linked but never changed, and the agent is not shown anything about it.
+This works for any visitor, verified or not. An existing contact is linked but never changed. For a visitor who is not verified, the agent is not told whether the contact or lead already existed, and the note is marked as unverified.
 
 ## Limits
 
