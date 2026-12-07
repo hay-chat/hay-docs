@@ -31,7 +31,7 @@ The integration gives the agent 9 tools. There is no store-wide order browsing, 
 - Track an order: carrier, tracking code and link, shipping date, estimated delivery and whether it was delivered
 - Add an internal note to an order for your team
 
-Before the agent shows, tracks or changes an order, the customer must be verified in the conversation, or give the email or phone used on the order.
+Before the agent shows or tracks an order, the customer must be verified in the conversation, or give the email or phone used on the order. To cancel an order or add a note to it, that is not enough: only a customer who is verified in the conversation and placed the order (or your team) can do it. An email or phone typed in the chat is not enough; the agent hands those requests to your team.
 
 ### Cancellations and status changes
 
