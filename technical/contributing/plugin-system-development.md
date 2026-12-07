@@ -89,7 +89,7 @@ interface HayPluginBlock {
   inactivity?: object;          // channel-specific inactivity timing overrides
   network?: object;             // network requirements (e.g. static IP)
   setup?: object;               // setup checklist hints (business types, group, handles)
-  marketplaceCategory?: string; // marketplace filter category (e.g. "payments", "security")
+  marketplaceCategory?: string; // marketplace filter category (e.g. "payments", "shipping", "booking")
   oauthProviderInstall?: boolean; // flag that the provider's app store can start installs
   credentials?: unknown;        // array declaring secrets core delivers on request (typed as CredentialDeclaration[] in HayPluginManifest)
   autoActivate?: boolean;       // legacy (document importers)

@@ -309,6 +309,8 @@ Instagram's mapping:
 
 Core specifically recognizes `"24h_window_expired"` and logs it as a warning rather than an error.
 
+Core retries a `/deliver` or `/escalate` answer of 429 or 503 up to three times (5 s, 15 s, 45 s), and only those two statuses: return them only while nothing has been sent. Add a `Retry-After` header in whole seconds (for example the provider's own rate-limit hint) and core waits at least that long before the next try, up to 5 minutes; a shorter value than the usual backoff changes nothing.
+
 The Instagram handler also strips the channel namespace before calling the provider — `to` arrives as `instagram:<psid>` (as set on inbound) and the Graph API wants the bare PSID.
 
 ### Escalation

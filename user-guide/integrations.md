@@ -189,7 +189,7 @@ Admins can delete an integration their organisation uploaded with **Delete plugi
 
 1. Go to **Integrations** → **Marketplace**
 2. Search by name or by what you need (for example "refunds")
-3. Narrow the list with a category: Channels, E-commerce, Payments and shipping, CRM and support, Knowledge and bookings, or Security
+3. Narrow the list with a category: Channels, E-commerce, Payments, Shipping, CRM and support, Knowledge, Bookings, or Security
 4. Click any integration to open its page
 
 Each card shows what the integration adds (for example "Agent tools · Catalog sync"). A green dot after the name means it is connected; an amber dot means it needs setup.
