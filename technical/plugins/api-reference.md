@@ -327,7 +327,7 @@ interface OAuthTokenOp {
 - `codeExchangeParams` are added to the code exchange; standard OAuth fields cannot be overridden.
 - Core records which token URL was authorized and requests tokens only from that one, so changing the account domain requires a reconnect.
 - `existingTokenCheck` (`{ url, header }`) moves earlier connections over: a GET with the stored token must succeed on the configured account first.
-- The access token changes while the worker runs. Read it at call time, and use `liveEnv` for a stdio MCP server.
+- The access token changes while the worker runs. Read it at call time, and pass `env` as a function to a stdio MCP server.
 
 Both token ops are executed server-side by core (`server/services/oauth.service.ts`) as a single GET request whose JSON response must include `access_token`.
 
@@ -648,11 +648,6 @@ await ctx.mcp.startLocalStdio({
 // reads it before every call and restarts the child when the result changed.
 //   env: () => ({ MY_ACCESS_TOKEN: String(ctx.auth.get()?.credentials.accessToken ?? "") }),
 // Keep it synchronous and cheap, and return the same values while nothing changed.
-
-// A value that changes while the server runs (a short-lived token) goes in
-// `liveEnv` as well: before a tool call, the SDK sends what changed as a
-// `notifications/chat.hay/env` notification with params `{ env }`, and the
-// server applies it itself.
 
 // 2. Provider-hosted (remote) MCP server.
 await ctx.mcp.startExternal({
