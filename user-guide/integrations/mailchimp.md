@@ -41,7 +41,9 @@ The integration gives the agent 6 tools.
 
 Get Subscriber, Unsubscribe Contact, Update Tags and Get Contact Activity only work for a customer whose identity Hay.chat has verified (for example a signed-in customer on your website chat), and only on that customer's own contact. The agent never reads or changes a contact by an email someone types in the chat.
 
-Anyone can be signed up to an audience, as with your own signup form, but the agent only changes an existing contact for its verified owner.
+Anyone can be signed up to an audience, as with your own signup form, but only the verified owner of an email address is subscribed straight away. For any other address (one a visitor types, or one your team enters in the dashboard), Mailchimp emails a confirmation link first, even on audiences without double opt-in, so the person who owns the address decides. The agent only changes an existing contact for its verified owner, and a visitor who is not verified gets the same answer whether or not the address is already on your audience.
+
+Your team's notes on a contact and the VIP flag are never shown to customers.
 
 ## Limits
 

@@ -68,7 +68,7 @@ These only change the verified customer's own contact.
 - **Add note to deal**: leave the sales team a note on the customer's open deal
 - **Create follow-up task**: schedule a call, email, WhatsApp, meeting or other task on the deal, with a date and time (Brasília time), assigned to the deal's owner
 
-For a visitor who is not verified, the agent is only told that the request was passed to your team: it does not learn whether the contact or deal already existed, and it never gets deal IDs. A specific deal can only be named by your team or by the verified customer it belongs to.
+For a visitor who is not verified, the agent can only create a deal, and is only told that the request was passed to your team: it does not learn whether the contact or deal already existed, and it never gets deal IDs. Notes and tasks go only on the verified customer's own deal (or any deal, when your team asks in the dashboard); for anyone else the agent gets the same refusal whether or not a deal exists, and passes the request on with a new deal and a note instead.
 
 When a new deal is linked to an existing CRM contact, Hay.chat reads the whole contact and saves it back with the new deal added, so none of its details are lost.
 

@@ -21,12 +21,12 @@ If you have turned on **Block unknown IP addresses** under **Security → Author
 
 ## What Hay Can Do with Brevo
 
-- **Look up the customer**: name, phone, whether they're unsubscribed from all emails (blocklisted), the lists they're on or left, and their other contact attributes.
+- **Look up the customer**: name, phone, whether they're unsubscribed from all emails (blocklisted) and the lists they're on or left. Their other contact attributes are your own data, so the agent only sees them when your team tries it in the dashboard.
 - **Update their details**: first and last name, phone (with country code) and any other contact attribute in your account, named as it appears in Brevo. Hay checks the value fits the attribute (a date, a number, one of your options). Creates the contact if the email is new. The email address itself can't be changed.
-- **Newsletter sign-ups**: add the customer to a list they asked for, creating the contact if needed.
+- **Newsletter sign-ups**: add the customer to a list they asked for, creating the contact if needed. A sign-up is only recorded for the verified customer's own email, never for an address typed in the chat or in the dashboard.
 - **Leave one list**: take them off one list while their other lists keep sending.
 - **Opt-outs**: when someone says "stop emailing me", Hay blocklists their email so they get no more marketing emails. It takes effect immediately.
-- **Deals**: open a deal in your Brevo CRM when someone asks for a quote or demo, in the pipeline and stage your playbook names (if they already have a deal with the same name, Hay uses that one), optionally with a note for your sales team.
+- **Deals**: open a deal in your Brevo CRM when someone asks for a quote or demo, in the pipeline your playbook names (if they already have a deal with the same name, Hay uses that one), optionally with a note for your sales team. A customer's deal always starts in the first stage with no amount; your team sets those.
 - **Notes**: leave a note on the contact, or on one of their deals, so your team sees what happened.
 - **Custom events**: record an event such as `requested_callback` so your Brevo automations can react to it.
 

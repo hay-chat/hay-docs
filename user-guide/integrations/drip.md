@@ -33,15 +33,14 @@ Changes the agent makes appear in Drip as made by the user who owns the API toke
 Look up a customer by email and see:
 
 - Whether they are subscribed or unsubscribed from all mailings, and whether their address bounces
-- Name, tags and custom fields
-- Lifetime value and lead score
+- Name and tags
 - The email series campaigns they are on
 
-The agent only looks up a customer whose identity is verified, and only their own record.
+The agent only looks up a customer whose identity is verified, and only their own record. Custom fields, lifetime value and lead score are your own data about the customer, so the agent only sees them when your team tries it in the dashboard.
 
 ### Capture a lead
 
-When a visitor leaves their email in the chat, the agent creates them as a subscriber with what they shared (name, phone, location, tags, your custom fields) and records your lead event, so your workflows pick them up. If the visitor says yes or no to marketing emails, that consent is saved too.
+When a visitor leaves their email in the chat, the agent creates them as a subscriber with what they shared (name, phone, location, tags, your custom fields) and records your lead event, so your workflows pick them up. If the visitor says no to marketing emails, that is saved too. A yes is only saved as consent for a verified customer giving their own email, never on the agent's word for an email typed in the chat.
 
 This works for visitors who are not verified, because capturing new leads is the point. If the email already belongs to one of your subscribers, the agent only records the lead event and changes nothing else on their record.
 
@@ -58,7 +57,7 @@ The agent can record a custom event on the customer, such as `Contacted support`
 
 ### Start a campaign or workflow
 
-When a customer asks for it, the agent can put them on an email series campaign or start them on a workflow from the list you allowed. It never does this for someone who unsubscribed. Campaigns with double opt-in send their confirmation email first.
+When a verified customer asks for it, the agent can put them on an email series campaign or start them on a workflow from the list you allowed. Because this is the customer's own sign-up, it is never done for an email typed in the chat or in the dashboard. It never does this for someone who unsubscribed. Campaigns with double opt-in send their confirmation email first.
 
 ### Unsubscribe from all emails
 

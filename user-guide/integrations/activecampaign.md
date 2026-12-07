@@ -22,13 +22,13 @@ Use the API URL from the Developer page, not the address you log in at (`youracc
 
 ## What Hay Can Do with ActiveCampaign
 
-- **Look up the customer**: name, phone, the lists they're subscribed to or left, their tags, filled-in custom fields and their deals (value, pipeline, stage, open/won/lost).
+- **Look up the customer**: name, phone, the lists they're subscribed to or left, their tags and their deals (value, pipeline, stage, open/won/lost). Filled-in custom fields are only shown when your team tries it in the dashboard, since they often hold your own notes about the customer.
 - **Update their details**: first and last name, phone and custom fields (named as they appear in ActiveCampaign). Creates the contact if the email is new.
-- **Newsletter sign-ups**: subscribe the customer to a list they asked for, creating the contact if needed.
+- **Newsletter sign-ups**: subscribe the customer to a list they asked for, creating the contact if needed. A sign-up is only recorded for the verified customer's own email, never for an address typed in the chat or in the dashboard.
 - **Opt-outs**: unsubscribe them from one list, or from every list when they say "stop emailing me". It takes effect immediately.
 - **Tags**: add or remove one of your existing tags. The agent never creates new tags; ask it to use the exact names your team set up.
 - **Notes**: leave a note on the contact, or on one of their deals, so your team sees what happened.
-- **Deals**: open a deal when someone asks for a quote or demo (if they already have an open deal with the same title, Hay uses that one), or move one of their open deals to another stage.
+- **Deals**: open a deal when someone asks for a quote or demo (if they already have an open deal with the same title, Hay uses that one). A customer's deal always starts in the first stage with no value; your team sets those. Moving a deal to another stage is only done by your team from the dashboard, never from a customer conversation.
 - **Custom events** (only with event tracking set up): record an event such as `requested_callback` so your automations can react to it.
 
 Tags, events and new deals can start automations you built in ActiveCampaign, so a playbook step like "tag the contact `wants-demo`" can trigger your follow-up emails.
