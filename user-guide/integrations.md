@@ -58,6 +58,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Correios](/docs/user-guide/integrations/correios/) - Track parcels posted under your Correios contract
 - [Melhor Envio](/docs/user-guide/integrations/melhor-envio/) - Shipment status, carrier, and tracking for labels bought through Melhor Envio
 - [Frenet](/docs/user-guide/integrations/frenet/) - Shipping quotes and parcel tracking across the carriers on your Frenet account
+- [Intelipost](/docs/user-guide/integrations/intelipost/) - Shipment tracking by code or order number, and shipping quotes across your carriers
 - [Loggi](/docs/user-guide/integrations/loggi/) - Parcel tracking and shipping quotes for stores that ship with Loggi
 
 **Payments & marketing**
