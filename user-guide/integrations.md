@@ -72,6 +72,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [ActiveCampaign](/docs/user-guide/integrations/activecampaign/) - Contacts, lists, tags, notes, and deals
 - [Twenty CRM](/docs/user-guide/integrations/twenty/) - People, companies, notes, and tasks
 - [Pipedrive](/docs/user-guide/integrations/pipedrive/) - Contacts, deals, leads, notes, and follow-up activities
+- [Bitrix24](/docs/user-guide/integrations/bitrix24/) - Contacts, leads, deals, comments, and follow-ups
 - [Cal.com](/docs/user-guide/integrations/calcom/) - Check availability and manage bookings
 - [Calendly](/docs/user-guide/integrations/calendly/) - Find open times, book or send a booking link, and manage meetings
 
