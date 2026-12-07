@@ -38,6 +38,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 - [Magento](/docs/user-guide/integrations/magento/) - Orders, tracking, cancellations, refunds, and products
 - [Wix Stores](/docs/user-guide/integrations/wix/) - Orders, tracking, cancellations, refunds, and products
 - [Nuvemshop / Tiendanube](/docs/user-guide/integrations/nuvemshop/) - Orders, Pix payment links, tracking, goodwill coupons, and products
+- [VTEX](/docs/user-guide/integrations/vtex/) - Orders, invoices, tracking, stock, order notes, and cancellations with approval
 - [Loja Integrada](/docs/user-guide/integrations/loja-integrada/) - Order status, tracking, stock, and cancellations with approval
 - [Yampi](/docs/user-guide/integrations/yampi/) - Orders, tracking, Pix and boleto details, abandoned carts, stock, and cancellations with approval
 - [Olist ERP (Tiny)](/docs/user-guide/integrations/olist-erp/) - Orders from every sales channel, invoices (NF-e), tracking, stock, and contacts
