@@ -297,6 +297,7 @@ register.auth.oauth2(options: OAuth2AuthOptions): void
 | `scopeSeparator`      | `string`                 | Scope join delimiter; defaults to a space. Instagram needs `","`.                                                                                                          |
 | `tokenExchange`       | `OAuthTokenOp`           | Declarative one-time token transform run by core right after the code exchange (e.g. Instagram `ig_exchange_token` short→long-lived swap). If it fails, the connect fails. |
 | `tokenRefresh`        | `OAuthTokenOp`           | Declarative custom refresh strategy for providers without a standard `refresh_token` grant (e.g. Instagram `ig_refresh_token`)                                             |
+| `clientAssertion`     | `OAuthClientAssertionOptions` | Application-only access with a signed client assertion; core-shipped plugins only (see below)                                                                         |
 | `connectFlow`         | `"redirect" \| "client"` | `"redirect"` (default) for a standard server-side redirect; `"client"` for providers that use a client-side code exchange (e.g. Meta Embedded Signup)                       |
 | `tokenRequestFormat`  | `"form" \| "json"`       | Body encoding of the code exchange and the `refresh_token` grant; defaults to `"form"` (URL-encoded). `"json"` sends the same fields as JSON. |
 | `codeGrantType` | `string` | `grant_type` sent when the authorization code is exchanged at `tokenUrl`; defaults to `"authorization_code"`. For providers whose code exchange takes another grant type (e.g. `"urn:ietf:params:oauth:grant-type:api-key"`, a code swapped for a permanent API key). The response must still carry `access_token`; without `expires_in` and `refresh_token` the credential is stored without an expiry and never refreshed. Refresh is not affected. |
@@ -319,6 +320,14 @@ interface OAuthTokenOp {
   includeClientId?: boolean;     // append client_id without reading it from env
 }
 ```
+
+**`clientAssertion`** (`{ privateKeyEnv, codeExchangeParams?, existingTokenCheck? }`) makes core hold short-lived tokens it requests from `tokenUrl` with `grant_type=client_credentials` and a JWT signed by a private key. There is no refresh token.
+
+- It applies only when the client id comes from server env (the platform's own app) and the env var named by `privateKeyEnv` is set. That variable holds a private JWK with `kid` and `alg` (`RS256` or `ES256`), must be listed in the manifest's `env`, and never reaches a worker. Otherwise the connection behaves as without `clientAssertion`.
+- `codeExchangeParams` are added to the code exchange; standard OAuth fields cannot be overridden.
+- Core records which token URL was authorized and requests tokens only from that one, so changing the account domain requires a reconnect.
+- `existingTokenCheck` (`{ url, header }`) moves earlier connections over: a GET with the stored token must succeed on the configured account first.
+- The access token changes while the worker runs. Read it at call time, and pass `env` as a function to a stdio MCP server.
 
 Both token ops are executed server-side by core (`server/services/oauth.service.ts`) as a single GET request whose JSON response must include `access_token`.
 
