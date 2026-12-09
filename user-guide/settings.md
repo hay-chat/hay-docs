@@ -175,7 +175,7 @@ Webchat settings are no longer under **Settings** → **Webchat**. They have the
 
 ## AI Models
 
-**Settings** → **Assistant** → **AI Models** ("Choose which AI provider and models power your assistant").
+**Settings** → **Assistant** → **AI Models** ("Choose which AI provider and models power your assistant"). For what each choice means for your customers' data, see [AI and your data](/docs/user-guide/ai-and-your-data/).
 
 This page is gated behind an advanced-settings warning — "**Advanced — changes here affect the assistant**" — because changing the defaults can radically change response quality, cost, latency, and reliability. Click "I understand — let me edit" to unlock editing.
 
@@ -217,7 +217,7 @@ Configure automatic anonymization of closed conversations:
 
 Also on this page:
 
-- **AI processing** shows the region (**EU only (EU data centres)** or **Any region**), the provider, and whether **Photos and PDFs** are read, with a **Change in AI Models** link.
+- **AI processing** shows the region (**EU only (EU data centres)** or **Any region**), the provider, and whether **Photos and PDFs** are read, with a **Change in AI Models** link. [AI and your data](/docs/user-guide/ai-and-your-data/) explains what each of these means.
 - **AI on your channels** sets the **Label text** that tells shoppers a reply comes from AI (leave it empty to use "AI assistant" in the shopper's language) and, **per channel**, whether to **Show label** and what **AI replies** do: **Send automatically**, **Drafts only (a person approves)** or **Off (your team replies)**. For organizations that serve the EU, the label is always shown. **Start on Web Chat only** sets every other channel to Off.
 - **Customer photos and files** has **Read images** (the AI looks at photos and PDFs shoppers send), **Let the AI read ID documents** (off by default, Owner only) and **Product case email**, where Hay.chat sends the summary when the AI completes a product-problem case.
 

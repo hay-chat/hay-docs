@@ -1,37 +1,37 @@
 ---
 layout: docs.njk
 title: Frequently Asked Questions
-description: Quick answers to common questions about Hay, from setup to billing and troubleshooting.
+description: Quick answers to common questions about Hay.chat, from setup to billing and troubleshooting.
 section: user-guide
 ---
 
 ## General Questions
 
-### What is Hay?
+### What is Hay.chat?
 
-Hay is an AI-powered customer support platform that handles conversations automatically using artificial intelligence. It connects to your existing channels (website, WhatsApp, email, etc.) and responds to customer questions 24/7.
+Hay.chat is an AI-powered customer support platform that handles conversations automatically using artificial intelligence. It connects to your existing channels (website, WhatsApp, email, etc.) and responds to customer questions 24/7.
 
-### How is Hay different from traditional chatbots?
+### How is Hay.chat different from traditional chatbots?
 
-Traditional chatbots follow rigid scripts and break easily. Hay uses AI to understand context, learn from your documentation, and respond naturally. It knows when it needs help and escalates appropriately.
+Traditional chatbots follow rigid scripts and break easily. Hay.chat uses AI to understand context, learn from your documentation, and respond naturally. It knows when it needs help and escalates appropriately.
 
-### Do I need technical skills to use Hay?
+### Do I need technical skills to use Hay.chat?
 
-No! Hay is designed for non-technical users. You can set up and manage everything through a simple web interface. No coding required.
+No! Hay.chat is designed for non-technical users. You can set up and manage everything through a simple web interface. No coding required.
 
 ### How long does it take to set up?
 
 You can be up and running in about 10 minutes with basic setup. Full optimization typically takes 2-4 weeks as you add more documentation and refine your assistant.
 
-### What languages does Hay support?
+### What languages does Hay.chat support?
 
-Hay can understand and respond in over 50 languages. Your documents can be in any language, and the AI will match the customer's language.
+Hay.chat can understand and respond in over 50 languages. Your documents can be in any language, and the AI will match the customer's language.
 
 ## Pricing & Plans
 
-### How much does Hay cost?
+### How much does Hay.chat cost?
 
-Hay has four plans (Solo, Starter, Growth and Enterprise), billed monthly or annually. Every plan includes a number of **resolutions** per billing period; a resolution is a conversation the AI closes without a human. Current prices are on [hay.chat/pricing](https://hay.chat/pricing/).
+Hay.chat has four plans (Solo, Starter, Growth and Enterprise), billed monthly or annually. Every plan includes a number of **resolutions** per billing period; a resolution is a conversation the AI closes without a human. Current prices are on [hay.chat/pricing](https://hay.chat/pricing/).
 
 ### Which currencies can I pay in?
 
@@ -62,16 +62,16 @@ Yes. Monthly plans can be cancelled at any time and run until the end of the pai
 
 ### What do I need to get started?
 
-To start using Hay effectively, you need:
+To start using Hay.chat effectively, you need:
 
-1. A Hay account
+1. A Hay.chat account
 2. Basic customer support documentation (FAQs, policies)
 3. At least one communication channel to connect
 4. 10-15 minutes for initial setup
 
 ### Can I have more than one assistant?
 
-No. Hay has one AI assistant per organization. For specific situations (refunds, order status, sales questions) write a [playbook](/docs/user-guide/playbooks/).
+No. Hay.chat has one AI assistant per organization. For specific situations (refunds, order status, sales questions) write a [playbook](/docs/user-guide/playbooks/).
 
 ### How many documents should I upload initially?
 
@@ -94,7 +94,7 @@ The AI doesn't learn automatically. It gets "smarter" when you:
 
 ### Will the AI make mistakes?
 
-Occasionally, yes. That's why Hay has confidence thresholds and escalates when unsure. You can minimize mistakes by providing clear, comprehensive documentation.
+Occasionally, yes. That's why Hay.chat checks factual answers against your documents, scores its confidence and hands the conversation to your team when the score is low. You can minimise mistakes by providing clear, comprehensive documentation. See [where the AI can get things wrong](/docs/user-guide/ai-and-your-data/#where-the-ai-can-get-things-wrong).
 
 ### Can the AI access external systems?
 
@@ -155,11 +155,11 @@ Most integrations are included in your plan. Some third-party services (like Wha
 
 ### Can I build custom integrations?
 
-Yes! Hay has an API and plugin system for custom integrations. See the [Plugin Development guide](/docs/technical/plugins/getting-started/) and the [API Reference](/docs/technical/plugins/api-reference/) to get started.
+Yes! Hay.chat has an API and plugin system for custom integrations. See the [Plugin Development guide](/docs/technical/plugins/getting-started/) and the [API Reference](/docs/technical/plugins/api-reference/) to get started.
 
 ### Will my Shopify/Zendesk data be secure?
 
-Yes. Hay uses secure API connections and only requests the minimum permissions needed. Your data is encrypted and protected.
+Yes. Hay.chat uses secure API connections and only requests the minimum permissions needed. Your data is encrypted and protected.
 
 ## Performance & Quality
 
@@ -279,16 +279,16 @@ Long term:
 
 ### Is my data secure?
 
-Yes. Hay uses:
+Yes. Hay.chat uses:
 
 - Encryption in transit and at rest
 - Password or passkey sign-in with optional two-factor authentication (authenticator app and recovery codes) that an Owner can require for the whole team under **Settings** → **Workspace** → **General**
 - Regular security audits
 - Compliance with data protection regulations
 
-### Is Hay GDPR compliant?
+### Is Hay.chat GDPR compliant?
 
-Yes. Hay provides tools for:
+Yes. Hay.chat provides tools for:
 
 - Data access requests
 - Data deletion (right to be forgotten)
@@ -308,7 +308,7 @@ Yes! Use role-based access control:
 
 ### Where is my data stored?
 
-Data is stored in secure, encrypted databases. Contact your account manager for specific data center locations relevant to your region.
+Customer data is stored in the EU, in encrypted databases. By default, AI replies come from Hay.chat's managed AI, which may run outside the EU, and you can choose a different AI provider. [AI and your data](/docs/user-guide/ai-and-your-data/) explains who processes what, and where.
 
 ### Can I export my data?
 
@@ -320,7 +320,7 @@ Yes! Go to **Settings** → **Privacy** → **Workspace data** to export your ow
 
 ### What browsers are supported?
 
-Hay works best on:
+Hay.chat works best on:
 
 - Chrome (recommended)
 - Firefox
@@ -329,23 +329,23 @@ Hay works best on:
 
 Always use the latest version for best performance.
 
-### Can I use Hay on mobile?
+### Can I use Hay.chat on mobile?
 
 Yes, through your phone's browser. There is no app to install. The dashboard adapts to small screens, and the **Inbox** screen is built for the phone: it lists the conversations waiting for a human, longest wait first, with a **Take over** button on each row.
 
-To be alerted when a customer needs a human while the dashboard is closed, turn on **Alerts on this device** (on Inbox, or under **Settings** → **My Profile**). On iPhone and iPad, first add Hay to your Home Screen (Share → **Add to Home Screen**) and open it from there; iOS only allows alerts for web apps installed that way.
+To be alerted when a customer needs a human while the dashboard is closed, turn on **Alerts on this device** (on Inbox, or under **Settings** → **My Profile**). On iPhone and iPad, first add Hay.chat to your Home Screen (Share → **Add to Home Screen**) and open it from there; iOS only allows alerts for web apps installed that way.
 
 ### Do I need to install anything?
 
-No installation needed! Hay is fully web-based. Just log in through your browser.
+No installation needed! Hay.chat is fully web-based. Just log in through your browser.
 
-### What if Hay is down?
+### What if Hay.chat is down?
 
 Check status at [status.hay.chat](https://status.hay.chat). For urgent issues during outages, check for status updates and estimated resolution times.
 
 ### Can I use API to automate things?
 
-Yes! Hay has a full API for:
+Yes! Hay.chat has a full API for:
 
 - Creating conversations
 - Sending messages
@@ -416,4 +416,4 @@ Can't find your answer here?
 - Review [Best Practices](/docs/user-guide/best-practices/)
 - Contact support for help
 
-We're here to help you succeed with Hay!
+We're here to help you succeed with Hay.chat!
