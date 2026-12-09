@@ -11,6 +11,8 @@ navOrder: 2
 
 ## Overview
 
+For a plain-language summary of what the AI reads, who processes it and where it can get things wrong, see [AI and your data](/docs/user-guide/ai-and-your-data/).
+
 Hay runs every AI `RESPOND` step through a multi-stage guardrail pipeline before delivery:
 
 - **Stage 1 — Action-Claim Consistency**: blocks responses that claim a state-changing action was performed when no tool call backs it this turn.

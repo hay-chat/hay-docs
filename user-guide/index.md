@@ -74,6 +74,7 @@ Your customer data stays secure and private. Hay is built with GDPR compliance a
 - [Team alerts, pause and business hours](/docs/user-guide/team-alerts-and-hours/): get alerted when a shopper needs a person, and pause the AI everywhere
 - [Billing and usage](/docs/user-guide/billing-and-usage/): what counts as a resolution and how to review it
 - [Exports, evidence packs and AI reply review](/docs/user-guide/exports-and-evidence/): export conversations, prepare a payment dispute, download your workspace
+- [AI and your data](/docs/user-guide/ai-and-your-data/): what the AI reads, which AI providers process it and where, and how to pause it or delete data
 
 ## Getting Help
 
