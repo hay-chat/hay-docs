@@ -1,4 +1,5 @@
 ---
+templateEngineOverride: md
 layout: docs.njk
 title: React Native SDK
 description: Add the Hay chat to a React Native or Expo app with @hay-chat/react-native.

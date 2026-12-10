@@ -123,7 +123,7 @@ Prompts are file-based markdown templates resolved by `PromptService.getPrompt()
 
 ### Jev: the fast path for classification steps
 
-Steps that only classify can ask Jev (TypeSafe System One, a typed classifier, ~0.2 s per request) before they call the LLM. It is off unless `JEV_ENABLED=true` and `JEV_API_KEY` are set (see [Self-Hosting Configuration](../self-hosting.md)).
+Steps that only classify can ask Jev (TypeSafe System One, a typed classifier, ~0.2 s per request) before they call the LLM. It is off unless `JEV_ENABLED=true` and `JEV_API_KEY` are set (see [Self-Hosting Configuration](/docs/technical/self-hosting/)).
 
 - `server/services/jev/jev.service.ts` — `askJev({ caller, organizationId, state, questions })` sends one request with typed questions (`choice`, `noul` = yes/no probability). It **never throws**: it returns `null` when Jev is off, the organization is not eligible, the request fails or times out (`JEV_TIMEOUT_MS`, default 1500), an answer is malformed, or the breaker is open (3 failures in a row → skipped for 60 s). `null` always means "run the LLM path".
 - Eligibility is `llmProviderFactory.usesManagedDefault(organizationId)`: EU-only organizations and organizations with their own provider never reach Jev.
