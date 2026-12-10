@@ -1,22 +1,18 @@
 ---
 layout: docs.njk
-title: Introduction to Hay AI Support
-description: Welcome to Hay - your AI-powered customer support assistant that works 24/7 to help customers while your team focuses on what matters most.
+title: "Hay.chat User Guide: Set Up Your AI Support Agent"
+seoTitle: "User Guide: Set Up Your AI Support Agent"
+description: "Set up Hay.chat step by step: connect your channels, add your documents and playbooks, and choose which actions need your approval."
 section: user-guide
 ---
 
-## What is Hay?
+## What is Hay.chat?
 
-Hay is a smart customer support platform that uses AI to handle repetitive support conversations automatically. Think of it as adding a tireless team member who:
+Hay.chat is an AI support agent. It answers customers using your documents and, once you connect your store, can help with orders, returns and refunds. Refunds wait for your approval by default. New here? Start with the [Quick Start](/docs/user-guide/quick-start/) guide.
 
-- **Never sleeps** - Provides instant responses to customers at any time of day
-- **Never forgets** - Remembers every piece of documentation and training you provide
-- **Learns quickly** - Gets smarter as you add more documentation and playbooks
-- **Works everywhere** - Connects to your existing tools like Shopify, WhatsApp, and Zendesk
+## How Does Hay.chat Work?
 
-## How Does Hay Work?
-
-Hay works in five simple steps:
+Hay.chat works in five simple steps:
 
 ### 1. Answer a few questions
 
@@ -28,34 +24,34 @@ Link the platforms where your customers reach out to you - whether that's your w
 
 ### 3. Train Your Assistant
 
-Upload your existing support documentation, FAQs, and process guides. Hay reads and learns from these instantly.
+Upload your existing support documentation, FAQs, and process guides. Hay.chat uses them to answer your customers.
 
 ### 4. Set Up Playbooks
 
-Create simple workflows that tell Hay how to handle specific situations - like processing refunds, checking order status, or escalating to a human.
+Create simple workflows that tell Hay.chat how to handle specific situations - like processing refunds, checking order status, or escalating to a human.
 
 ### 5. Watch It Work
 
-Hay starts handling conversations automatically. As you refine your playbooks and documentation, it gets even better.
+Hay.chat starts handling conversations automatically. Keep refining your playbooks and documents to improve its answers.
 
-## Who Is Hay For?
+## Who Is Hay.chat For?
 
-Hay is perfect for:
+Hay.chat is perfect for:
 
 - **E-commerce businesses** handling high volumes of order questions
 - **SaaS companies** providing product support
 - **Service businesses** managing appointment requests
 - **Any team** drowning in repetitive support questions
 
-## What Makes Hay Different?
+## What Makes Hay.chat Different?
 
 ### Smart, Not Scripted
 
-Unlike chatbots that follow rigid scripts, Hay understands context and responds naturally to customer questions.
+Unlike chatbots that follow rigid scripts, Hay.chat understands context and responds naturally to customer questions.
 
 ### Human Handoff
 
-Hay knows when it needs help. It automatically escalates complex issues to your human team with full context.
+Hay.chat knows when it needs help. It automatically escalates complex issues to your human team with full context.
 
 ### Multi-Channel
 
@@ -63,13 +59,13 @@ One AI assistant that works across all your support channels - no need to set up
 
 ### Privacy First
 
-Your customer data stays secure and private. Hay is built with GDPR compliance and data protection in mind.
+Your customer data stays secure and private. Hay.chat is built with GDPR compliance and data protection in mind.
 
 ## Running Hay.chat Day to Day
 
 - [Inbox](/docs/user-guide/inbox/): the conversations that need a person right now, quick questions from the AI, and spam you can check
 - [Quality: Analytics, Feedback, Insights and Tests](/docs/user-guide/analytics/): review reports on the [Analytics](/docs/user-guide/analytics/) page, rate replies, read the nightly [Insights](/docs/user-guide/insights/) and replay past conversations with [Tests](/docs/user-guide/tests/)
-- [Help center](/docs/user-guide/help-center/): publish your documents as a public website your customers can search, on a Hay address or your own domain
+- [Help center](/docs/user-guide/help-center/): publish your documents as a public website your customers can search, on a Hay.chat address or your own domain
 - [Action approvals](/docs/user-guide/action-approvals/): decide which refunds, cancellations and discounts need a person's yes
 - [Team alerts, pause and business hours](/docs/user-guide/team-alerts-and-hours/): get alerted when a shopper needs a person, and pause the AI everywhere
 - [Billing and usage](/docs/user-guide/billing-and-usage/): what counts as a resolution and how to review it
@@ -78,7 +74,7 @@ Your customer data stays secure and private. Hay is built with GDPR compliance a
 
 ## Getting Help
 
-If you need assistance while using Hay:
+If you need assistance while using Hay.chat:
 
 - Check the relevant section in this guide
 - Contact your account manager
