@@ -312,7 +312,7 @@ Customer data is stored in the EU, in encrypted databases. By default, AI replie
 
 ### Can I export my data?
 
-Yes! Go to **Settings** → **Privacy** → **Workspace data** to export your own account data (profile information, organization memberships, API keys metadata, audit logs, and documents you've created). For customer data exports, use **Settings** → **Privacy** → **Customer Privacy**.
+Yes! Go to **Settings** → **Privacy** → **Workspace data** to export your own account data (profile information, organization memberships, audit logs, documents you've created, and files you've uploaded). For customer data exports, use **Settings** → **Privacy** → **Customer Privacy**.
 
 > **Note:** You can export Analytics reports, the Feedback list, and the Usage ledger as CSV.
 

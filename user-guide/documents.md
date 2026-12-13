@@ -55,7 +55,7 @@ Think of it like training a new employee by giving them all your company documen
 - PowerPoint presentations (.ppt, .pptx)
 - JSON files (.json) — processed as plain text
 
-> **File size limit:** The maximum upload size is 10 MB per file (configurable via the `UPLOAD_MAX_SIZE_MB` environment variable).
+> **File size limit:** The maximum upload size is 10 MB per file (configurable via the `UPLOAD_MAX_SIZE_MB` environment variable on the server; the web UI enforces a 10 MB check regardless).
 
 > **Write a document from scratch:** To compose a document directly in Hay without uploading a file, go to **/documents/new** and use the **Write Document** editor.
 
@@ -287,7 +287,7 @@ Every document has a visibility, shown on its page. Anyone who can edit document
 Use the search bar to find specific documents:
 
 - Type in the search bar ("Search documents by keyword or natural language...") and press Enter or click **Search**. Natural-language questions work, not just keywords
-- Filter by **Type** and **Status**, or use **Clear Filters**
+- Filter by **Type** and **Status**, or select **All Types** / **All Status** to reset them
 
 ### Archiving Documents
 

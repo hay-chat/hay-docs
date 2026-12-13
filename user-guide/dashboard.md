@@ -16,7 +16,7 @@ On a phone you land on **Inbox** when you open Hay; on a desktop you land on the
 The **Dashboard** entry in the sidebar shows the most important metrics and activity at a glance. At the top, a **date range** selector (Last 7 days, Last 30 days, Last 90 days, This week, This month, This year, or Custom range) and a **Refresh** button. Four metric cards follow:
 
 - **Total Conversations** - conversations in the period, with how many were resolved
-- **Resolution Rate** - the share of conversations that were resolved
+- **AI Resolution Rate** - the share of conversations that the AI resolved
 - **Avg Messages** - average number of messages per conversation
 - **Avg Response Time** - how long the assistant takes to reply, with the median. It reads "No replies in this period" when there is nothing to measure.
 

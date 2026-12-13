@@ -34,6 +34,7 @@ Data that goes into the AI's prompt. The AI can read and reference it in convers
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
+      baseUrl: "https://app.hay.so",
       context: {
         userName: "Sarah Chen",
         plan: "pro",
@@ -97,7 +98,7 @@ window.HayChat = {
   },
 };
 // After the widget script loads:
-window.HayChat.addContext("username", "Sarah Chen");
+window.HayChat.addContext("userName", "Sarah Chen");
 window.HayChat.addContext("plan", "pro");
 ```
 

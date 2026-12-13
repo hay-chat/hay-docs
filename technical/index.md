@@ -35,7 +35,7 @@ Hay is built with modern, production-tested technologies:
 
 ```
 Frontend:
-- Nuxt 3 (Vue 3) with TypeScript
+- Nuxt 4 (Vue 3) with TypeScript
 - TailwindCSS for styling
 - Pinia for state management
 
