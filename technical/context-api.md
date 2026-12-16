@@ -34,6 +34,7 @@ Data that goes into the AI's prompt. The AI can read and reference it in convers
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
+      baseUrl: "https://hay.example.com",
       context: {
         userName: "Sarah Chen",
         plan: "pro",
@@ -42,7 +43,7 @@ Data that goes into the AI's prompt. The AI can read and reference it in convers
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 Public context is sanitized structurally before it reaches the LLM — it is wrapped in XML tags and the model is instructed to treat it as data, not instructions. You should still avoid passing anything sensitive here.
@@ -75,7 +76,7 @@ No server involvement. Good for passing page state, user-facing metadata, or any
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
-      baseUrl: "https://app.hay.so",
+      baseUrl: "https://hay.example.com",
       context: {
         userName: "Sarah Chen",
         plan: "pro",
@@ -83,7 +84,7 @@ No server involvement. Good for passing page state, user-facing metadata, or any
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 After the widget script loads, you can also update context dynamically:
@@ -93,7 +94,7 @@ After the widget script loads, you can also update context dynamically:
 window.HayChat = {
   config: {
     organizationId: "org_xxx",
-    baseUrl: "https://app.hay.so",
+    baseUrl: "https://hay.example.com",
   },
 };
 // After the widget script loads:
@@ -116,7 +117,7 @@ Use this when your MCP tools need to authenticate as the specific user (e.g. OAu
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
-      baseUrl: "https://app.hay.so",
+      baseUrl: "https://hay.example.com",
 
       onConversationStarted: async (conversation) => {
         // Notify your backend that a conversation started for this user.
@@ -132,12 +133,30 @@ Use this when your MCP tools need to authenticate as the specific user (e.g. OAu
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 If you return a Promise, the first message is held until it resolves, so your backend can attach secrets before the message reaches the server. If you don't return a Promise, the secrets are attached in parallel and the widget opens immediately — the race window is negligible in practice since the user takes several seconds to type their first message.
 
 **Step 2: Attach secrets from your backend**
+
+Install the server SDK (Node.js 18 or newer):
+
+```bash
+npm install @hay-chat/server-sdk
+```
+
+```js
+import { Hay } from "@hay-chat/server-sdk";
+
+const hay = new Hay({
+  apiKey: process.env.HAY_API_KEY,
+  organizationId: process.env.HAY_ORG_ID,
+  baseUrl: process.env.HAY_BASE_URL,
+});
+```
+
+`organizationId` and `baseUrl` are the two values in the snippet under **Channels** → **Webchat** → **Install**.
 
 Your backend receives the `conversation.id` and calls Hay's API using your org's API key:
 
@@ -197,13 +216,13 @@ Inject the user's external ID server-side into your page and pass it to the widg
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
-      baseUrl: "https://app.hay.so",
+      baseUrl: "https://hay.example.com",
       customerExternalId: "ext_usr_456", // inject this from your server, not from user input
       customerExternalIdSignature: "a1b2c3d4...", // HMAC-SHA256 hex — see below
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 **`customerExternalIdSignature` is required.** Without it the visitor is treated as anonymous. Compute the signature server-side as an HMAC-SHA256 hex digest of the `customerExternalId`, keyed with your organization's identity secret (found under **Settings > Webchat**):
@@ -224,6 +243,7 @@ You can still layer in ephemeral context client-side and attach per-conversation
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
+      baseUrl: "https://hay.example.com",
       customerExternalId: "ext_usr_456",
       customerExternalIdSignature: "a1b2c3d4...",
 
@@ -238,7 +258,7 @@ You can still layer in ephemeral context client-side and attach per-conversation
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 **When to use**: When user profile data rarely changes and you don't want to re-supply it on every conversation. Best combined with Path B for apps that also need per-conversation secrets.
@@ -383,7 +403,7 @@ The `source="business"` block contains trusted server-set context. The `source="
   window.HayChat = {
     config: {
       organizationId: "org_xxx",
-      baseUrl: "https://app.hay.so",
+      baseUrl: "https://hay.example.com",
       widgetTitle: "Support",
 
       context: {
@@ -401,14 +421,18 @@ The `source="business"` block contains trusted server-set context. The `source="
     },
   };
 </script>
-<script src="https://app.hay.so/v1/webchat/widget.js" async></script>
+<script src="https://hay.example.com/v1/webchat/widget.js" async></script>
 ```
 
 ```js
 // your-server.js
-import { Hay } from "@hay/server-sdk";
+import { Hay } from "@hay-chat/server-sdk";
 
-const hay = new Hay({ apiKey: process.env.HAY_API_KEY, organizationId: process.env.HAY_ORG_ID });
+const hay = new Hay({
+  apiKey: process.env.HAY_API_KEY,
+  organizationId: process.env.HAY_ORG_ID,
+  baseUrl: process.env.HAY_BASE_URL,
+});
 
 app.post("/api/hay/authenticate", requireAuth, async (req, res) => {
   const { conversationId } = req.body;
