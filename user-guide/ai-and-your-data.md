@@ -82,6 +82,7 @@ Clear, up-to-date documents still do the most to prevent mistakes. The [guardrai
 - **Hold replies on one channel.** Under **Customer Privacy** → **AI on your channels**, set a channel to **Drafts only**, so a person approves each reply, or **Off**.
 - **Approve actions.** Refunds, cancellations, discounts and exchanges wait for a person by default. See [Action approvals](/docs/user-guide/action-approvals/).
 - **Stop it reading photos and files.** Turn off **Read images** under **Customer Privacy**. While it is on, a photo of an ID document is recognised as one and kept from the AI's replies, unless an Owner turns on **Let the AI read ID documents**.
+- **Know where files can go.** A plugin that files bug reports or tickets can receive the photos and PDFs a customer sent in that chat. Photos of ID documents and payment cards are never passed on. A copy saved in another tool follows that tool's own retention.
 - **Tell shoppers it's AI.** The same page sets the label shoppers see on AI replies.
 
 ## Deleting and exporting data
