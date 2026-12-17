@@ -54,6 +54,20 @@ Before you start, think about:
 
 > **Tip:** Two faster ways to start. **From template** (a menu next to the **+** button) creates a draft playbook from a ready-made template for you to review and activate. **Generate Playbook** (with the sparkles icon) opens the AI wizard, which walks you through five steps (Purpose, Actions, Documents, Boundaries, Generate) and produces a draft you can review and edit. The **Set up** board can also write playbooks for you; see [Set Up Your Assistant](/docs/user-guide/setup/).
 
+#### Templates you can start from
+
+**From template** offers these, in the language of your dashboard (English, Dutch or Brazilian Portuguese):
+
+| Template | What it does | What to add before you activate it |
+| --- | --- | --- |
+| **Order status** | Finds the order and tells the customer where it is and when to expect it | The action that looks up orders |
+| **Return or exchange** | Checks your return policy, collects the details and starts the return or exchange | Your return policy in **Documents**, and the action that creates returns or exchanges |
+| **Refund request** | Finds the order, checks your refund policy, and refunds it or passes it to your team | Your refund policy in **Documents**, and the actions that look up orders and issue refunds |
+| **Cancel an order** | Checks whether the order has shipped, then cancels it or explains the options | The actions that look up orders and cancel them |
+| **Product problem intake** | Collects photos, the lot number, the invoice, how the product was used and a timeline, then sends the case to your team | Nothing; add a refund or replacement action only if you want the assistant to offer one |
+
+The assistant can only use a plugin's action when the playbook mentions it, and those actions depend on which store you connected. To add one, open the draft, type **@** in the step that needs it and pick the action. Without it, the order, return, refund and cancellation templates tell the assistant to collect the details and hand the conversation to your team.
+
 ### Step 3: Basic Information
 
 **Title**
