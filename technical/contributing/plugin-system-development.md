@@ -89,7 +89,7 @@ interface HayPluginBlock {
   inactivity?: object;          // channel-specific inactivity timing overrides
   network?: object;             // network requirements (e.g. static IP)
   setup?: object;               // setup checklist hints (business types, group, handles)
-  marketplaceCategory?: string; // marketplace filter category (e.g. "payments", "shipping", "booking")
+  marketplaceCategory?: unknown; // marketplace filter category (validated against MARKETPLACE_CATEGORIES during registration)
   oauthProviderInstall?: boolean; // flag that the provider's app store can start installs
   credentials?: unknown;        // array declaring secrets core delivers on request (typed as CredentialDeclaration[] in HayPluginManifest)
   autoActivate?: boolean;       // legacy (document importers)
@@ -124,7 +124,7 @@ There is no in-process plugin loading and no generic "process manager" service �
 
    (In development, if the compiled runner doesn't exist, it falls back to `npx tsx packages/plugin-sdk/runner/index.ts`.)
 
-   **Isolation mode**: `pluginIsolationMode()` (`server/lib/plugin-isolation.ts`) supports three modes — `off` (child process, the default for development), `strict` (spawns in a separate plugin-host container with egress policy enforcement via `launchInPluginHost`), and `degraded` (container spawn attempted, falls back to child process on failure). When not `off`, the worker runs in an isolated container rather than as a direct child process.
+   **Isolation mode**: `pluginIsolationMode()` (`server/lib/plugin-isolation.ts`) supports three modes — `off` (child process, the default for development), `strict` (spawns in a separate plugin-host container with egress policy enforcement via `launchInPluginHost`; refuses custom/uploaded plugins when the host cannot fully sandbox them from each other), and `degraded` (spawns in the plugin-host container like strict, but runs custom/uploaded plugins even when the host cannot fully sandbox them). When not `off`, the worker runs in an isolated container rather than as a direct child process.
 
 5. Environment injection (`buildSDKEnv`):
    - `HAY_ORG_ID`, `HAY_PLUGIN_ID`, `HAY_WORKER_PORT`
@@ -329,7 +329,7 @@ The surface is grouped by capability area (non-exhaustive — check `server/rout
 
 ## Dashboard-Facing tRPC Surface
 
-**Files**: `server/routes/v1/plugins/index.ts` (router), `server/routes/v1/plugins/plugins.handler.ts` (implementations). All procedures are `authenticatedProcedure`.
+**Files**: `server/routes/v1/plugins/index.ts` (router), `server/routes/v1/plugins/plugins.handler.ts` (implementations), `server/routes/v1/plugins/setup-status.handler.ts` (setupStatus). All procedures are `authenticatedProcedure`.
 
 - **Queries**: `plugins.getAll`, `plugins.get`, `plugins.getInstances`, `plugins.connectionStates`, `plugins.setupStatus`, `plugins.getUITemplate`, `plugins.getMCPTools`, `plugins.getMenuItems`, `plugins.testConnection`, `plugins.getPluginTranslations`, `plugins.getUiAssetUrls`, `plugins.oauth.isAvailable`, `plugins.oauth.status`
 - **Mutations**: `plugins.enable`, `plugins.disable`, `plugins.restart`, `plugins.configure`, `plugins.refreshMCPTools`, `plugins.validateAuth`, `plugins.callUiRoute`, `plugins.oauth.initiate`, `plugins.oauth.revoke`, `plugins.oauth.completeWithCode`
@@ -354,8 +354,8 @@ Things a contributor should know exist (or don't) before building on them:
 - **`onEnable` is dead code** — typed in the SDK but invoked by neither the runner nor core.
 - **Document importers bypass the worker model.** Plugins with `autoActivate: true` + `trpcRouter` (e.g. `plugins/core/atlassian`) load a tRPC router in-process at boot via `server/services/plugin-router-registry.service.ts`, coupled to `@server/*` internals. This is the legacy special case, not the pattern to extend.
 - **`onConfigUpdate` is also uncalled** — the runner exposes `POST /config-update`, but core applies config changes by restarting the worker (see the hooks table).
-- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email-channel`, `whatsapp`, `messenger`) instead of being an SDK export.
-- **Webhook signature format** supports `sha256-hmac`, `sha256-hmac-base64`, and `svix` (Standard Webhooks / Svix scheme) in `WebhookRoutingDescriptor`.
+- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email-channel`, `whatsapp`, `messenger`, `tiktok`, `telegram`, `twilio-sms`) instead of being an SDK export.
+- **Webhook signature format** supports `sha256-hmac`, `sha256-hmac-base64`, `sha256-hmac-timestamped` (Stripe/TikTok `t=<unix>,<key>=<hex>` scheme), and `svix` (Standard Webhooks / Svix scheme) in `WebhookRoutingDescriptor`.
 - **Pool eviction is LRU, not queued** — when a plugin's pool is full, `makeRoomInPool` stops the least recently active worker to free a slot. There is no queuing mechanism.
 - The `plugin_instances.status` column is legacy; `runtimeState` is the field the runner actually maintains.
 - **`MCPClientFactory`'s remote-MCP branch is effectively unreachable.** It selects `RemoteMCPClient` by checking `manifest.capabilities.mcp.connection.type === "remote"` — a shape from the old `manifest.json` model. The current package.json-driven registry manifest (`RegistryManifest`, built by `plugin-manager.service.ts`) never produces a `capabilities.mcp.connection` object, so this branch never fires and every plugin resolves to `LocalHTTPMCPClient`.

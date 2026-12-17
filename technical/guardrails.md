@@ -270,11 +270,11 @@ Guardrail config lives in the organization `settings` JSONB (`OrganizationSettin
 
 ### Fast pass with Jev
 
-When the Jev classifier is enabled (`JEV_ENABLED`, see [Self-Hosting Configuration](/docs/technical/self-hosting/)), Stage 0, Stage 1 and the Stage 2 grounding score ask Jev before the LLM. Jev is a pass-gate only:
+When the Jev classifier is enabled (`JEV_ENABLED`, see [Self-Hosting Configuration](/docs/technical/self-hosting/)), Stage 1, Stage 2 and the Stage 3 grounding score ask Jev before the LLM. Jev is a pass-gate only:
 
-- **Stage 0** passes without an LLM call when Jev finds no action claim in the reply (probability of a claim at most 0.1).
-- **Stage 1** passes when Jev answers "no violation" with confidence of at least 0.9. Jev also sets `requiresFactCheck`.
-- **Stage 2** takes Jev's score when Jev is at least 0.9 sure that every company claim is in the sources, or that the reply makes none.
+- **Stage 1** passes without an LLM call when Jev finds no action claim in the reply (probability of a claim at most 0.1).
+- **Stage 2** passes when Jev answers "no violation" with confidence of at least 0.9. Jev also sets `requiresFactCheck`.
+- **Stage 3** takes Jev's score when Jev is at least 0.9 sure that every company claim is in the sources, or that the reply makes none.
 
 Jev never blocks a reply. Anything it does not clear, and every reply when Jev is off, unavailable or not allowed for the organization, goes through the LLM evaluation described above, which is also what writes the reasoning used for re-plans and escalations. A reply cleared by Jev carries the reasoning text "(fast check)". The certainty score always comes from the LLM.
 
@@ -411,7 +411,7 @@ Result: ✗ ESCALATED (or fallback if escalation disabled)
 
 ## Best Practices
 
-1. **Set Company Domain**: Add `companyDomain` to organization settings for better Stage 1 evaluation
+1. **Set Company Domain**: Add `companyDomain` to organization settings for better Stage 2 evaluation
 2. **Monitor Guardrail Logs**: Review `guardrailLog` in `orchestration_status` to identify patterns
 3. **Adjust Stage 2**: Fine-tune `blockOffTopic`, `blockCompetitorInfo`, `blockFabrications` based on use case
 4. **Adjust Stage 3**: Fine-tune `highThreshold` / `mediumThreshold` based on risk tolerance

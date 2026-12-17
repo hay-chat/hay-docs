@@ -98,7 +98,7 @@ window.HayChat = {
   },
 };
 // After the widget script loads:
-window.HayChat.addContext("username", "Sarah Chen");
+window.HayChat.addContext("userName", "Sarah Chen");
 window.HayChat.addContext("plan", "pro");
 ```
 

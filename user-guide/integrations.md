@@ -159,7 +159,7 @@ See the [Webchat](/docs/user-guide/webchat/) guide for every setting and for wha
 
 - The **Marketplace** page starts with a **Connected** list of every integration you have added, each marked **Connected** or **Finish setup**
 - In the sidebar, an amber dot next to an integration means it still needs setup
-- Each integration's own settings page shows its status (**Connected**, **Needs action** or **Not working**) and has three tabs: **Setup**, **What it can do** and, when the integration has technical values, **Advanced**
+- Each integration's own settings page shows its status (**Not set up**, **Connected**, **Needs action** or **Not working**) and has three tabs: **Setup**, **What it can do** and, when the integration has technical values, **Advanced**
 - **Settings** → **Channels** → **Channel list** shows **Webchat** first, then your active channel integrations; click a card to open its settings
 
 ### Configuring an Integration
@@ -189,7 +189,7 @@ Admins can delete an integration their organisation uploaded with **Delete plugi
 
 1. Go to **Integrations** → **Marketplace**
 2. Search by name or by what you need (for example "refunds")
-3. Narrow the list with a category: Channels, E-commerce, Payments, Shipping, CRM and support, Knowledge, Bookings, or Security
+3. Narrow the list with a category: Channels, E-commerce, Payments, Shipping, CRM and support, Knowledge, Bookings, Security, or Other
 4. Click any integration to open its page
 
 Each card shows what the integration adds (for example "Agent tools · Catalog sync"). A green dot after the name means it is connected; an amber dot means it needs setup.
