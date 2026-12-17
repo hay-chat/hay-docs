@@ -85,7 +85,7 @@ You must type **DELETE** to confirm. This action is irreversible — export anyt
 
 ### Roles
 
-Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**, and **Agent**. Owners and Admins have full access to the settings menu; only Owners can delete the organization. The **Agent** role cannot open **Insights** or **Feedback**.
+Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**, and **Agent**. Owners and Admins have full access to the settings menu; only Owners can delete the organization. The **Agent** role cannot open **Analytics**, **Insights** or **Feedback**.
 
 ### Inviting a team member
 
@@ -98,8 +98,8 @@ Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**
 ### Managing members and invitations
 
 - **Search** members by name or email, and filter by role
-- **Change Role** — update a member's role. Only Owners can change roles.
-- **Remove Member** — remove someone from the organization. Only Owners can remove members. Cannot be undone.
+- **Change Role** — update a member's role. Owners and Admins can change roles (only Owners can change Owner or Admin roles).
+- **Remove Member** — remove someone from the organization. Owners and Admins can remove members (only Owners can remove other Owners). Cannot be undone.
 - **Pending Invitations** — see invitations that haven't been accepted yet, with options to **resend** or **cancel** each one
 
 ## Privacy & Data (Your Own Data)
@@ -114,6 +114,7 @@ Request a copy of all your personal data in JSON format. The export includes:
 - Organization memberships and roles
 - Audit logs (last 1000 events)
 - Documents and content you've created
+- Uploads (files you've uploaded)
 
 Exports typically take less than 5 minutes; you'll receive an email with a download link when ready.
 

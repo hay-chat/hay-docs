@@ -262,7 +262,7 @@ When a new outbound message is created, `ConversationEventsService` enqueues a d
 - `payload.type` is `BotAgent`, `HumanAgent`, or `ProductRecommendation` (never customer/system messages),
 - `payload.metadata.externalOrigin !== true` (don't echo messages that came _from_ the channel),
 - `payload.deliveryState === "sent"` (messages `queued` by test-mode approval are skipped until approved),
-- the conversation's channel is not `web` (the dashboard/WebSocket path handles web), unless a human agent message is being sent to a web conversation (for simulator use).
+- the conversation's channel is not `web` (the dashboard/WebSocket path handles web), unless a human agent message is being sent to a web conversation (for email follow-up — a human reply to a web shopper who has left is emailed to them).
 
 `ChannelDeliveryService` consumes the queue and:
 
@@ -397,7 +397,7 @@ One subtlety worth copying: `onStart` does **not** re-run on reconnect, so Insta
 - `sources.register` accepts calls but does not persist anything (TODO in `server/routes/v1/plugin-api/trpc.ts`).
 - Instagram's `onValidateAuth` only checks that auth state exists (throwing if none) — it returns `true` without a Graph API round-trip.
 - The `PluginApiClient` is copy-pasted into each channel plugin rather than exported from `@hay/plugin-sdk`.
-- The shared-webhook router supports three signature formats (`sha256-hmac`, `sha256-hmac-base64`, `svix`) and env-based verify tokens (`verifyTokenConfigField` exists in the type but is not resolvable on a no-org shared URL).
+- The shared-webhook router supports four signature formats (`sha256-hmac`, `sha256-hmac-base64`, `sha256-hmac-timestamped`, `svix`) and env-based verify tokens (`verifyTokenConfigField` exists in the type but is not resolvable on a no-org shared URL).
 
 ---
 

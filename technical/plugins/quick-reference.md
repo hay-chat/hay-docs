@@ -46,7 +46,7 @@ navOrder: 5
   },
   "devDependencies": {
     "typescript": "^5.3.3",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.11"
   }
 }
 ```
@@ -107,7 +107,7 @@ export default defineHayPlugin((globalCtx) => ({
 | `onInitialize(ctx)`   | Once per worker boot            | `register.*` only — no I/O                                   |
 | `onStart(ctx)`        | Per-org start/restart           | Read `ctx.config`/`ctx.auth`, start MCP                      |
 | `onValidateAuth(ctx)` | Credentials change              | Return `true`/`false`; a throw = invalid (logged, not shown) |
-| `onConnected(ctx)`    | Right after OAuth tokens stored | Return `{ routingKeys }` for shared webhooks                 |
+| `onConnected(ctx)`    | Right after OAuth tokens stored | Return `{ routingKeys, account?, credentials? }` for shared webhooks, display account, and credential merging |
 | `onConfigUpdate(ctx)` | Settings saved                  | Platform restarts registered MCP servers itself              |
 | `onDisable(ctx)`      | Disable/uninstall               | Tear down pollers/clients                                    |
 

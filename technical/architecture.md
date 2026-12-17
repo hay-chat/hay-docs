@@ -149,7 +149,7 @@ Multiple security layers:
 
 A custom Prometheus-format metrics library (`/server/lib/metrics.ts`) exposes counters and histograms in Prometheus text format, served by a dedicated metrics server on a configurable port (default 9464, `METRICS_PORT`). Runtime metrics collected include:
 
-- HTTP request counts and latency
+- HTTP request counts
 - Queue throughput and dead-letter queue depth
 - Channel delivery attempts and outcomes
 - WebSocket connection counts
