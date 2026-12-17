@@ -15,7 +15,7 @@ Hay has one chat, and each SDK is a way to reach it from a different place. Pick
 | ---------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------- |
 | [JavaScript (web)](/docs/technical/webchat-embed/)   | Websites and web apps, in any framework       | A script tag, copied from **Channels** → **Webchat** → **Install**     |
 | [React Native](/docs/technical/react-native-sdk/)    | iOS and Android apps built with React Native or Expo | `npm install @hay-chat/react-native react-native-webview`       |
-| [Server (Node.js)](/docs/technical/context-api/)     | Your backend: attach context and secrets to a conversation or customer | `@hay/server-sdk`, in `packages/server-sdk` of the Hay repository |
+| [Server (Node.js)](/docs/technical/context-api/)     | Your backend: attach context and secrets to a conversation or customer | `npm install @hay-chat/server-sdk` |
 
 All three talk to the same organization, so the assistant, playbooks, documents, languages and inbox are shared. A setting changed in the dashboard reaches the website and the app without a release.
 
