@@ -250,7 +250,7 @@ View and track all customer privacy requests initiated by your organization.
 
 - **Profile Picture** — upload a square image, max 2MB (JPG, PNG, WebP, or GIF); change or remove any time
 - **Profile Information** — First Name and Last Name
-- **Language** — **Interface Language** sets the language the Hay dashboard is displayed in. **Translation Language**, when set, translates incoming customer messages into this language in the conversation view. Set to "Don't translate" to see messages in their original language.
+- **Language** — **Interface Language** sets the language the Hay dashboard is displayed in: English, Português (Brasil), Nederlands (Dutch) or العربية (Arabic). Arabic shows the dashboard right to left. **Translation Language**, when set, translates incoming customer messages into this language in the conversation view. Set to "Don't translate" to see messages in their original language.
 - **Email Address** — change your login email. A verification link is sent to the new address (expires in 24 hours); until you click it, the change is shown as **Pending** with options to **Resend Verification** or **Cancel Change**.
 - **Change Password** — enter your current password and a new one. Passwords must be at least 8 characters and include uppercase, lowercase, a number, and a special character. A confirmation email is sent after a successful change.
 - **Two-factor authentication** — click **Set up two-factor**, confirm your password, add the setup key to an authenticator app and enter the code. Save the recovery codes shown (each works once and they are not shown again). Afterwards you can get **New recovery codes** or **Turn off**.
