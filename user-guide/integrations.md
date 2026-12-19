@@ -100,7 +100,7 @@ Each integration has its own guide covering what it is, how to connect it, and w
 
 **Help desk & knowledge**
 
-- [Zendesk](/docs/user-guide/integrations/zendesk/) - Tickets, users, macros, and Help Center articles
+- [Zendesk](/docs/user-guide/integrations/zendesk/) - Tickets, users, macros, and Help Center articles, and optionally answer tickets as a channel
 - [Freshdesk](/docs/user-guide/integrations/freshdesk/) - Contacts, tickets, notes, replies, assignment, and help-center articles
 - [Movidesk](/docs/user-guide/integrations/movidesk/) - Hand conversations off as tickets, look up customers and tickets, and add replies and notes
 - [Zoho Desk](/docs/user-guide/integrations/zoho-desk/) - Tickets, replies, private comments, hand-offs, and help-center articles

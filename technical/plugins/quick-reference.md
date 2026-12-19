@@ -109,7 +109,7 @@ export default defineHayPlugin((globalCtx) => ({
 | `onValidateAuth(ctx)` | Credentials change              | Return `true`/`false`; a throw = invalid (logged, not shown) |
 | `onConnected(ctx)`    | Right after OAuth tokens stored | Return `{ routingKeys, account?, credentials? }` for shared webhooks, display account, and credential merging |
 | `onConfigUpdate(ctx)` | Settings saved                  | Platform restarts registered MCP servers itself              |
-| `onDisable(ctx)`      | Disable/uninstall               | Tear down pollers/clients                                    |
+| `onDisable(ctx)`      | Disable/uninstall, every stop   | Tear down pollers/clients; webhooks only if `ctx.reason === "disabled"` |
 
 `onEnable` exists in the types but **the runner never calls it** — don't rely on it.
 
