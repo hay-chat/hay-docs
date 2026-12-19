@@ -63,6 +63,21 @@ Data that is **never sent to the LLM**. Secrets are stored server-side and injec
 
 Secrets must be attached from your backend, not the browser. See [Attaching secrets](#attaching-secrets) below.
 
+### Private context
+
+Values the page itself hands to your plugins, **never sent to the LLM**. Use it for something your own API verifies, typically the signed-in user's bearer token, when you don't want a backend call:
+
+```js
+HayChat.addPrivateContext({ bearerToken: token });
+```
+
+A plugin receives it only in a tool property that asks for it with [`x-hay-private-context`](#private-context-in-mcp-tool-parameters).
+
+- **Your API must validate the value.** It comes from the browser, so a visitor can send anything. Never use it for a plain user ID or a role. For values the visitor must not be able to choose, use secrets.
+- Call it any time, before or during a conversation. Calls merge by key and the last value wins, so call it again when the token refreshes. The new value goes to Hay with the visitor's next message.
+- The page keeps the values in memory only, so call it again after a page load. Hay keeps them encrypted in Redis for 24 hours, scoped to the conversation, and never writes them to the database.
+- Up to 32 keys. Values are strings of up to 8,192 characters; anything else is ignored.
+
 ---
 
 ## Integration paths
@@ -354,6 +369,26 @@ Your MCP tool schema declares which parameters need secret values. Hay's orchest
 
 The `x-hay-secret` annotation tells Hay's orchestrator to always inject this parameter from the named secret, regardless of what the AI generates. This is the only supported method for passing secrets into tool calls.
 
+Only `addSecrets` can fill an `x-hay-secret` property. A value sent by the page never does. The AI is not shown the property, even when it is `required`, and any value it sends for it is dropped. If no secret is stored under that name, the property is left out of the call, so handle that case in the tool.
+
+### Private context in MCP tool parameters
+
+To accept a value from [`HayChat.addPrivateContext`](#private-context), mark the property with `x-hay-private-context` instead:
+
+```json
+"bearerToken": {
+  "type": "string",
+  "x-hay-private-context": "bearerToken"
+}
+```
+
+| Marker                  | Filled from                                                     | Can the visitor choose the value? |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------- |
+| `x-hay-secret`          | `addSecrets`                                                    | No                                |
+| `x-hay-private-context` | `addSecrets` if it has that name, otherwise `addPrivateContext` | Yes: validate it in your API      |
+
+If a tool or your API repeats one of these values in its result or an error, Hay replaces it with `[redacted]` before the result is stored or shown to the AI. This covers exact copies of values of 8 characters or more, so still avoid returning them.
+
 **What the AI sees:**
 
 The AI receives context in XML-tagged blocks. It never sees secret names or values:
@@ -387,6 +422,7 @@ The `source="business"` block contains trusted server-set context. The `source="
 
 - **Public context is sanitized structurally** — values are wrapped in prompt delimiters with instructions to treat them as data. Avoid passing untrusted user input (e.g. values from form fields that a user might intentionally craft) as public context keys you rely on for access control.
 - **Secrets never reach the LLM** — the model is told a secret exists under a name but never sees its value. Do not use public context for auth tokens.
+- **Private context is not proof of identity** — it comes from the browser. Only pass values your own API verifies, such as a signed token.
 - **Conversation-scoped secrets are ephemeral** — stored in Redis with a 24-hour TTL, scoped to the conversation, never written to the database. If the user opens a new conversation (e.g. after closing the browser), your `onConversationStarted` callback fires again and you re-attach fresh secrets.
 - **Customer records store only public context** — no secrets are ever written to the database. If you need per-user credentials, attach them per-conversation via `onConversationStarted`.
 - **`conversation.id` is not sensitive** — passing it from the browser to your backend (Path B) does not expose anything meaningful. The DPoP keypair is what authenticates the conversation.

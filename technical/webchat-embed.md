@@ -68,6 +68,7 @@ Available on `window.HayChat` once `widget.js` has run (calls made before the ch
 | Method                                        | Description                                                                                                         |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `addContext(key, value)`                      | Add or update public context (see the [Context API](/docs/technical/context-api/)).                                 |
+| `addPrivateContext(values)`                   | Hand plugins private values, such as a bearer token, that the AI never sees (see [Private context](/docs/technical/context-api/#private-context)). |
 | `grantConsent()` / `revokeConsent()`          | Give or withdraw consent for device storage, e.g. from a cookie banner. Revoking wipes persistent `hay-*` storage.  |
 | `setTeaserMessage(message)`                   | Show or replace the message next to the button; `""` removes it.                                                    |
 | `registerTool(tool)` / `unregisterTool(name)` | Register a page tool (WebMCP shape) the AI may call in this browser. Needs **Allow page actions** in the dashboard. |

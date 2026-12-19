@@ -123,6 +123,21 @@ This works while your app is running. There are no push notifications yet: a rep
 
 If the callback returns a promise, the visitor's first message is held until it resolves, for at most 15 seconds.
 
+### Private context
+
+`privateContext` hands your plugins a value your own API verifies, such as the signed-in user's bearer token, without a backend call. It needs a version newer than 0.1.1.
+
+```tsx
+<HayChat
+  organizationId="YOUR_ORG_ID"
+  baseUrl="https://hay.example.com"
+  origin="https://shop.example.com"
+  privateContext={{ bearerToken: token }}
+/>
+```
+
+The assistant never sees the value and the app keeps it in memory only. When the token refreshes, pass the new one: the chat is not reloaded. See [Private context](/docs/technical/context-api/#private-context) for the limits and for how a plugin reads it.
+
 ## Props
 
 | Prop                    | Type                                                      | Description                                                                                             |
@@ -132,6 +147,7 @@ If the callback returns a promise, the visitor's first message is held until it 
 | `origin`                | `string`                                                  | Required. One of your allowed websites, e.g. `"https://shop.example.com"`.                              |
 | `customer`              | `{ externalId: string; signature?: string }`              | The signed-in customer.                                                                                 |
 | `context`               | `Record<string, unknown>`                                 | Public context for the AI prompt.                                                                       |
+| `privateContext`        | `Record<string, string>`                                  | Private values for your plugins, never shown to the AI. Changing it does not reload the chat. |
 | `locale`                | `string`                                                  | Chat language, e.g. `"pt-br"`. Defaults to the device's.                                                |
 | `brandColor`            | `string` (`"#rrggbb"`)                                    | Overrides the dashboard's brand colour.                                                                 |
 | `themeMode`             | `"light" \| "dark" \| "system"`                           | Overrides the dashboard's theme.                                                                        |
