@@ -98,8 +98,8 @@ Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**
 ### Managing members and invitations
 
 - **Search** members by name or email, and filter by role
-- **Change Role** — update a member's role. Owners and Admins can change roles (only Owners can change Owner or Admin roles).
-- **Remove Member** — remove someone from the organization. Owners and Admins can remove members (only Owners can remove other Owners). Cannot be undone.
+- **Change Role** — update a member's role. Only Owners can change roles.
+- **Remove Member** — remove someone from the organization. Only Owners can remove members. Cannot be undone.
 - **Pending Invitations** — see invitations that haven't been accepted yet, with options to **resend** or **cancel** each one
 
 ## Privacy & Data (Your Own Data)

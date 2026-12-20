@@ -164,7 +164,7 @@ describe("DataRetentionService", () => {
 
     const result = await service.anonymizeExpiredConversations();
 
-    expect(result.anonymizedCount).toBeGreaterThan(0);
+    expect(result.conversationsAnonymized).toBeGreaterThan(0);
   });
 });
 ```

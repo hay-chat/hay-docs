@@ -31,7 +31,7 @@ Fill in the fields, then click **Save Changes** (or **Discard changes** to go ba
 
 **Name**
 
-- Shown to customers in the chat widget. Leave it empty to show a generic "Assistant" label (translated to the customer's language).
+- Shown to customers in the chat widget. Leave it empty to show the widget title (configured under Settings > Channels > Webchat).
 
 **Description**
 

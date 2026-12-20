@@ -234,7 +234,7 @@ Guardrail config lives in the organization `settings` JSONB (`OrganizationSettin
 
 ```typescript
 {
-  "companyDomain": "e-commerce", // Optional: helps Stage 1 understand context
+  "companyDomain": "e-commerce", // Optional: helps Stage 2 understand context
 
   // Stage 1: Action-Claim Consistency
   "actionClaimGuardrail": {

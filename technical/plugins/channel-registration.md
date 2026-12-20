@@ -151,7 +151,7 @@ What core does with it:
 
 1. **Customer** — finds or creates a `Customer` keyed on `external_id` = `from` for the org. `metadata.profileName` backfills the name, `metadata.phone` the phone, `metadata.email` the email; all metadata is stored under `customer.external_metadata[channel]`.
 2. **Conversation** — reuses the customer's active conversation on that channel or creates one. `externalConversationId` is stored in `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
-3. **Dedupe** — if `metadata.mid` is a non-empty string, core claims it atomically in Redis (24h TTL). Redelivered webhooks with the same `mid` return `{ processed: false, deduped: true }` and create no message. **Channels that don't pass `mid` get no dedupe** — always set it if the provider gives you a message id. Of the shipped plugins, both Instagram and WhatsApp pass `mid` and get dedupe; Chatwoot passes `chatwootMessageId` under a different key that core ignores for dedupe.
+3. **Dedupe** — if `metadata.mid` is a non-empty string, core claims it atomically in Redis (24h TTL). Redelivered webhooks with the same `mid` return `{ processed: false, deduped: true }` and create no message. **Channels that don't pass `mid` get no dedupe** — always set it if the provider gives you a message id. Of the shipped plugins, Instagram, WhatsApp, Chatwoot, and Zendesk all pass `metadata.mid` and get dedupe.
 4. **Human-agent forwarding** — `senderType: "human_agent"` (a human replied on the external system, e.g. a Chatwoot agent) records the message as a human-agent message, tags it `externalOrigin: true` so it is never echoed back to the channel, and flips the conversation to `human-took-over` so the AI orchestrator stops responding.
 
 Return value: `{ messageId, conversationId, processed, deduped }`.
@@ -223,7 +223,7 @@ In short: the `sources` table is a vestigial catalog, and the only registration 
 ## Reference implementations
 
 - **`plugins/core/instagram`** — the shared-app model: empty per-org config with env-fallback OAuth client credentials, `register.webhookRouting` for shared-webhook fan-out, `onConnected` returning the IG account id as a routing key, declarative token exchange/refresh, and the `200 + success:false` non-retryable error convention in `/deliver`.
-- **`plugins/core/chatwoot`** — the per-org webhook model, with the strongest signature verification (HMAC-SHA256 over raw bytes, replay window, `timingSafeEqual`), `senderType: "human_agent"` forwarding, `externalConversationId` usage, and `/escalate` handoff. Note it does **not** pass `metadata.mid`, so its inbound path has no dedupe.
+- **`plugins/core/chatwoot`** — the per-org webhook model, with the strongest signature verification (HMAC-SHA256 over raw bytes, replay window, `timingSafeEqual`), `senderType: "human_agent"` forwarding, `externalConversationId` usage, `/escalate` handoff, and passes `metadata.mid` (derived from `account.id:message.id`) for dedupe.
 
 ## Related Documentation
 
