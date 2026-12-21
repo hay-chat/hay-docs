@@ -23,7 +23,7 @@ Common use cases:
 
 ---
 
-## Two types of context
+## Three types of context
 
 ### Public context
 

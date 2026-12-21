@@ -7,13 +7,26 @@ section: user-guide
 
 ## The Quality section
 
-**Quality** in the left sidebar groups three pages:
+**Quality** in the left sidebar groups four pages:
 
 - **Tests** - replay past conversations against your assistant and save test cases. See [Tests](/docs/user-guide/tests/).
+- **Analytics** - report-style breakdowns of AI resolution rate, CSAT, hand-offs, topics, and playbook outcomes. Not shown to the **Agent** role.
 - **Insights** - patterns across your conversations and your team's ratings, updated every night. See [Insights](/docs/user-guide/insights/). Not shown to the **Agent** role.
 - **Feedback** - the ratings your team and your web chat visitors gave to AI replies (this page). Not shown to the **Agent** role.
 
-The numbers about volume, resolution and sentiment are on the [Dashboard](/docs/user-guide/dashboard/). There is no separate Analytics page: the old `/analytics` and `/analytics/reports` previews have been removed.
+The [Dashboard](/docs/user-guide/dashboard/) shows live operational metrics (total conversations, resolution rate, sentiment). The **Analytics** page provides deeper, report-style breakdowns on closed conversations with period comparison.
+
+### The Analytics page
+
+**Quality** → **Analytics** has five tabs:
+
+- **Overview** — AI resolution rate trend by day and close-outcomes breakdown.
+- **CSAT** — average score, distribution, and a table of low-scoring conversations.
+- **Hand-offs** — reasons why the AI escalated to a human, grouped by category.
+- **Topics** — topic coverage across conversations.
+- **Playbooks** — playbook-level outcome stats.
+
+Each tab has a **date range selector** and compares the selected period with the period of the same length just before. Admins and Owners can **Export CSV** per tab.
 
 ## Rating AI replies
 

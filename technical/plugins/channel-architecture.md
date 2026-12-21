@@ -9,7 +9,7 @@ navOrder: 3
 
 # Channel Plugin Architecture
 
-> **How channel plugins (Instagram, WhatsApp, Chatwoot, …) move messages between external platforms and Hay — end-to-end, as actually implemented.**
+> **How channel plugins (Instagram, WhatsApp, Chatwoot, Zendesk, …) move messages between external platforms and Hay — end-to-end, as actually implemented.**
 
 ## Overview
 
@@ -117,7 +117,7 @@ The proxy decides between two paths:
 
 When forwarding, the proxy:
 
-- **Strips credential-bearing headers**: `authorization`, `cookie`, `x-forwarded-for`, `x-real-ip`, `proxy-authorization`, `content-length`.
+- **Strips credential-bearing headers**: `authorization`, `cookie`, `x-forwarded-for`, `x-real-ip`, `proxy-authorization`, `content-length`, `x-hay-webhook-verified`, `x-hay-worker-secret`.
 - **Preserves signature-verification material**: the exact raw request bytes (captured by a body-parser `verify` hook in `server/main.ts` as `req.rawBody`) are forwarded unchanged as the worker request body under the original `Content-Type`, and `x-original-url` carries the external-facing URL (honoring `X-Forwarded-Proto`). The SDK runner captures the bytes again as `req.rawBody`, so plugins that verify per-instance HMAC signatures (e.g. Chatwoot) recompute the digest over exactly what the provider signed. Bodies up to 10 MB are accepted end to end (`PLUGIN_BODY_LIMIT` in `server/lib/body-limits.ts`; Meta webhooks can reach 3 MB).
 
 If no org can be resolved (and there's no routing descriptor), the proxy returns `401`.
@@ -146,7 +146,7 @@ register.webhookRouting({
     keyPath: "id", // dot-path within each item to the routing key
   },
   dedupe: {
-    source: "raw-body", // dedupe window based on a hash of the raw request body
+    source: "raw-body", // dedupe window based on the raw request body
     windowSeconds: 86400,
   },
   deauthorization: {
@@ -246,7 +246,7 @@ Processing steps, in order:
 
 1. **Customer** — look up by `external_id` within the org (`customerRepository.findByExternalId`). Create if missing, storing channel data under `external_metadata[channel]`; on subsequent messages, backfill `name`/`phone`/`email` if empty and merge the latest metadata. The `from` value is a channel-scoped identity and lives in `external_id` — never in the phone field (a real phone number only lands in `phone` if the channel passes `metadata.phone`).
 2. **Conversation** — `findActiveByCustomerAndChannel(customer, identity, channel, organizationId)` (takes a customer object, an identity string, the channel slug, and the organization ID); create a new `open` conversation if none is active. If the plugin passed `externalConversationId`, it is stored under `conversation.metadata[channel].conversationId` so outbound delivery can reuse it. Agent resolution happens later in the orchestrator, not during message ingestion.
-3. **Dedupe** — if `metadata.mid` is set, core claims the key `dedupe:msg:<orgId>:<channel>:<mid>` atomically via Redis `SETNX` with a 24h TTL. Duplicates return `{ processed: false, deduped: true }` without creating a message. Redis being down fails open (at-least-once beats dropping). **Channels that don't pass `mid` get no dedupe at all** — of the shipped plugins, both Instagram and WhatsApp pass `mid` (the wamid) and get dedupe. Chatwoot passes `chatwootMessageId` in metadata but not under the `mid` key core checks, so it has no dedupe.
+3. **Dedupe** — if `metadata.mid` is set, core claims the key `dedupe:msg:<orgId>:<channel>:<mid>` atomically via Redis `SETNX` with a 24h TTL. Duplicates return `{ processed: false, deduped: true }` without creating a message. Redis being down fails open (at-least-once beats dropping). **Channels that don't pass `mid` get no dedupe at all** — of the shipped plugins, Instagram, WhatsApp, Chatwoot, and Zendesk all pass `metadata.mid` and get dedupe.
 4. **Message** — added as `MessageType.CUSTOMER`, or `MessageType.HUMAN_AGENT` when `senderType === "human_agent"` (e.g. a Chatwoot agent replied on the provider side). Human-agent messages are tagged `metadata.externalOrigin: true` so outbound delivery never echoes them back to the same channel, and the conversation is flipped to `human-took-over` so the orchestrator stops responding.
 
 The new customer message then flows through the normal orchestrator pipeline exactly as a webchat message would.
@@ -390,7 +390,7 @@ One subtlety worth copying: `onStart` does **not** re-run on reconnect, so Insta
 5. Outbound: implement `/deliver` with the 200-`success:false` convention for permanent provider errors.
 6. Optionally implement `/escalate` for provider-side human handoff.
 
-**Reference implementations:** `plugins/core/instagram` (shared-app model, declarative webhook routing, declarative token exchange/refresh, passes `metadata.mid` for dedupe) and `plugins/core/chatwoot` (per-instance signature verification, escalation, human-agent forwarding, `externalConversationId`). Avoid copying the inbound handler of `plugins/core/chatwoot` verbatim — it passes no `metadata.mid`, so its inbound path has no dedupe; prefer Instagram's `<channel>:<id>` convention for `from` in new plugins.
+**Reference implementations:** `plugins/core/instagram` (shared-app model, declarative webhook routing, declarative token exchange/refresh, passes `metadata.mid` for dedupe), `plugins/core/chatwoot` (per-instance signature verification, escalation, human-agent forwarding, `externalConversationId`, passes `metadata.mid` for dedupe), and `plugins/core/zendesk` (hybrid MCP + channel pattern — category `"integration"` with a channel slug `"zendesk"`, config-gated `channelMode`, per-instance webhook signature verification using Zendesk's own signing secret, passes `metadata.mid` for dedupe). Prefer the `<channel>:<id>` convention for `from` in new plugins.
 
 ### Known gaps and stubs (as of this writing)
 
