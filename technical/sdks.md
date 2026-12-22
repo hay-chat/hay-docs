@@ -7,8 +7,6 @@ navGroup: SDKs
 navOrder: 1
 ---
 
-# SDKs
-
 Hay has one chat, and each SDK is a way to reach it from a different place. Pick by where your customers are.
 
 | SDK                                                  | Use it for                                    | How you get it                                                         |

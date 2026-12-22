@@ -7,8 +7,6 @@ navGroup: Core Systems
 navOrder: 3
 ---
 
-# Webchat Embed Reference
-
 The webchat is added to a website with a small loader script, `widget.js`, configured through `window.HayChat.config`. The loader draws the chat button, fetches the organization's public webchat config, and downloads the rest of the chat when it is needed. Merchants get a ready-made snippet from **Channels** → **Webchat** → **Install** in the dashboard (see the [Webchat user guide](/docs/user-guide/webchat/)).
 
 Source of truth: `webchat/src/types/index.ts` (`HayChatConfig`, `PublicConfig`) and `server/services/webchat/webchat-settings.service.ts` (`getPublicConfig`).

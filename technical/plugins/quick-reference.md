@@ -7,10 +7,6 @@ navGroup: Plugin Development
 navOrder: 5
 ---
 
-# Plugin Development Quick Reference
-
-> **Copy-paste cheat sheet for common plugin tasks. Full details in the [API Reference](/docs/technical/plugins/api-reference/).**
-
 ## Quick Start Checklist
 
 - [ ] Create plugin directory in `plugins/core/<name>/`

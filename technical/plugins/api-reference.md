@@ -8,40 +8,7 @@ navGroup: Plugin Development
 navOrder: 2
 ---
 
-# Hay Plugin API Reference
-
-> **The complete reference for the `@hay/plugin-sdk` surface, the plugin worker contract, and the plugin-related API endpoints**
-
 Hay plugins are **code-first**: a plugin is an npm package whose `package.json` carries a `hay-plugin` block and whose entry module default-exports the result of `defineHayPlugin(...)`. There is **no `manifest.json`** — if you find docs or examples referencing one, they describe the old system and are stale.
-
-## Table of Contents
-
-- [Plugin Model](#plugin-model)
-- [The `hay-plugin` Package Block](#the-hay-plugin-package-block)
-- [defineHayPlugin and Lifecycle Hooks](#definehayplugin-and-lifecycle-hooks)
-- [Hook Contexts](#hook-contexts)
-- [The register API](#the-register-api)
-  - [register.config](#registerconfig)
-  - [register.auth](#registerauth)
-  - [register.route](#registerroute)
-  - [register.ui.page](#registeruipage)
-  - [register.cron](#registercron)
-  - [register.webhookRouting](#registerwebhookrouting)
-  - [register.webchat](#registerwebchat)
-- [Runtime APIs](#runtime-apis)
-  - [ctx.config](#ctxconfig)
-  - [ctx.auth](#ctxauth)
-  - [ctx.mcp](#ctxmcp)
-  - [Tool progress labels](#tool-progress-labels)
-  - [ctx.productSource](#ctxproductsource)
-- [Worker HTTP Contract](#worker-http-contract)
-- [Plugin → Core Callback API](#plugin--core-callback-api)
-- [Channel Delivery Contract](#channel-delivery-contract)
-- [Dashboard tRPC Endpoints](#dashboard-trpc-endpoints)
-- [Internationalization (i18n)](#internationalization-i18n)
-- [Migrating from the Old Manifest System](#migrating-from-the-old-manifest-system)
-
----
 
 ## Plugin Model
 

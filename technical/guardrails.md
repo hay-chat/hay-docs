@@ -7,8 +7,6 @@ navGroup: Core Systems
 navOrder: 2
 ---
 
-# Guardrail Pipeline
-
 ## Overview
 
 For a plain-language summary of what the AI reads, who processes it and where it can get things wrong, see [AI and your data](/docs/user-guide/ai-and-your-data/).
