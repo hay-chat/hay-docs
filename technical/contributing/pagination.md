@@ -7,8 +7,6 @@ navGroup: Contributing
 navOrder: 2
 ---
 
-# Global Pagination System
-
 This document describes the global pagination system implemented for all list endpoints in the tRPC server.
 
 ## Overview

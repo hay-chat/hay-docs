@@ -7,10 +7,6 @@ navGroup: Plugin Development
 navOrder: 4
 ---
 
-# Channel Registration
-
-> **How a plugin declares a communication channel and how Hay routes messages to and from it. For the end-to-end message flow design, see the [Channel Architecture](/docs/technical/plugins/channel-architecture/) guide.**
-
 ## Overview
 
 Channel registration in Hay is **declarative**. A plugin does not call a registration API at runtime — it declares its channel in `package.json`, and core discovers it when the plugin is loaded. There are three pieces:

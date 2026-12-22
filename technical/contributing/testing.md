@@ -7,8 +7,6 @@ navGroup: Contributing
 navOrder: 5
 ---
 
-# E2E Testing Guide
-
 ## Overview
 
 This project uses Playwright for end-to-end testing with automatic authentication. Tests leverage storage state to authenticate once and reuse credentials across all tests, making them faster and more reliable.

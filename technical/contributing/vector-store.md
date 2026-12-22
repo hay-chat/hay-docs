@@ -7,8 +7,6 @@ navGroup: Contributing
 navOrder: 4
 ---
 
-# Vector Store Implementation Guide
-
 ## ✅ Implementation Complete
 
 This implementation provides pgvector support with multi-tenant vector storage and similarity search for your TypeORM + PostgreSQL application.

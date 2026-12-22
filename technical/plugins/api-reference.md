@@ -8,41 +8,7 @@ navGroup: Plugin Development
 navOrder: 2
 ---
 
-# Hay Plugin API Reference
-
-> **The complete reference for the `@hay/plugin-sdk` surface, the plugin worker contract, and the plugin-related API endpoints**
-
 Hay plugins are **code-first**: a plugin is an npm package whose `package.json` carries a `hay-plugin` block and whose entry module default-exports the result of `defineHayPlugin(...)`. There is **no `manifest.json`** — if you find docs or examples referencing one, they describe the old system and are stale.
-
-## Table of Contents
-
-- [Plugin Model](#plugin-model)
-- [The `hay-plugin` Package Block](#the-hay-plugin-package-block)
-- [defineHayPlugin and Lifecycle Hooks](#definehayplugin-and-lifecycle-hooks)
-- [Hook Contexts](#hook-contexts)
-- [The register API](#the-register-api)
-  - [register.config](#registerconfig)
-  - [register.auth](#registerauth)
-  - [register.route](#registerroute)
-  - [register.ui.page](#registeruipage)
-  - [register.cron](#registercron)
-  - [register.webhookRouting](#registerwebhookrouting)
-  - [register.webchat](#registerwebchat)
-- [Runtime APIs](#runtime-apis)
-  - [ctx.config](#ctxconfig)
-  - [ctx.auth](#ctxauth)
-  - [ctx.mcp](#ctxmcp)
-  - [Tool progress labels](#tool-progress-labels)
-  - [Values core fills in](#values-core-fills-in)
-  - [ctx.productSource](#ctxproductsource)
-- [Worker HTTP Contract](#worker-http-contract)
-- [Plugin → Core Callback API](#plugin--core-callback-api)
-- [Channel Delivery Contract](#channel-delivery-contract)
-- [Dashboard tRPC Endpoints](#dashboard-trpc-endpoints)
-- [Internationalization (i18n)](#internationalization-i18n)
-- [Migrating from the Old Manifest System](#migrating-from-the-old-manifest-system)
-
----
 
 ## Plugin Model
 
@@ -583,7 +549,7 @@ A product is offered for adding when all of these hold:
 
 - its catalog `source` is the contributing plugin,
 - the page the widget is on belongs to the same site as the product's `sourceUrl`,
-- the variant carries a `cartItemId` (see [ctx.productSource](#ctxproductsource)).
+- the variant carries a `cartItemId` (see [ctx.productSource](#ctx-productsource)).
 
 The widget always fires `hay:cart-updated` on `document.body` after a successful add, so a theme can refresh its cart with one listener. If the store refuses the request, the card falls back to the variant's `buyUrl`.
 
@@ -621,7 +587,7 @@ interface AuthState {
 }
 ```
 
-Cron handlers additionally get `auth.update(credentials, methodId?)` (see [register.cron](#registercron)).
+Cron handlers additionally get `auth.update(credentials, methodId?)` (see [register.cron](#register-cron)).
 
 ### ctx.mcp
 
@@ -765,7 +731,7 @@ productSource.prune(keepExternalIds: string[]): Promise<{ removed: number }>
 
 `prune` is for catalog reconciliation after a full sync: pass the ids of every product still in the upstream catalog and core removes the rest.
 
-`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `descriptionShortHtml` (raw HTML; core converts to sanitized markdown), `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
+`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `descriptionShortHtml` (raw HTML; core converts to sanitized markdown), `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart-1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
 
 ---
 
