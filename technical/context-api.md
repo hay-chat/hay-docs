@@ -153,7 +153,7 @@ If you return a Promise, the first message is held until it resolves, so your ba
 
 **Step 2: Attach secrets from your backend**
 
-Install the server SDK (Node.js 18 or newer):
+Install the [server SDK](/docs/technical/server-sdk/) (Node.js 18 or newer):
 
 ```bash
 npm install @hay-chat/server-sdk

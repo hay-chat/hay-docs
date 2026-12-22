@@ -26,6 +26,8 @@ Source of truth: `webchat/src/types/index.ts` (`HayChatConfig`, `PublicConfig`) 
 
 `baseUrl` is the Hay server URL; `widget.js` is served from `{baseUrl}/v1/webchat/widget.js`. Place the snippet before `</body>` on every page.
 
+In an app built with a bundler you can use the [`@hay-chat/web`](/docs/technical/web-sdk/) package instead of the snippet. It loads the same `widget.js`, takes the same options and has the same methods, with TypeScript types.
+
 ## Precedence
 
 Most options are also set in the dashboard. A value given in the embed config wins over the dashboard value; leave an option out to use the dashboard's. The dashboard snippet sets only `organizationId` and `baseUrl`, so every dashboard change reaches the site without updating the code.

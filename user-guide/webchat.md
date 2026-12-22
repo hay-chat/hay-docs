@@ -176,6 +176,8 @@ If your site has an older version of the code that also sets the title, position
 
 Developers can find every option the code accepts in the [Webchat embed reference](/docs/technical/webchat-embed/).
 
+If your site is a web app built with React, Vue or a similar framework, your developer can install the chat with the `@hay-chat/web` npm package instead of pasting the code. It is the same chat and uses the same settings. Setup steps are in the [Web SDK guide](/docs/technical/web-sdk/).
+
 ### Add to a mobile app
 
 Apps built with React Native or Expo can show the same chat with the `@hay-chat/react-native` package. Your developer needs the organization ID and server address from the code above, plus one of your **Allowed websites**: the app's chat runs as if it were on that site. Everything you set on this page applies to the app too. Setup steps are in the [React Native SDK guide](/docs/technical/react-native-sdk/).
