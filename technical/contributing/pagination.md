@@ -217,13 +217,17 @@ This is a real, working pagination endpoint — `customers.list` uses `createLis
 
 **Available Filters:**
 
-- `status`: Playbook status enum (`"active"`, `"inactive"`, `"draft"`)
+- `status`: Playbook status enum (`"draft"`, `"active"`, `"archived"`)
 
-**Search Fields:** `["name", "description"]` (default); `"prompt_template"` also selectable
+**Search Fields:** `["title", "trigger", "description"]` (default); pass `searchFields` to search fewer
 
-**Sort Fields:** `["created_at", "updated_at", "name", "status"]`
+**Sort Fields:** `["created_at", "updated_at", "title", "status"]`
 
-> ⚠️ **Not yet wired up:** This schema exists in `entity-list-inputs.ts`, but `playbooks.list` currently returns an unpaginated array (`playbookService.getPlaybooks`) with no pagination, filtering, search, or sorting applied. Treat the above as a planned/target shape, not current behavior.
+`playbooks.list` returns the standard paginated response. Every part of the input has a default, so the input can be left out to get the first 20 playbooks, newest first. It also accepts `dateRange`, but not `include` or `select`.
+
+It does not use `createListProcedure`: the playbook entity names its columns in snake_case (`organization_id`), so the query is built in `PlaybookRepository.list` (`server/repositories/playbook.repository.ts`) from `playbookListInputSchema`. Rows that tie on the sort column are ordered by `id`, so a page never repeats a row.
+
+`playbooks.counts` returns the number of playbooks in each status (`{ draft, active, archived }`) for the whole organization, for totals that one page of results cannot give.
 
 ### Messages
 
@@ -301,7 +305,7 @@ export class CustomRepository extends BaseRepository<MyEntity> {
     if (search?.query) {
       queryBuilder.andWhere(
         "to_tsvector('english', entity.searchable_content) @@ plainto_tsquery(:query)",
-        { query: search.query }
+        { query: search.query },
       );
     }
   }
