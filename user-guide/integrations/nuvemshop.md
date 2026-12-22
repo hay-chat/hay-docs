@@ -22,6 +22,7 @@ Tokens do not expire, so there is nothing to refresh. The connection ends if you
 When you connect with **Connect with Nuvemshop**, Hay.chat adds its chat widget to your storefront for you. There is no code to paste into your theme. The widget appears after a visitor's first scroll, click or tap on the page, which is how Nuvemshop loads app scripts.
 
 - To take the chat off your store, turn off **Show the chat on my store** in the plugin settings. Turn it back on to restore it.
+- Your store's addresses (its Nuvemshop address and any custom domains) are allowed to use the chat while the plugin is enabled. You do not need to add them under **Allowed domains** in the Webchat settings.
 - Disabling the plugin in Hay.chat or uninstalling the app from your store also removes it.
 - The widget's look and greeting come from the [Webchat](/docs/user-guide/webchat/) page (**Settings** → **Channels**, then the **Webchat** card), as on any other site.
 - If you connected before this was available, uninstall the Hay.chat app in your store admin and install it again, so the store grants the permission to load the widget.
