@@ -498,7 +498,7 @@ A product is offered for adding when all of these hold:
 
 - its catalog `source` is the contributing plugin,
 - the page the widget is on belongs to the same site as the product's `sourceUrl`,
-- the variant carries a `cartItemId` (see [ctx.productSource](#ctxproductsource)).
+- the variant carries a `cartItemId` (see [ctx.productSource](#ctx-productsource)).
 
 The widget always fires `hay:cart-updated` on `document.body` after a successful add, so a theme can refresh its cart with one listener. If the store refuses the request, the card falls back to the variant's `buyUrl`.
 
@@ -536,7 +536,7 @@ interface AuthState {
 }
 ```
 
-Cron handlers additionally get `auth.update(credentials, methodId?)` (see [register.cron](#registercron)).
+Cron handlers additionally get `auth.update(credentials, methodId?)` (see [register.cron](#register-cron)).
 
 ### ctx.mcp
 
@@ -605,7 +605,7 @@ productSource.upsert(products: CanonicalProduct[]): Promise<{ upserted: number; 
 productSource.delete(externalId: string): Promise<{ removed: boolean }>
 ```
 
-`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
+`CanonicalProduct` (same file) is the canonical catalog shape: `externalId`, `handle`, `title`, `variants: CanonicalVariant[]` (required), plus optional `descriptionHtml`, `vendor`, `productType`, `status: "active" | "draft" | "archived"`, `tags`, `categories`, `options`, `images`, `currency`, `sourceUrl`, `attributes`. Variants carry `externalId`, `title`, and optional `sku`, `price`, `compareAtPrice`, `inventoryQuantity`, `availability: "in_stock" | "out_of_stock" | "backorder"`, etc. Two optional variant fields let shoppers buy from the chat: `buyUrl`, a link that puts the variant in the cart or opens checkout with it (shown as a **Buy** button on product cards and as a link on text channels), and `cartItemId`, the id the store's own cart takes for the variant, used by the plugin's [`cart@1` contribution](#cart-1-add-to-cart-from-the-chat). Upserts are idempotent on `(source, externalId)`; core stamps `source` from the authenticated plugin id. See `plugins/core/shopify` for a full sync implementation (initial sync via cron + webhook-driven updates).
 
 ---
 

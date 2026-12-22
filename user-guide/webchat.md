@@ -221,7 +221,7 @@ Returning visitors see **Your conversations** on the home view: up to three of t
 - Messages are grouped by sender. AI replies carry the assistant's name with "· AI"; replies from your team show the person's first name
 - While the AI looks something up with one of your integrations, a progress line replaces the typing dots ("Looking up your order"). When it finishes, a short line such as "✓ Checked your order" stays above the answer. Integrations name these steps themselves; otherwise the chat says "Working on it…" and "Done"
 - When an answer used documents that have a public web address, such as your help centre pages, a **sources** pill under it (for example "2 sources") opens a list of links to those pages. Internal documents are never listed
-- The latest AI answer has thumbs up and thumbs down buttons. A visitor's rating is recorded as feedback on that message and appears in [Feedback Insights](/docs/user-guide/analytics/#feedback-insights). Rating again replaces the earlier rating
+- The latest AI answer has thumbs up and thumbs down buttons. A visitor's rating is recorded as feedback on that message and appears in [Feedback Insights](/docs/user-guide/analytics/#the-feedback-page). Rating again replaces the earlier rating
 - The visitor's last message shows one tick once Hay has received it and two ticks once it has been delivered to whoever answers. When someone on your team opens the conversation in the inbox, it shows **Seen**. The AI never triggers Seen
 - When a conversation is waiting for a person, a "Waiting for a person" card shows the usual wait. The visitor can leave an email and click **Notify me** to get the reply by email if they have left
 
@@ -251,5 +251,5 @@ The website import never overwrites a logo or colour you set yourself. Upload a 
 
 - Set your [business hours](/docs/user-guide/settings/#business-hours) so the status line is accurate
 - Add public [Documents](/docs/user-guide/documents/) so answers can show their sources
-- Review visitor ratings in [Feedback Insights](/docs/user-guide/analytics/#feedback-insights)
+- Review visitor ratings in [Feedback Insights](/docs/user-guide/analytics/#the-feedback-page)
 - If the chat doesn't show on your site, see [Troubleshooting](/docs/user-guide/troubleshooting/#web-chat-widget-not-appearing)

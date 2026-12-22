@@ -262,7 +262,7 @@ Make it a habit to review conversations to improve your assistant:
 
 ### Responding to Feedback
 
-Webchat visitors can rate the latest AI answer with 👍 or 👎 (their ratings show up in [Feedback Insights](/docs/user-guide/analytics/#feedback-insights)). When customers rate messages with 👍 or 👎:
+Webchat visitors can rate the latest AI answer with 👍 or 👎 (their ratings show up in [Feedback Insights](/docs/user-guide/analytics/#the-feedback-page)). When customers rate messages with 👍 or 👎:
 
 - Read those conversations carefully
 - Update documents if information was wrong
