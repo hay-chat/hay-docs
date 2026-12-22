@@ -133,6 +133,10 @@ You must type **DELETE** to confirm, and then click a verification link sent to 
 
 Track the status of your export and deletion requests on the same page, with a **Download** action when an export is ready.
 
+## Claude and MCP
+
+**Settings** → **Developers** → **Claude and MCP** has the address for connecting Claude or another AI app to your organization, and the list of apps you have connected. See [Claude and MCP](/docs/user-guide/claude-and-mcp/).
+
 ## API Tokens
 
 **Settings** → **Developers** → **API Tokens** ("Manage API tokens for organization-level access").
