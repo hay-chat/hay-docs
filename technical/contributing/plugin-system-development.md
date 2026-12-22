@@ -7,27 +7,7 @@ navGroup: Contributing
 navOrder: 3
 ---
 
-# Plugin System Internals
-
-> **How Hay Core discovers, loads, and runs plugins**
-
 This document is for developers working on the plugin system infrastructure itself — the loader, the worker runtime, the database entities, and the hook dispatch. If you're building a plugin, see [Getting Started with Plugins](/docs/technical/plugins/getting-started/) instead.
-
-## Table of Contents
-
-- [Architecture Overview](#architecture-overview)
-- [Plugin Discovery and Registration](#plugin-discovery-and-registration)
-- [The Worker Runtime](#the-worker-runtime)
-- [Instance Lifecycle Management](#instance-lifecycle-management)
-- [Database Entities](#database-entities)
-- [Lifecycle Hooks](#lifecycle-hooks)
-- [Cron Scheduling](#cron-scheduling)
-- [Webhook Routing and Channel Delivery](#webhook-routing-and-channel-delivery)
-- [The Plugin API (Worker → Core)](#the-plugin-api-worker--core)
-- [Dashboard-Facing tRPC Surface](#dashboard-facing-trpc-surface)
-- [Known Gaps and Legacy Paths](#known-gaps-and-legacy-paths)
-
----
 
 ## Architecture Overview
 

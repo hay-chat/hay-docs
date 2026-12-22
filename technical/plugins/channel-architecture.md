@@ -7,10 +7,6 @@ navGroup: Plugin Development
 navOrder: 3
 ---
 
-# Channel Plugin Architecture
-
-> **How channel plugins (Instagram, WhatsApp, Chatwoot, Zendesk, …) move messages between external platforms and Hay — end-to-end, as actually implemented.**
-
 ## Overview
 
 A channel plugin connects an external messaging platform to Hay's orchestrator. The full loop:

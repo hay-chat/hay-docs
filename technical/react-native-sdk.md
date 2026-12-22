@@ -8,8 +8,6 @@ navGroup: SDKs
 navOrder: 2
 ---
 
-# React Native SDK
-
 `@hay-chat/react-native` puts the Hay chat in a React Native or Expo app. It is the same chat your website shows: same assistant, settings, languages, forms, attachments and handoff to your team.
 
 Source: `packages/react-native` in the Hay repository.

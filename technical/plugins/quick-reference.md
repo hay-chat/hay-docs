@@ -7,10 +7,6 @@ navGroup: Plugin Development
 navOrder: 5
 ---
 
-# Plugin Development Quick Reference
-
-> **Copy-paste cheat sheet for common plugin tasks. Full details in the [API Reference](/docs/technical/plugins/api-reference/).**
-
 ## Quick Start Checklist
 
 - [ ] Create plugin directory in `plugins/core/<name>/`
@@ -320,7 +316,7 @@ All under `pluginApi.*`, capability-gated via the worker JWT (`server/routes/v1/
 
 `messages.receive` · `messages.send` · `messages.updateStatus` · `messages.getByConversation` · `conversations.updateStatusByExternalId` · `customers.get` · `customers.findByExternalId` · `customers.upsert` · `sources.register` · `mcp.registerLocal` · `mcp.registerRemote` · `products.upsertMany` · `products.delete` · `products.prune` · `media.upload` · `connection.revoke` · `channel.reportHealth` · `email.sendingDomain` · `email.receivedMessage` · `email.receivedAttachments` · `credentials.get` · `webhooks.setRoutingKeys` · `state.get` · `state.set` · `state.delete` · `disputes.report` · `privacy.eraseCustomer` · `privacy.exportCustomer`
 
-Full reference: [API Reference — Plugin-to-Core Callback API](/docs/technical/plugins/api-reference/#plugin-to-core-callback-api).
+Full reference: [API Reference — Plugin-to-Core Callback API](/docs/technical/plugins/api-reference/#plugin-core-callback-api).
 
 ---
 
