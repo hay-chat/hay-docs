@@ -61,4 +61,5 @@ The integration gives the agent up to 10 tools.
 
 - Help Scout limits API requests per account and per minute (changes count double). The agent waits and retries when the limit is reached
 - Help Scout holds up to 100 messages per conversation. When a conversation is full or locked, the agent starts a new one instead
+- The agent opens at most 3 hand-offs per customer email in an hour, and at most 30 an hour in total for customers Hay.chat has not verified
 - The agent cannot delete conversations or customers, edit customer profiles, or change inbox and workflow settings

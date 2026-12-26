@@ -29,6 +29,7 @@ The plugin also has a **Self-hosted (own app)** connection mode for teams that r
 - Get an order's items, totals, shipping address, tracking, and support eligibility
 - List a customer's orders, most recent first
 - Get an order's fulfillment and shipment tracking status
+- Order details and tracking are only shared with a verified customer, or after the email or phone they give matches the order
 - Change where an undispatched order will ship (refused once fulfillment has started)
 - Add or replace the internal note on an order
 - Cancel an order — optionally restocking items, refunding, and notifying the customer
@@ -58,7 +59,7 @@ On the Shopify settings page (**Setup** tab) you can also set **Stale tracking: 
 
 - Find customers by email address and/or phone number
 - Get a customer's details, including their most recent orders
-- Update a customer's basic profile fields
+- Update a customer's basic profile fields (customers can't change their email, tags or note through the agent)
 - Update a saved address on a customer's profile (does not change existing orders)
 
 ### Products & Inventory

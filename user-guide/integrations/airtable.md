@@ -26,7 +26,7 @@ You decide which tables the agent can see and which ones it can change. Every ot
 8. Optional but recommended for customer data: in **Customer email field**, type the name of the field that holds the customer's email (for example `Email`). See "Keeping customer rows private" below.
 9. Optional: in **Fields customers may change**, list the fields a customer may change on an existing row through the agent, separated by commas (for example `Date, Guests`). Leave it empty and customers can't change rows at all; your team still can. Keep status, payment and price fields out of this list.
 10. Optional: in **Hidden fields**, list fields the agent must never see or change, separated by commas (for example `Internal notes, Cost price`).
-11. Save. Hay checks the token and that every table you listed exists. If a table isn't found, check its spelling and that its base was added to the token.
+11. Save. Hay checks the token and that every table you listed exists. If a table isn't found, check its spelling and that its base was added to the token. If you set **Customer email field**, at least one listed table must have a field with that exact name.
 
 For technical details, see the plugin page on GitHub: [https://github.com/hay-chat/hay-core/tree/master/plugins/core/airtable](https://github.com/hay-chat/hay-core/tree/master/plugins/core/airtable)
 

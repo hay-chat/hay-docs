@@ -58,6 +58,7 @@ Replies and ticket updates run straight away unless you turn on approval for the
 - The agent only shows, replies to, comments on or changes a ticket when Hay.chat has verified who the customer is (for example a signed-in customer on your website chat), and only their own tickets. An email typed in the chat is not enough. Your team can look anyone up from the dashboard playground
 - Anyone chatting can ask for a ticket to be opened, because that only adds a ticket for your team. A verified customer can only open a ticket for themselves. If Hay.chat could not verify that the customer owns the email or phone they gave, the private comment starts with "Identity not verified": check who you are talking to before sharing account details
 - Only the standard statuses and priorities are used; custom ones you added in Zoho Desk are not offered
+- The agent opens at most 3 tickets per customer email or phone in an hour, and at most 30 an hour in total for customers Hay.chat has not verified
 - A reply needs a support email address in the ticket's department. Without one, the agent leaves a private comment instead
 - New or changed tickets and articles can take a few minutes to show up in search
 - Zoho Desk limits how many API calls a portal can make per day and at the same time, depending on your edition. When the limit is reached, the agent waits briefly and tries again, then hands off instead of retrying endlessly

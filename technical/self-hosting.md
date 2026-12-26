@@ -83,6 +83,15 @@ Two optional settings let an external operator (for example a billing system) ma
 
 `CONVERSATION_INACTIVITY_INTERVAL` (milliseconds, default 1800000) sets when quiet conversations close: a warning at half the value, a close with a sign-off message at the value and a silent close at double. See [Billing and Usage](/docs/user-guide/billing-and-usage/#how-conversations-close-by-themselves).
 
+## Conversation processing limits
+
+| Variable | What it does |
+| --- | --- |
+| `ORCHESTRATOR_PER_ORG_CONCURRENCY` | AI turns one organization can run at once. Default: half of `ORCHESTRATOR_CONCURRENCY` (which defaults to 8). |
+| `ORCHESTRATOR_OWN_ENDPOINT_CONCURRENCY` | The same limit for organizations that use their own API key or endpoint. Default `2`. |
+| `ORCHESTRATOR_TURN_DEADLINE_MS` | Longest a single AI turn may run before it is cut off. Default `120000`. |
+| `LLM_OWN_ENDPOINT_TIMEOUT_MS` | Timeout for one chat call to an organization's own API key or endpoint. Default `30000`. |
+
 ## Help center
 
 Each organization can publish a public [help center](/docs/user-guide/help-center/), served by the Hay server itself at `<subdomain>.<HELP_CENTER_DOMAIN>` and, optionally, on a custom domain the organization owns. The feature is off until `HELP_CENTER_DOMAIN` is set.

@@ -167,7 +167,7 @@ See the [Webchat](/docs/user-guide/webchat/) guide for every setting and for wha
 To adjust settings:
 
 1. Open the integration from the **Integrations** sidebar entry, or click **Configure** next to it in the Marketplace's **Connected** list
-2. On the **Setup** tab, change your details and click **Save**
+2. On the **Setup** tab, change your details and click **Save** (server addresses must be public host names, not IP addresses, `localhost` or single-word names)
 3. Use **Test connection** under **Check the connection**
 
 ### Disconnecting an Integration
@@ -194,13 +194,13 @@ Admins can delete an integration their organisation uploaded with **Delete plugi
 
 Each card shows what the integration adds (for example "Agent tools · Catalog sync"). A green dot after the name means it is connected; an amber dot means it needs setup.
 
-Can't find what you use? Use **Request an integration** at the bottom of the page. Admins can also use **Upload plugin** to add a custom integration as a ZIP file, and **Manage custom** to enable, disable or delete the ones they uploaded.
+Can't find what you use? Use **Request an integration** at the bottom of the page. Admins can also use **Upload plugin** to add a custom integration as a ZIP file, and **Manage custom** to enable, disable or delete the ones they uploaded. A custom integration can only be set up and used by the organization that uploaded it.
 
 ### Connecting an Integration
 
 1. Open the integration's page. Before you connect, it shows what your agent can do with it, how connecting works and the data it works with
 2. Click **Connect**
-3. Fill in your details on the **Setup** tab, or sign in to the platform when asked to give Hay.chat access
+3. Fill in your details on the **Setup** tab, or sign in to the platform when asked to give Hay.chat access. Finish the sign-in in the same browser you started it in
 4. Use **Test connection** to check it works
 5. Start using it!
 

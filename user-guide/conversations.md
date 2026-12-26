@@ -138,6 +138,8 @@ When you're done:
   - **Return to Queue** - The conversation is placed back in the queue for another team member to pick up
 - Click **Close Conversation** (a separate button) to mark the conversation as closed
 
+While a colleague has taken over a conversation, only they can change its status (API requests need a full-access token).
+
 ## Conversations in Other Languages
 
 Translation is off until you ask for it, so Hay only spends AI tokens on it when you need it.

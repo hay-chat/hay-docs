@@ -32,6 +32,7 @@ The integration gives the agent 9 tools. It only sees the orders of the customer
 ### Tracking
 
 - See the fulfilment status and, for each shipment, the carrier, tracking number and link
+- Like order details, tracking is only shared with a verified customer, or after the email or phone they give matches the order
 
 ### Cancellations, address changes and refunds
 

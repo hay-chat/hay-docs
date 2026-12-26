@@ -129,7 +129,7 @@ New organizations start with a 365-day retention period; older ones may be set t
 
 ### Can I delete conversations?
 
-Conversations can be deleted from the conversation view. If data retention is configured, conversations are automatically anonymized after the retention period. For GDPR deletion requests on behalf of customers, use the data deletion tool in **Settings** → **Privacy** → **Customer Privacy**.
+Conversations can be deleted from the conversation view. Conversations on legal hold, and customers who have one, cannot be deleted. If data retention is configured, conversations are automatically anonymized after the retention period. For GDPR deletion requests on behalf of customers, use the data deletion tool in **Settings** → **Privacy** → **Customer Privacy**.
 
 ## Integrations
 
@@ -312,7 +312,7 @@ Customer data is stored in the EU, in encrypted databases. By default, AI replie
 
 ### Can I export my data?
 
-Yes! Go to **Settings** → **Privacy** → **Workspace data** to export your own account data (profile information, organization memberships, audit logs, documents you've created, and files you've uploaded). For customer data exports, use **Settings** → **Privacy** → **Customer Privacy**.
+Yes! Go to **Settings** → **Privacy** → **Workspace data** to export your own account data (profile information, organization memberships, audit logs, documents you've created, and your profile picture). For customer data exports, use **Settings** → **Privacy** → **Customer Privacy**.
 
 > **Note:** You can export Analytics reports, the Feedback list, and the Usage ledger as CSV.
 

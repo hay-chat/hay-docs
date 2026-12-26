@@ -779,6 +779,8 @@ Workers call back into core using the injected `HAY_API_URL` + `HAY_API_TOKEN` (
 
 > **This table is not exhaustive.** The full router includes additional procedures for media upload (`media.upload`), connection management (`connection.revoke`), channel health reporting (`channel.reportHealth`), email sending domains (`email.sendingDomain`), inbound email processing (`email.receivedMessage`, `email.receivedAttachments`), webhook routing key updates (`webhooks.setRoutingKeys`), persisted plugin state (`state.get/set/delete`), product pruning (`products.prune`), dispute reporting (`disputes.report`), and GDPR erasure/export (`privacy.eraseCustomer`, `privacy.exportCustomer`). See `server/routes/v1/plugin-api/trpc.ts` for the complete surface.
 
+Email sent by a plugin must come from the organization's verified sending domain; only core plugins may also use the platform's sending domain.
+
 **Inbound message dedupe is core-side**: if `metadata.mid` is set on `messages.receive`, core claims it atomically via Redis SETNX and silently drops duplicates. Channels that don't pass `mid` get no dedupe.
 
 > The router self-describes as a simplified initial implementation ("full conversation management coming in Phase 4"). Also note: the `PluginApiClient` helper is currently duplicated per channel plugin (e.g. `plugins/core/instagram/src/plugin-api.ts`, `plugins/core/chatwoot/src/plugin-api.ts`) rather than exported from the SDK — a known gap.

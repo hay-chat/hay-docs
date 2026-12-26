@@ -145,7 +145,7 @@ Good to know:
 
 ### Before the chat
 
-Ask for details, such as an email, before the first message. The pill shows whether the form is **On** or **Off**. Click **Set up a form** (or **Edit the form**) to build the **Pre-chat form**: a form title, description, button label and fields. Each field can be required and can be saved to the customer record. Changes to the form are saved with the bar at the bottom of the page.
+Ask for details, such as an email, before the first message. The pill shows whether the form is **On** or **Off**. Click **Set up a form** (or **Edit the form**) to build the **Pre-chat form**: a form title, description, button label and fields. Each field can be required and can be saved to the customer record. A form can have up to 64 fields, field names up to 200 characters, and each answer up to 2,000 characters. Changes to the form are saved with the bar at the bottom of the page.
 
 ### End of the chat
 
@@ -164,7 +164,7 @@ The top of the Install tab shows whether the chat is running on your website:
 
 - **Working** — "Seen on shop.com 2 minutes ago." with a link to open that site. The chat counts as seen when it loads on a page of one of your **Allowed websites** while it is switched on
 - **Not installed yet** — "Add the code below to your website. This changes to Working once a page with the chat loads."
-- **Off** — "The chat is switched off. Turn on “Show on your website” and save to go live."
+- **Off** — "The chat is switched off. Turn on “Show on your website” and save to go live." While it is off, visitors also can't send messages in existing chats.
 
 ### Add to your website
 

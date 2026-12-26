@@ -14,9 +14,10 @@ Atlassian makes Jira (project and issue tracking) and Confluence (team documenta
 1. In the Hay dashboard, go to **Integrations** → **Marketplace**.
 2. Find **Atlassian** and click **Connect**.
 3. Choose your **Auth method**:
-   - **API Token (recommended)** — fill in **Atlassian site URL** (e.g. https://your-team.atlassian.net), your **Atlassian email**, and an **API token**. Create the token at id.atlassian.com under Manage profile → Security → API tokens. One token works for both Confluence and Jira, and it's stored encrypted.
+   - **API Token (recommended)** — fill in **Atlassian site URL** (e.g. https://your-team.atlassian.net) (it must be an `atlassian.net` address), your **Atlassian email**, and an **API token**. Create the token at id.atlassian.com under Manage profile → Security → API tokens. One token works for both Confluence and Jira, and it's stored encrypted.
    - **OAuth** — sign in through Atlassian instead of pasting a token. Hay requests read access to Confluence content and read/write access to Jira work items in one authorization.
 4. Save. The same credentials power both the Confluence import and the Jira tools.
+   To let customers use the Jira tools, list your project keys in **Projects customers may see**, separated by commas. Leave it empty and the Jira tools work only for your team in the playground.
 5. To bring your documentation in, add Confluence as a document source in your knowledge base: pick the spaces you want, and Hay imports their pages and keeps them in sync as they change.
 
 For self-hosted or advanced setup details, see the plugin README on GitHub: https://github.com/hay-chat/hay-core/tree/master/plugins/core/atlassian
@@ -37,3 +38,5 @@ For self-hosted or advanced setup details, see the plugin README on GitHub: http
 - **Create issue** — open a new issue in any project, with type, description, priority, labels, assignee, and due date.
 
 Your agent uses all of this automatically: it answers customer questions from your imported Confluence documentation, and can check on or file Jira issues mid-conversation — for example, creating a bug report when a customer describes a problem.
+
+**What customers can do with Jira:** customers only reach the projects listed in **Projects customers may see**. There they can look up and file issues, but they don't see issue descriptions, assignees or reporters, and **My open issues** is for your team. Issues filed for customers are plain text, limited to 20 an hour, and have no assignee, priority or due date.

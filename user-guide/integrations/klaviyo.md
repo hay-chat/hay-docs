@@ -24,6 +24,7 @@ For more technical detail on how the integration works, see the [plugin README o
 ### Customer profiles
 
 - Look up profiles (individually or by search), create new profiles, and update existing ones.
+- In customer conversations, profile and event lookups return only the verified customer's own profile.
 
 ### Marketing subscriptions
 
@@ -31,6 +32,8 @@ For more technical detail on how the integration works, see the [plugin README o
 - Unsubscribe a profile from marketing — handy when a customer asks to stop receiving messages.
 
 ### Lists & segments
+
+Lists, segments, campaigns, flows, templates, metrics, reports, image uploads and account details are available to your team only.
 
 - Browse your lists and open a specific list.
 - Browse your segments and open a specific segment.
@@ -57,4 +60,4 @@ For more technical detail on how the integration works, see the [plugin README o
 - Browse your Klaviyo catalog items.
 - View your account details.
 
-Your AI agent uses these tools automatically during conversations. When a customer writes "Please stop emailing me", the agent finds their Klaviyo profile and unsubscribes them on the spot — and confirms it in the same reply.
+Your AI agent uses these tools automatically during conversations. When a customer writes "Please stop emailing me", the agent unsubscribes them on the spot — and confirms it in the same reply.

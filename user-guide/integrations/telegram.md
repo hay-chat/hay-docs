@@ -28,6 +28,7 @@ To change bots, paste the new token and save. If you think the token leaked, ope
 ## What Hay Can Do with Telegram
 
 - **Receive messages** — every new message someone sends your bot in a private chat appears as a conversation in your Hay inbox, with the customer's Telegram name and @username attached
+- **Account lookups** — If a sender has neither a verified email address nor a phone number, the agent can't look up their account data, such as orders or bookings. It can hand the conversation to your team.
 - **AI replies** — the Hay assistant answers automatically in the same chat, with bold, italics, links and lists shown as Telegram formatting. Long replies are split into several messages
 - **Human takeover** — your team can step in on any Telegram conversation from the Conversations view, just like any other channel
 - **Verified delivery** — Hay only accepts messages Telegram sends with your bot's secret, so no one else can post into your inbox

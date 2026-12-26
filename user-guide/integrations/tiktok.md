@@ -38,6 +38,7 @@ Incoming direct messages are then answered by your Hay assistant. There is no pe
 ## What Hay Can Do with TikTok
 
 - **Receive direct messages:** new messages to your connected account appear as conversations in your Hay inbox, with the sender's TikTok username on the customer record
+- **Account lookups:** If a sender has neither a verified email address nor a phone number, the agent can't look up their account data, such as orders or bookings. It can hand the conversation to your team.
 - **AI replies:** the Hay assistant answers automatically, and its replies are delivered back into the customer's TikTok chat
 - **Human takeover:** your team can step in on any TikTok conversation from the Conversations view. If you reply from the TikTok app instead, Hay notices and the AI stops answering in that conversation
 

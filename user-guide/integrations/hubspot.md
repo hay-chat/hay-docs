@@ -25,6 +25,8 @@ If you run your own Hay installation, an administrator may first need to fill in
 
 Once connected, your agent gets 15 HubSpot tools:
 
+While [action approvals](/docs/user-guide/action-approvals/) are on, every HubSpot action, including lookups, waits for a person to approve it.
+
 ### Contacts & Companies
 
 - **Create Contact** — add a new contact to HubSpot, with duplicate detection so the same person isn't added twice

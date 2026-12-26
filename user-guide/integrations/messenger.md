@@ -22,6 +22,8 @@ There are no tokens to copy and paste. To add another Page later, connect again 
 
 Incoming messages are then answered by your Hay assistant. To see the channel or change whether the AI replies on it, see **Settings** → **Channels** → **Channel list** and **Settings** → **Privacy** → **Customer Privacy** → **AI on your channels**.
 
+If a sender has neither a verified email address nor a phone number, the agent can't look up their account data, such as orders or bookings. It can hand the conversation to your team.
+
 **Self-hosted?** Messenger uses a Hay.chat-managed Meta app. A self-hosted installation needs its own Meta app credentials configured on the server (`META_MESSENGER_APP_ID`, `META_MESSENGER_APP_SECRET`, `META_VERIFY_TOKEN`).
 
 ## What Hay.chat Can Do with Messenger
