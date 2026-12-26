@@ -1,0 +1,67 @@
+# Builds hay.chat with this pull request's docs, before they are merged.
+#
+# Why: hay.chat publishes hay-docs main directly. There is no pinned commit and no step in
+# between: within about 5 minutes of a merge here, the home server rebuilds the site with
+# the new main. The website build ends with a link check and a schema check, so a broken
+# link merged here fails the next website deploy (the live site keeps its previous build
+# until it is fixed). This job runs that same build on the pull request, so the break shows
+# up here first.
+#
+# Needs one repository secret (Settings > Secrets and variables > Actions):
+#   HAY_WEBSITE_READ_TOKEN  a fine-grained personal access token with read-only "Contents"
+#                           access to hay-chat/hay-website (that repo is private)
+# Until it is set, and on pull requests from forks (which get no secrets), the job says so
+# and passes without building.
+name: Website build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: website-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Is the website token available?
+        id: token
+        env:
+          TOKEN: ${{ secrets.HAY_WEBSITE_READ_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::HAY_WEBSITE_READ_TOKEN is not available, so the website build was skipped. A broken link in this change would only show up when the site deploys."
+          fi
+      - name: Check out hay-website
+        if: steps.token.outputs.present == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: hay-chat/hay-website
+          token: ${{ secrets.HAY_WEBSITE_READ_TOKEN }}
+      # Where the website build expects the docs. Full history: the site dates each docs
+      # page with git log.
+      - name: Check out these docs into the website
+        if: steps.token.outputs.present == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: src/docs/content
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.token.outputs.present == 'true'
+        run: npm ci --no-audit --no-fund
+      # DOCS_LOCAL=1: build the docs checked out above, not hay-docs main.
+      - name: Full site build with these docs
+        if: steps.token.outputs.present == 'true'
+        run: DOCS_LOCAL=1 npm run build
