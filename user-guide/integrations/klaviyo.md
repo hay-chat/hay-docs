@@ -7,7 +7,7 @@ section: user-guide
 
 ## What is Klaviyo?
 
-Klaviyo is a marketing automation platform used for email and SMS marketing — customer profiles, lists and segments, campaigns, and automated flows. Connecting Klaviyo to Hay lets your AI agent see a customer's marketing profile and act on it during a conversation: unsubscribing someone who asks to stop receiving emails, checking which lists they're on, or looking up how a campaign performed.
+Klaviyo is a marketing automation platform used for email and SMS marketing — customer profiles, lists and segments, campaigns, and automated flows. Connecting Klaviyo to Hay lets your AI agent see a customer's marketing profile and act on it during a conversation, such as unsubscribing a verified customer who asks to stop receiving emails. Your team can also look up lists, campaigns and how they performed.
 
 ## How to Connect Klaviyo
 
@@ -24,7 +24,7 @@ For more technical detail on how the integration works, see the [plugin README o
 ### Customer profiles
 
 - Look up profiles (individually or by search), create new profiles, and update existing ones.
-- In customer conversations, profile and event lookups return only the verified customer's own profile.
+- In customer conversations, profile changes, subscribing, unsubscribing and events work for a verified customer on their own profile. Profile and event lookups return only that customer's own records.
 
 ### Marketing subscriptions
 
@@ -60,4 +60,4 @@ Lists, segments, campaigns, flows, templates, metrics, reports, image uploads an
 - Browse your Klaviyo catalog items.
 - View your account details.
 
-Your AI agent uses these tools automatically during conversations. When a customer writes "Please stop emailing me", the agent unsubscribes them on the spot — and confirms it in the same reply.
+Your AI agent uses these tools automatically during conversations. When a verified customer writes "Please stop emailing me", the agent unsubscribes them on the spot — and confirms it in the same reply. For a visitor who is not verified, the agent does not change the subscription and can hand the conversation to your team.

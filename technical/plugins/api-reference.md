@@ -621,6 +621,8 @@ await ctx.mcp.startExternal({
 await ctx.mcp.startLocal("my-mcp", (mcpCtx) => new MyMcpServer(mcpCtx));
 ```
 
+On a hosted server (`startExternal`), `customerData` tools run only for staff callers; for per-customer lookups add local tools that use `@hay/plugin-sdk/identity`.
+
 > **Known framework gap:** nothing runs `npm install` inside `mcp/` at build time (and `node_modules` is gitignored repo-wide). Plugins with a local stdio MCP server must either ensure `mcp/node_modules` exists on the host (run `npm install` inside `mcp/` manually, as `plugins/core/klaviyo` requires) or use only Node built-ins.
 
 ### Tool progress labels

@@ -51,4 +51,4 @@ A connected app cannot delete anything, manage people, change settings or reply 
 
 **Settings** → **Developers** → **Claude and MCP** lists the apps you have connected to the current organization, with their access and when they were last used. Click the bin icon to disconnect one. It loses access right away.
 
-A connection also ends when you change your password, when you leave the organization, or after 90 days without use.
+A connection lasts 90 days from the day you approve it, however often it is used. After that, your app asks you to approve it again. It also ends when you change your password or leave the organization.

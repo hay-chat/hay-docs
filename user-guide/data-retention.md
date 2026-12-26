@@ -54,6 +54,8 @@ Sometimes you need to preserve a specific conversation regardless of your retent
 1. Open the conversation
 2. Use the legal hold toggle to enable it
 
+Anyone who can manage conversations can place a legal hold. Only an Admin or Owner can remove it.
+
 Conversations on legal hold are **exempt from automatic anonymization**, even if they exceed the retention period. They remain fully intact until the hold is removed. A conversation on legal hold, and a customer who has one, cannot be deleted. Placing or lifting a hold is recorded in the audit log.
 
 ## Cleanup Schedule

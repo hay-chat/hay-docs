@@ -129,7 +129,7 @@ New organizations start with a 365-day retention period; older ones may be set t
 
 ### Can I delete conversations?
 
-Conversations can be deleted from the conversation view. Conversations on legal hold, and customers who have one, cannot be deleted. If data retention is configured, conversations are automatically anonymized after the retention period. For GDPR deletion requests on behalf of customers, use the data deletion tool in **Settings** → **Privacy** → **Customer Privacy**.
+Conversations can be deleted from the conversation view. Conversations on legal hold, and customers who have one, cannot be deleted; only an Admin or Owner can remove a hold. If data retention is configured, conversations are automatically anonymized after the retention period. For GDPR deletion requests on behalf of customers, use the data deletion tool in **Settings** → **Privacy** → **Customer Privacy**.
 
 ## Integrations
 
