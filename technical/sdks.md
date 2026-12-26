@@ -11,18 +11,25 @@ Hay has one chat, and each SDK is a way to reach it from a different place. Pick
 
 | SDK                                                  | Use it for                                    | How you get it                                                         |
 | ---------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------- |
-| [JavaScript (web)](/docs/technical/webchat-embed/)   | Websites and web apps, in any framework       | A script tag, copied from **Channels** → **Webchat** → **Install**     |
+| [JavaScript (web)](/docs/technical/webchat-embed/)   | Any website, including ones with no build step | A script tag, copied from **Channels** → **Webchat** → **Install**    |
+| [Web (npm)](/docs/technical/web-sdk/)                | Web apps built with a bundler: React, Next.js, Vue, Nuxt... | `npm install @hay-chat/web`                              |
 | [React Native](/docs/technical/react-native-sdk/)    | iOS and Android apps built with React Native or Expo | `npm install @hay-chat/react-native react-native-webview`       |
-| [Server (Node.js)](/docs/technical/context-api/)     | Your backend: attach context and secrets to a conversation or customer | `npm install @hay-chat/server-sdk` |
+| [Server (Node.js)](/docs/technical/server-sdk/)      | Your backend: attach context and secrets to a conversation or customer | `npm install @hay-chat/server-sdk` |
 
-All three talk to the same organization, so the assistant, playbooks, documents, languages and inbox are shared. A setting changed in the dashboard reaches the website and the app without a release.
+All four talk to the same organization, so the assistant, playbooks, documents, languages and inbox are shared. A setting changed in the dashboard reaches the website and the app without a release.
 
 ## JavaScript (web)
 
-A small loader script, `widget.js`, configured through `window.HayChat.config`. It works the same in plain HTML, React, Vue, Next.js or any other web stack: there is no framework-specific package to install. In a single-page app, add the snippet once in the page shell.
+A small loader script, `widget.js`, configured through `window.HayChat.config`. It works the same in plain HTML, React, Vue, Next.js or any other web stack. In a single-page app, add the snippet once in the page shell.
 
 - [Webchat Embed Reference](/docs/technical/webchat-embed/): the snippet, every config option and the `window.HayChat` browser API.
 - [Webchat user guide](/docs/user-guide/webchat/): the dashboard settings.
+
+## Web (npm)
+
+`@hay-chat/web` is the same chat for apps built with a bundler. `init()` loads it and the `window.HayChat` methods become typed imports. It does nothing during server-side rendering. There are no framework-specific packages: it is used the same way in React, Vue or any other framework.
+
+- [Web SDK](/docs/technical/web-sdk/): install, usage with server-side rendering, functions and types.
 
 ## React Native
 
@@ -36,9 +43,10 @@ There are no native Swift or Kotlin packages yet.
 
 A small client for your backend. It attaches data to a conversation or a customer with your API key: public context the assistant can read, and secrets that are never shown to the model and are only passed to tool calls.
 
+- [Server SDK](/docs/technical/server-sdk/): install, options, methods and errors.
 - [Context API](/docs/technical/context-api/): when to use context and secrets, with examples.
 
-It pairs with both chat SDKs: the chat tells your code when a conversation starts (`onConversationStarted`), your code tells your backend, and your backend attaches what the assistant needs.
+It pairs with every chat SDK: the chat tells your code when a conversation starts (`onConversationStarted`), your code tells your backend, and your backend attaches what the assistant needs.
 
 ## Signed-in customers
 
