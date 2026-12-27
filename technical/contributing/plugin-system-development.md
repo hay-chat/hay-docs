@@ -58,7 +58,7 @@ interface HayPluginBlock {
   displayName?: string;
   category?: PluginType;        // mcp-connector | channel | retriever | playbook | document_importer | system | products
   entry?: string;               // e.g. "./dist/index.js"
-  capabilities?: string[];      // routes | mcp | auth | config | ui | messages | customers | sources | products | disputes | tickets | privacy | email | webchat | cron | state | credentials
+  capabilities?: string[];      // routes | mcp | auth | config | ui | messages | customers | sources | products | disputes | tickets | privacy | email | webchat | cron | state | credentials | storefront
   config?: ...;                 // config schema (usually declared in code instead)
   env?: string[];               // allow-list of host env vars the worker may inherit → manifest.permissions.env
   auth?: ...;
@@ -304,6 +304,7 @@ The surface is grouped by capability area (non-exhaustive — check `server/rout
 - **email**: `sendingDomain`, `receivedMessage`, `receivedAttachments`
 - **webhooks**: `setRoutingKeys`
 - **privacy**: `eraseCustomer`, `exportCustomer`
+- **storefront**: `setDomains` (declare store domains so the webchat widget is allowed there automatically)
 
 ---
 
@@ -334,7 +335,7 @@ Things a contributor should know exist (or don't) before building on them:
 - **`onEnable` is dead code** — typed in the SDK but invoked by neither the runner nor core.
 - **Document importers bypass the worker model.** Plugins with `autoActivate: true` + `trpcRouter` (e.g. `plugins/core/atlassian`) load a tRPC router in-process at boot via `server/services/plugin-router-registry.service.ts`, coupled to `@server/*` internals. This is the legacy special case, not the pattern to extend.
 - **`onConfigUpdate` is also uncalled** — the runner exposes `POST /config-update`, but core applies config changes by restarting the worker (see the hooks table).
-- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email-channel`, `whatsapp`, `messenger`, `tiktok`, `telegram`, `twilio-sms`) instead of being an SDK export.
+- **`PluginApiClient` is duplicated per channel plugin** (`plugins/core/instagram/src/plugin-api.ts`, and likewise in `chatwoot`, `email-channel`, `whatsapp`, `messenger`, `tiktok`, `telegram`, `twilio-sms`, `zendesk`, `nuvemshop`) instead of being an SDK export.
 - **Webhook signature format** supports `sha256-hmac`, `sha256-hmac-base64`, `sha256-hmac-timestamped` (Stripe/TikTok `t=<unix>,<key>=<hex>` scheme), and `svix` (Standard Webhooks / Svix scheme) in `WebhookRoutingDescriptor`.
 - **Pool eviction is LRU, not queued** — when a plugin's pool is full, `makeRoomInPool` stops the least recently active worker to free a slot. There is no queuing mechanism.
 - The `plugin_instances.status` column is legacy; `runtimeState` is the field the runner actually maintains.

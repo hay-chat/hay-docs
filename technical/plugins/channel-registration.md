@@ -53,7 +53,7 @@ Field-by-field (interface `HayPluginBlock` in `server/services/plugin-manager.se
 **Channel slug rules:**
 
 - One plugin per slug per org. Core resolves the channel with `pluginManagerService.findPluginIdByChannel(organizationId, channel)`, which returns the first enabled plugin instance whose `hay-plugin.channel` matches (sorted alphabetically) — there is no conflict handling, so pick a slug no other plugin uses.
-- `"web"` is reserved for the built-in webchat/dashboard channel; the delivery service explicitly skips it.
+- `"web"` is reserved for the built-in webchat/dashboard channel; the delivery service does not route web messages to any plugin (web conversations are served by the WebSocket, and human-agent replies to offline shoppers go out by email).
 - The plugin API validates `channel` against the regex `/^[a-z0-9][a-z0-9_-]*$/` — must start with a lowercase letter or digit, then lowercase letters, digits, hyphens, and underscores only.
 
 ---
@@ -139,7 +139,7 @@ Input schema (`server/routes/v1/plugin-api/trpc.ts`, requires the `messages` cap
   title?: string;                   // e.g. email subject (max 255 chars)
   replyWindowExpiresAt?: string;    // ISO datetime — provider messaging window deadline
   holdForHuman?: boolean;           // skip the orchestrator, keep the conversation for a human
-  attachments?: Array<{ id, name, url, type, size }>;  // up to 10 customer-sent files
+  attachments?: Array<{ id?, name, url, type, size }>;  // up to 10 customer-sent files
 }
 ```
 
