@@ -3,6 +3,9 @@ layout: docs.njk
 title: Frequently Asked Questions
 description: Quick answers to common questions about Hay.chat, from setup to billing and troubleshooting.
 section: user-guide
+navGroup: Help & Resources
+navOrder: 30
+navTitle: FAQ
 ---
 
 ## General Questions

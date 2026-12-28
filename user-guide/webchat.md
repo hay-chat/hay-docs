@@ -3,6 +3,8 @@ layout: docs.njk
 title: Webchat
 description: Add Hay's chat to your website, match it to your brand, and see what your visitors see.
 section: user-guide
+navGroup: Platform Features
+navOrder: 20
 ---
 
 ## What is Webchat?

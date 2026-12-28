@@ -3,6 +3,9 @@ layout: docs.njk
 title: Troubleshooting Common Issues
 description: Having issues with Hay? This guide covers common problems and their solutions.
 section: user-guide
+navGroup: Help & Resources
+navOrder: 20
+navTitle: Troubleshooting
 ---
 
 ## Assistant Not Responding

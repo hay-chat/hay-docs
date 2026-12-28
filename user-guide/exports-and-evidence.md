@@ -3,6 +3,9 @@ layout: docs.njk
 title: Exports, Evidence Packs and Reviewing AI Replies
 description: Export a conversation as PDF or CSV, build an evidence pack for a payment dispute, download your whole workspace, and see how confident the AI was in each reply.
 section: user-guide
+navGroup: Running Day to Day
+navOrder: 40
+navTitle: Exports and Evidence
 ---
 
 ## Export a conversation

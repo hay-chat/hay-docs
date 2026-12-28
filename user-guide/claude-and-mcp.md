@@ -3,6 +3,8 @@ layout: docs.njk
 title: Claude and MCP
 description: Connect Claude, or another AI app that supports MCP, to your Hay organization so it can read conversations, improve playbooks, add documents and run test conversations.
 section: user-guide
+navGroup: Platform Features
+navOrder: 60
 ---
 
 ## What is the MCP server?

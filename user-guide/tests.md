@@ -3,6 +3,8 @@ layout: docs.njk
 title: Tests
 description: Replay past conversations against your assistant before it talks to customers, and save test cases that check every playbook draft before you publish it.
 section: user-guide
+navGroup: Core Features
+navOrder: 70
 ---
 
 ## What is Tests?

@@ -3,6 +3,9 @@ layout: docs.njk
 title: Your AI Assistant
 description: Hay has one AI assistant for your whole organization. Give it a name, a tone, standing rules and a hand-off procedure, and it answers on every channel.
 section: user-guide
+navGroup: Core Features
+navOrder: 40
+navTitle: Agents
 ---
 
 ## What is the assistant?

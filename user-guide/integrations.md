@@ -3,6 +3,9 @@ layout: docs.njk
 title: Integrations Setup Guide
 description: Connect Hay to the tools and platforms you already use. Integrations let your AI agent work where your customers are - from your website to WhatsApp to your e-commerce platform.
 section: user-guide
+navGroup: Platform Features
+navOrder: 10
+navTitle: Integrations
 ---
 
 ## What Are Integrations?

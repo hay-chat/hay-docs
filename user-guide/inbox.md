@@ -3,6 +3,8 @@ layout: docs.njk
 title: Inbox
 description: The Inbox shows only the conversations that need a person right now, with one-tap take over, quick questions from the AI, and spam you can check.
 section: user-guide
+navGroup: Core Features
+navOrder: 20
 ---
 
 ## What is the Inbox?

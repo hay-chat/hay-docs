@@ -3,6 +3,9 @@ layout: docs.njk
 title: Quick Start Guide
 description: Get your Hay AI assistant up and running in less than 10 minutes! Follow these simple steps to start automating your customer support.
 section: user-guide
+navGroup: Getting Started
+navOrder: 20
+navTitle: Quick Start
 ---
 
 ## Before You Begin

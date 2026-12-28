@@ -3,6 +3,8 @@ layout: docs.njk
 title: AI and Your Data
 description: What the Hay.chat AI reads, which AI providers process your customers' messages and where, whether anyone trains on them, and how to pause the AI or delete data.
 section: user-guide
+navGroup: Settings & Configuration
+navOrder: 20
 ---
 
 ## The short version

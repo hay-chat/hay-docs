@@ -3,6 +3,9 @@ layout: docs.njk
 title: Team Alerts, Pause and Business Hours
 description: Get alerted when a conversation needs a person, pause the AI everywhere with one switch, and set business hours so shoppers are told the truth about when your team is back.
 section: user-guide
+navGroup: Running Day to Day
+navOrder: 20
+navTitle: Team Alerts and Hours
 ---
 
 ## Alerts when a conversation needs a person

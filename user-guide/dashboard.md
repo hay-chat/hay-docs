@@ -3,6 +3,9 @@ layout: docs.njk
 title: Dashboard Overview
 description: Your Hay dashboard is mission control for your AI support operation. Get a bird's eye view of everything happening with your customer conversations.
 section: user-guide
+navGroup: Core Features
+navOrder: 10
+navTitle: Dashboard
 ---
 
 ## Where you land

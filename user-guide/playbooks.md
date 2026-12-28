@@ -3,6 +3,9 @@ layout: docs.njk
 title: Automation Playbooks
 description: Playbooks are step-by-step workflows that teach your AI assistant how to handle specific situations. Think of them as detailed instruction manuals for common scenarios.
 section: user-guide
+navGroup: Core Features
+navOrder: 50
+navTitle: Playbooks
 ---
 
 ## What is a Playbook?
