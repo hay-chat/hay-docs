@@ -46,7 +46,7 @@ This works for visitors who are not verified, because capturing new leads is the
 
 ### Update a subscriber
 
-- **Save subscriber**: update the customer's name, phone, address, time zone, custom fields or email address
+- **Save subscriber**: update the customer's name, phone, address, time zone or custom fields. Only your team can change an email address
 - **Tag subscriber**: add or remove tags
 
 These only change the verified customer's own record.

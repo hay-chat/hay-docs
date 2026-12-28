@@ -40,6 +40,7 @@ The integration gives the agent 18 tools. There is no store-wide order browsing,
 - Find a customer by email or CPF/CNPJ/DNI (not by phone), and list their order history
 - Look up an order by its id or the number the shopper sees
 - See each shipment: status, tracking code and link, carrier, delivery window and the latest carrier event
+- Like order details, tracking is only shared with a verified customer, or after the email or phone they give matches the order
 - Add a note to an order
 
 ### Payments

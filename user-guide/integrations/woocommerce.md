@@ -13,7 +13,7 @@ WooCommerce is the most widely used e-commerce plugin for WordPress, powering on
 
 1. Go to **Integrations** → **Marketplace** in the Hay dashboard
 2. Find **WooCommerce** and click **Connect**
-3. Enter your **WordPress Site URL** — your WordPress/WooCommerce site address, e.g. `https://mystore.com`
+3. Enter your **WordPress Site URL** — your WordPress/WooCommerce site address, e.g. `https://mystore.com`. It must start with `https://`
 4. Enter your **Consumer Key** and **Consumer Secret**. Generate these in your store's admin under **WooCommerce** → **Settings** → **Advanced** → **REST API** → **Add key** (give the key Read/Write permissions so the agent can cancel and refund orders when you allow it to)
 5. Save. Hay.chat tests the connection against your store and confirms it's working
 6. Optionally set the goodwill coupon limits, the stale-tracking thresholds and a "How to return" text the agent uses when a shopper asks how to send something back
@@ -30,6 +30,8 @@ The integration gives the agent 20 tools, one for each support task. It does not
 - Add an internal note to an order, or resend the order confirmation email
 
 ### Tracking
+
+Like order details, tracking is only shared with a verified customer, or after the email or phone they give matches the order.
 
 The agent reads tracking from the places stores actually keep it: the Shipment Tracking plugin, Advanced Shipment Tracking (AST), VillaTheme, YITH, plain tracking meta fields, and order notes (including Correios tracking codes). Tracking that has not moved for longer than your **Stale tracking** thresholds (default 5 days domestic, 10 days international) is treated as stuck, so the agent can offer to help instead of repeating the carrier status.
 

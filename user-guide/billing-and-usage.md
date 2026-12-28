@@ -62,6 +62,7 @@ If a resolution should not have counted (for example it was your own test, or th
 
 - Each billing period you can exclude up to **5% of your resolutions** yourself. These leave the count right away.
 - After that, an exclusion request goes to Hay.chat for review. The resolution stays counted until the review is done, and the ledger shows whether it was excluded or declined.
+- Marking an already billed conversation as [spam](/docs/user-guide/inbox/#spam) uses the same allowance.
 - Resolutions from a period that has already closed can no longer be excluded here.
 
 ## Related

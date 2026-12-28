@@ -13,7 +13,7 @@ Magento (Adobe Commerce) is a powerful open-source e-commerce platform popular w
 
 1. Go to **Integrations** → **Marketplace** in the Hay dashboard
 2. Find **Magento** and click **Connect**
-3. Enter your **Magento Base URL** — your Magento 2 REST API address, e.g. `https://yourdomain.com/rest/V1`
+3. Enter your **Magento Base URL** — your Magento 2 REST API address, e.g. `https://yourdomain.com/rest/V1`. It must start with `https://`
 4. Enter your **API Token**. Create one in your Magento admin under **System** → **Integrations**: add a new integration, grant it access to the Sales, Catalog and Customers resources, activate it, and copy the access token
 5. Save — Hay tests the connection against your store and confirms the credentials work
 
@@ -28,6 +28,8 @@ The integration gives the agent 13 tools, one for each support task. It does not
 - Add a comment to an order, optionally visible to the customer and emailed to them, or resend the order confirmation email
 
 ### Tracking
+
+Like order details, tracking is only shared with a verified customer, or after the email or phone they give matches the order.
 
 - See the shipments of an order with their tracking numbers. Tracking that has not moved for longer than your **Stale tracking** thresholds is treated as stuck
 

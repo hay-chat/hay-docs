@@ -621,6 +621,8 @@ await ctx.mcp.startExternal({
 await ctx.mcp.startLocal("my-mcp", (mcpCtx) => new MyMcpServer(mcpCtx));
 ```
 
+On a hosted server (`startExternal`), `customerData` tools run only for staff callers; for per-customer lookups add local tools that use `@hay/plugin-sdk/identity`.
+
 > **Known framework gap:** nothing runs `npm install` inside `mcp/` at build time (and `node_modules` is gitignored repo-wide). Plugins with a local stdio MCP server must either ensure `mcp/node_modules` exists on the host (run `npm install` inside `mcp/` manually, as `plugins/core/klaviyo` requires) or use only Node built-ins.
 
 ### Tool progress labels
@@ -778,6 +780,8 @@ Workers call back into core using the injected `HAY_API_URL` + `HAY_API_TOKEN` (
 | `products.upsertMany` / `products.delete`  | `products`  | Product catalog sync (e.g. Shopify); core stamps the product `source` from the authenticated plugin id                                                                                                                                                                                  |
 
 > **This table is not exhaustive.** The full router includes additional procedures for media upload (`media.upload`), connection management (`connection.revoke`), channel health reporting (`channel.reportHealth`), email sending domains (`email.sendingDomain`), inbound email processing (`email.receivedMessage`, `email.receivedAttachments`), webhook routing key updates (`webhooks.setRoutingKeys`), persisted plugin state (`state.get/set/delete`), product pruning (`products.prune`), dispute reporting (`disputes.report`), and GDPR erasure/export (`privacy.eraseCustomer`, `privacy.exportCustomer`). See `server/routes/v1/plugin-api/trpc.ts` for the complete surface.
+
+Email sent by a plugin must come from the organization's verified sending domain; only core plugins may also use the platform's sending domain.
 
 **Inbound message dedupe is core-side**: if `metadata.mid` is set on `messages.receive`, core claims it atomically via Redis SETNX and silently drops duplicates. Channels that don't pass `mid` get no dedupe.
 

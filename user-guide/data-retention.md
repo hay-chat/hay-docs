@@ -21,7 +21,7 @@ When a conversation passes the retention window, Hay **anonymizes** it rather th
 
 - All messages in the conversation
 - Customer link (who the conversation was with)
-- Conversation title and summary
+- Conversation title and summary, including translated titles and hand-off summaries
 - Context, metadata, and resolution metadata
 - Media files and attachments
 - Linked document references
@@ -43,6 +43,8 @@ After anonymization, the conversation record remains with the title `[Anonymized
 2. Under **Conversation Retention Period**, choose a timeframe: Disabled (keep forever), 30, 60, 90, 180, or 365 days (365 days is marked recommended)
 3. Click **Save Retention Policy**
 
+Only the Owner can shorten the period or set one for the first time, and is asked to confirm with two-factor authentication if it is set up. The change is recorded in the audit log.
+
 The retention period counts from when a conversation was **closed** (`closed_at`). If a conversation's `closed_at` is not set, the system falls back to its creation date. Only conversations with status `closed`, `resolved`, or `unresolved` are eligible for anonymization. Open or in-progress conversations are never touched.
 
 ## Legal Hold
@@ -54,7 +56,9 @@ Sometimes you need to preserve a specific conversation regardless of your retent
 1. Open the conversation
 2. Use the legal hold toggle to enable it
 
-Conversations on legal hold are **exempt from automatic anonymization**, even if they exceed the retention period. They remain fully intact until the hold is removed.
+Anyone who can manage conversations can place a legal hold. Only an Admin or Owner can remove it.
+
+Conversations on legal hold are **exempt from automatic anonymization**, even if they exceed the retention period. They remain fully intact until the hold is removed. A conversation on legal hold, and a customer who has one, cannot be deleted. Placing or lifting a hold is recorded in the audit log.
 
 ## Cleanup Schedule
 

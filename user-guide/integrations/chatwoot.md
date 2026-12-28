@@ -17,7 +17,7 @@ The connection works through a Chatwoot **Agent Bot** — a bot user you create 
 2. In the Hay dashboard, go to **Integrations** → **Marketplace**.
 3. Find **Chatwoot** and click **Connect**.
 4. Fill in the configuration fields:
-   - **Chatwoot Base URL** — your Chatwoot instance URL, e.g. https://app.chatwoot.com for cloud, or your self-hosted URL.
+   - **Chatwoot Base URL** — your Chatwoot instance URL, e.g. https://app.chatwoot.com for cloud, or your self-hosted URL. It must start with `https://`.
    - **Account ID** — your Chatwoot account ID (the number in your Chatwoot dashboard URL).
    - **Agent Bot Access Token** — the access token returned when you created the Agent Bot. Stored encrypted.
    - **Webhook Secret** — the Webhook Secret shown on the Agent Bot's Edit page in Chatwoot. Hay uses it to verify that every incoming webhook really comes from your Chatwoot.
@@ -32,6 +32,7 @@ Self-hosted Chatwoot works the same way — just use your own instance URL as th
 Chatwoot is a **channel plugin** — it doesn't add tools to your agent; it carries conversations:
 
 - **Receive messages** — new messages in your bot-assigned Chatwoot inboxes flow into Hay as conversations, with the customer recognized and tracked in Hay.
+- **Account lookups** — If a sender has neither a verified email address nor a phone number, the agent can't look up their account data, such as orders or bookings. It can hand the conversation to your team.
 - **Reply automatically** — Hay's AI generates responses and sends them back into the Chatwoot conversation through the bot.
 - **Escalate to humans** — when the AI hands off, the Chatwoot conversation is released from the bot back into your normal human-agent queue, and optionally assigned to your chosen escalation team.
 - **Verified delivery** — every incoming message is signature-checked with your webhook secret, so only your Chatwoot instance can talk to Hay.

@@ -27,6 +27,7 @@ Incoming DMs are then answered by your Hay assistant. There is no per-channel as
 ## What Hay Can Do with Instagram
 
 - **Receive DMs** — new direct messages to your connected account appear as conversations in your Hay inbox, with the sender's Instagram username and name attached to the customer record when available
+- **Account lookups** — If a sender has neither a verified email address nor a phone number, the agent can't look up their account data, such as orders or bookings. It can hand the conversation to your team.
 - **AI replies** — the Hay assistant answers automatically, and its replies are delivered back into the customer's Instagram thread
 - **Human takeover** — your team can step in on any Instagram conversation from the Conversations view, just like any other channel
 
