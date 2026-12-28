@@ -3,6 +3,9 @@ layout: docs.njk
 title: Managing Conversations
 description: Every interaction with your customers becomes a conversation in Hay. Learn how to view, manage, and take control of customer conversations.
 section: user-guide
+navGroup: Core Features
+navOrder: 30
+navTitle: Conversations
 ---
 
 ## What is a Conversation?
@@ -137,6 +140,8 @@ When you're done:
   - **Return to AI** - The assistant resumes handling messages automatically
   - **Return to Queue** - The conversation is placed back in the queue for another team member to pick up
 - Click **Close Conversation** (a separate button) to mark the conversation as closed
+
+While a colleague has taken over a conversation, only they can change its status (API requests need a full-access token).
 
 ## Conversations in Other Languages
 

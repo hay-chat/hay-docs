@@ -57,7 +57,7 @@ Notes, hand-offs and problem reports run straight away; none of them moves money
 
 Anything about a reservation is shown only after a check:
 
-- the guest gives the **confirmation code** and the **email, phone or last name** the booking is under, and it matches, or
+- the guest gives the **confirmation code** and the **email, phone or last name** the booking is under, and it matches (a last name needs at least 2 characters), or
 - the guest is already verified in the conversation and their email or phone is on the booking
 
 Airbnb and Booking.com often give Guesty a masked email address instead of the guest's own, so a last name or phone usually works better for those bookings. When the code or the details don't match, the agent gives the same answer either way and reveals nothing about any booking.

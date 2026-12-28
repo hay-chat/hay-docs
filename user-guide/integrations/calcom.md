@@ -36,6 +36,8 @@ Once connected, your agent gets 8 Cal.com tools:
 - **Reschedule Booking** — move an accepted or pending booking to a new time
 - **Cancel Booking** — cancel an accepted or pending booking
 
+Customers can see, reschedule and cancel only their own bookings, and need a verified email address (for example a signed-in customer on your website chat). Extra guests, a custom location and booking metadata can only be set by your team.
+
 ### Account
 
 - **Get Account** — look up the connected Cal.com account (username, email, and default timezone)

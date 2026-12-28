@@ -43,7 +43,7 @@ If you rotate the Auth Token in Twilio, paste the new one into Hay straight away
 
 ## What Hay Can Do with Twilio SMS
 
-- **Receive text messages** — every SMS to your number appears as a conversation in your Hay inbox. The customer's phone number is attached as their verified identity, so tools that look up orders or bookings by phone can use it
+- **Receive text messages** — every SMS to your number appears as a conversation in your Hay inbox. The sender's number is not treated as a verified identity: for order questions, the agent asks the customer for the email or phone on the order
 - **AI replies by SMS** — the Hay assistant answers from the same number (or Messaging Service). Formatting is removed, since SMS shows plain text, and product suggestions are sent as a short list with links
 - **Sensible splitting** — long replies are split at paragraph or sentence boundaries into several texts, each at most 4 SMS segments (about 600 plain characters, or about 260 characters when the text needs accents like ã or ç, or emoji). Curly quotes, long dashes and bullets are swapped for plain ones so a message is not billed at the more expensive Unicode rate for a single quote mark
 - **Opt-outs respected** — see below

@@ -3,6 +3,9 @@ layout: docs.njk
 title: Exports, Evidence Packs and Reviewing AI Replies
 description: Export a conversation as PDF or CSV, build an evidence pack for a payment dispute, download your whole workspace, and see how confident the AI was in each reply.
 section: user-guide
+navGroup: Running Day to Day
+navOrder: 40
+navTitle: Exports and Evidence
 ---
 
 ## Export a conversation
@@ -21,6 +24,7 @@ When a customer disputes a payment, your payment provider asks for proof. An evi
 Good to know:
 
 - Large images may be left out of a PDF to keep it under 4 MB (some payment providers reject bigger files). They are in the ZIP.
+- Files held by the virus scan are not included.
 - A pack is a record of what Hay.chat stored. It does not guarantee any dispute outcome; each provider decides what evidence it accepts.
 - Conversations older than your [data retention](/docs/user-guide/data-retention/) period are anonymized and cannot be in a pack. Disputes can arrive months after an order, so a short retention leaves you less evidence.
 
@@ -43,7 +47,8 @@ When a reply was **replaced by the fallback message** because confidence was too
 Go to **Settings** → **Privacy** → **Workspace data** (Admins and Owners) and click **Prepare export**. Hay.chat builds one ZIP with everything the workspace keeps: conversations and messages, customers, documents, playbooks and assistant settings.
 
 - Each kind of data is a JSON Lines file; conversations, messages and customers are also CSV.
-- Files sent in chats are included, up to 1.5 GB in total.
+- Files sent in chats are included, up to 1.5 GB in total. Files held by the virus scan are left out.
+- Your AI provider API key is not included; the export only shows that one exists.
 - Large workspaces can take a few minutes. The page updates when the export is ready and shows how long the download stays available. Each download is logged.
 
 This is separate from your personal data export described in [Settings](/docs/user-guide/settings/#export-your-data), and from customer GDPR requests under **Customer Privacy**.

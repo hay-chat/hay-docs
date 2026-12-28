@@ -3,6 +3,8 @@ layout: docs.njk
 title: Insights
 description: Every night Hay looks for patterns in your conversations and your team's ratings, and tells you what the AI gets wrong, what works, and what to change.
 section: user-guide
+navGroup: Platform Features
+navOrder: 50
 ---
 
 ## What are Insights?

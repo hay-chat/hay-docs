@@ -1,13 +1,13 @@
 ---
 layout: docs.njk
 title: Stripe
-description: Connect Stripe to Hay to look up payments, customers, subscriptions, and invoices — and handle refunds — inside your support conversations.
+description: Connect Stripe to Hay so your AI agent can show verified customers their own payments, subscriptions and invoices, and handle refunds and cancellations from your support conversations.
 section: user-guide
 ---
 
 ## What is Stripe?
 
-Stripe is one of the most widely used payment platforms, handling payments, subscriptions, invoices, and billing for millions of businesses. Connecting Stripe to Hay gives your AI agent a live view of your billing data, so it can answer "Was I charged twice?", "When does my subscription renew?", or "Can I get a refund?" with real information — and take action when needed.
+Stripe is one of the most widely used payment platforms, handling payments, subscriptions, invoices, and billing for millions of businesses. Connecting Stripe to Hay lets your AI agent work with your Stripe account during support conversations: it can show a verified customer their own payments, subscriptions and invoices, and process a refund or cancel a subscription once a person approves it.
 
 ## How to Connect Stripe
 
@@ -21,40 +21,50 @@ There is also an OAuth-based "Connect with OAuth" path intended for managed and 
 
 ## What Hay Can Do with Stripe
 
-Hay connects to Stripe's own tool server, which provides more than two dozen actions across your account:
+Hay connects to Stripe's own tool server, which provides more than two dozen actions across your account, and adds lookups for customers' own records.
 
-### Account & balance
+### A customer's own records
 
-- Get your account information and current balance.
+In a customer conversation, the agent can show a verified customer:
+
+- **Recent payments**: amount, date, status, description, any refunded amount, and the card brand and last 4 digits.
+- **Subscriptions**, including ended ones: status, price, billing interval, renewal date and whether it is set to cancel.
+- **Recent invoices**: number, status, amount due and paid, date and due date.
+
+Hay finds these records by the email it verified for the conversation: that of a signed-in web chat customer, or of the sender a channel identified. An email address or ID typed into the chat is not used to look anyone up. Records are not found for a customer with only a verified phone number, or for a guest payment with no Stripe customer. A visitor who is not verified is asked to sign in or handed to your team.
+
+### Lookups for your team
+
+Stripe's broader lookups (customer search, all invoices, balance, coupons, disputes and search) work for your team in the playground and test runs, not in customer conversations.
 
 ### Customers
 
-- Create new customers and list or search existing ones.
+- Create new customers, after a person approves.
 
 ### Payments & refunds
 
-- List recent payments, create payment links, and process refunds.
+- Create payment links and process refunds.
 
 ### Subscriptions
 
-- List subscriptions, update them, and cancel them (with prorating options).
+- Update and cancel subscriptions (with prorating options).
 
 ### Invoices
 
-- Create invoices, add invoice items, finalize them, and list or filter existing invoices.
+- Create invoices, add invoice items and finalize them.
 
 ### Products, prices & coupons
 
-- Create and list products and prices (one-time or recurring), and create or list discount coupons.
+- Create and list products and prices (one-time or recurring), and create discount coupons.
 
 ### Disputes
 
-- List disputes by status and update or submit dispute evidence.
+- Update or submit dispute evidence.
 
-### Search
+### Documentation
 
-- Search across your Stripe data, fetch a specific record by ID, and search Stripe's documentation.
+- Search Stripe's documentation.
 
-Refunds, subscription cancellations and discount coupons wait for a person to approve them by default; see [Action approvals](/docs/user-guide/action-approvals/). To gather evidence for a dispute from your conversations, see [Evidence packs](/docs/user-guide/exports-and-evidence/#evidence-pack-for-a-payment-dispute).
+Refunds, subscription cancellations and discount coupons wait for a person to approve them by default, as do new customers, products, prices and payment links while approvals are on; see [Action approvals](/docs/user-guide/action-approvals/). To gather evidence for a dispute from your conversations, see [Evidence packs](/docs/user-guide/exports-and-evidence/#evidence-pack-for-a-payment-dispute).
 
-Your AI agent picks the right tool automatically mid-conversation. When a customer asks "Why was I charged $49 yesterday?", the agent finds the payment, checks the subscription or invoice behind it, and explains — or issues the refund if that's what your playbook allows.
+Your AI agent picks the right tool automatically mid-conversation. When a verified customer asks "Why was I charged $49 yesterday?", the agent finds their payment in Stripe and explains it, for example by matching it to their subscription renewal. If they then ask for a refund, the refund waits for a person to approve it.

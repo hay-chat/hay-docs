@@ -38,6 +38,8 @@ Once connected, your AI agent gets a full set of Zendesk actions:
 
 Your agent picks the right action automatically based on the conversation — for example, when a customer asks about an existing request, the agent can find the ticket and report its status, or open a new ticket when something needs follow-up. You can enable or disable individual tools in the plugin settings.
 
+In customer conversations, a customer can open a ticket, and read and comment on their own tickets only. Listing them needs a verified email address. Users, organizations, groups, macros, views, triggers, automations, search, Talk statistics and Chat conversations are for your team only.
+
 ## Let the AI Answer Zendesk Tickets
 
 Zendesk can also be a channel: new tickets and customer replies reach your AI agent, and its answers go back on the ticket as public comments. Zendesk sends them to the customer the way it sends any agent reply, by email for email tickets.
@@ -48,7 +50,7 @@ Zendesk can also be a channel: new tickets and customer replies reach your AI ag
 How it works:
 
 - **One ticket is one conversation.** The ticket's subject becomes the conversation title, and every customer reply on the ticket continues the same conversation in Hay. Conversations from Zendesk show **Zendesk** as their channel.
-- **The customer is the ticket's requester.** Hay matches them by email address, so someone who also writes to your [email inbox](/docs/user-guide/integrations/email-inbox/) is the same customer in Hay.
+- **The customer is the ticket's requester.** Hay matches them by email address, so someone who also writes to your [email inbox](/docs/user-guide/integrations/email-inbox/) is the same customer in Hay. The requester counts as verified, for looking up their own data, only when Zendesk has verified them and the ticket has no CCs or followers.
 - **The AI writes as the Zendesk user whose API token you entered.** Use a dedicated Zendesk user for the connection, so the AI's comments are easy to tell apart from a person's.
 - **When an agent replies on the ticket, the AI stops answering it**, the same as when someone takes over a conversation in Hay.
 - **Hand-off tickets are left alone.** Tickets Hay opens for your team from other channels (tagged `hay_chat_handoff`) do not start a second conversation.

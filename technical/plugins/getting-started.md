@@ -438,6 +438,8 @@ Core caches the tool list from the worker's `GET /mcp/list-tools`; the dashboard
 
 ### How It Runs (Recap)
 
+When plugin isolation is on, log output over 1 MB per minute from a worker is truncated.
+
 ```
 core server
   └─ spawns per (org, plugin):  node packages/plugin-sdk/dist/runner/index.js

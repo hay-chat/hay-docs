@@ -3,6 +3,8 @@ layout: docs.njk
 title: Action Approvals
 description: Choose which actions the AI may take in your store, such as refunds, cancellations and discounts, and approve or decline the ones that wait for a person.
 section: user-guide
+navGroup: Running Day to Day
+navOrder: 10
 ---
 
 ## Why approvals exist

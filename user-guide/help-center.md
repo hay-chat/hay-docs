@@ -3,6 +3,8 @@ layout: docs.njk
 title: Help Center
 description: Publish your documents as a public help center your customers can search and read, on a Hay address or your own domain.
 section: user-guide
+navGroup: Platform Features
+navOrder: 30
 ---
 
 ## What is the help center?
@@ -17,7 +19,7 @@ Open it from **Knowledge → Help center** in the dashboard. Only owners and adm
 
 The first time you open the page, a short setup walks you through three steps. You can change everything later.
 
-1. **Basics.** The name shown at the top of the site, its address (`yourname.haychat.co` on hosted Hay) and its language. The language sets the site's own labels, such as the search box; your articles are shown as written.
+1. **Basics.** The name shown at the top of the site, its address (`yourname.haychat.co` on hosted Hay) (some names are reserved, such as sign-in style names and names starting with `hay-`) and its language. The language sets the site's own labels, such as the search box; your articles are shown as written.
 2. **Brand.** A ready-made theme to start from, an accent colour, a font and a home page layout: one card per collection, or every article listed under its collection. If you have added your website in Hay, the accent colour starts as your brand colour, taken from your website's icon, and the colour fields offer your website's colours to pick from.
 3. **Content.** Your first collection and the documents in it. You can skip this step.
 
@@ -118,4 +120,5 @@ When your [web chat](/docs/user-guide/webchat/) is turned on, the chat widget ap
 ## Known limits
 
 - There is no button on the page that opens the chat widget; visitors open it from the widget's own launcher.
+- An article can be up to 1,000,000 characters; longer ones are cut, with a note. Search covers the first 200,000 characters of an article, and a search runs for at most 3 seconds.
 - Tables and level 4 to 6 headings in imported markdown show as plain text.

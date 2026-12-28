@@ -3,6 +3,9 @@ layout: docs.njk
 title: AI Support Best Practices
 description: Learn how to get the most out of Hay with these proven strategies and expert tips.
 section: user-guide
+navGroup: Help & Resources
+navOrder: 10
+navTitle: Best Practices
 ---
 
 ## Getting Started Right

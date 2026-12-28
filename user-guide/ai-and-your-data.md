@@ -3,6 +3,8 @@ layout: docs.njk
 title: AI and Your Data
 description: What the Hay.chat AI reads, which AI providers process your customers' messages and where, whether anyone trains on them, and how to pause the AI or delete data.
 section: user-guide
+navGroup: Settings & Configuration
+navOrder: 20
 ---
 
 ## The short version
@@ -87,7 +89,7 @@ Clear, up-to-date documents still do the most to prevent mistakes. The [guardrai
 
 ## Deleting and exporting data
 
-- **Retention.** New workspaces anonymise closed conversations 365 days after they close. You can shorten that, or keep conversations forever, under **Settings** → **Privacy** → **Customer Privacy**. Messages, attachments and the customer link are removed. Conversations on legal hold are skipped. See [Data retention and privacy](/docs/user-guide/data-retention/).
+- **Retention.** New workspaces anonymise closed conversations 365 days after they close. The Owner can shorten that, and you can keep conversations forever, under **Settings** → **Privacy** → **Customer Privacy**. Messages, attachments and the customer link are removed. Conversations on legal hold are skipped. See [Data retention and privacy](/docs/user-guide/data-retention/).
 - **One customer's data.** On the same page you can start an export or deletion request for a single customer.
 - **Your workspace.** You can export conversations and download your workspace. See [Exports and evidence](/docs/user-guide/exports-and-evidence/).
 

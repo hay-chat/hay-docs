@@ -3,6 +3,9 @@ layout: docs.njk
 title: Account & Workspace Settings
 description: Configure your Hay organization, team, business hours, privacy, API access, Git connections, and AI models.
 section: user-guide
+navGroup: Settings & Configuration
+navOrder: 10
+navTitle: Settings
 ---
 
 ## Accessing Settings
@@ -29,7 +32,7 @@ Installed integrations can add their own entries to the Settings menu (shown to 
 
 ### Organization
 
-- **Organization Name** — the name of your organization
+- **Organization Name** — the name of your organization (up to 120 characters)
 - **Website** — your store's website (for example `shop.com`). Hay reads its sitemap so the AI links only to pages that exist, and brings in the Webchat logo and brand colour from it (see [Webchat](/docs/user-guide/webchat/#brand-logo-and-colour-from-your-website))
 - **About Organization** — a free-text description of what your organization does (max 10,000 characters). This is not just cosmetic: it's given to the AI assistant as business context, so a good description improves response quality.
 - **Logo** — upload a square image, max 2MB (JPG, PNG, WebP, or GIF). You can remove it at any time. The Webchat uses this logo when it has no logo of its own.
@@ -99,6 +102,7 @@ Hay has six roles: **Owner**, **Admin**, **Contributor**, **Member**, **Viewer**
 
 - **Search** members by name or email, and filter by role
 - **Change Role** — update a member's role. Only Owners can change roles.
+  Lowering someone's role switches off the API tokens they created in your organization. Raising the role again does not turn them back on.
 - **Remove Member** — remove someone from the organization. Only Owners can remove members. Cannot be undone.
 - **Pending Invitations** — see invitations that haven't been accepted yet, with options to **resend** or **cancel** each one
 
@@ -114,9 +118,9 @@ Request a copy of all your personal data in JSON format. The export includes:
 - Organization memberships and roles
 - Audit logs (last 1000 events)
 - Documents and content you've created
-- Uploads (files you've uploaded)
+- Your profile picture. Other files you've uploaded are not included.
 
-Exports typically take less than 5 minutes; you'll receive an email with a download link when ready.
+Exports typically take less than 5 minutes; you'll receive an email with a download link when ready. The export covers only the organizations you still belong to.
 
 ### Delete Your Account
 
@@ -124,10 +128,10 @@ Permanently delete your account and associated data:
 
 - Your account is permanently deactivated
 - Your access to the organization's API keys is removed (API keys are organization-scoped, not user-scoped)
-- Personal information is removed or anonymized
+- Personal information is removed or anonymized, including two-factor setup, security keys, single sign-on and directory links, and connected apps. If your company's identity provider still lists you, it may add you again
 - Some audit logs may be retained (anonymized) for compliance
 
-You must type **DELETE** to confirm, and then click a verification link sent to your email to complete the process. This cannot be undone.
+You must type **DELETE** to confirm, then open the verification link sent to your email and confirm on that page. This cannot be undone. If you are the only Owner of an organization, transfer ownership or delete the organization first.
 
 ### Active Privacy Requests
 
@@ -206,7 +210,7 @@ The assistant picks a tier by task complexity; map each tier to a model for your
 - **Medium (balanced)** — audits and translations
 - **Easy (cheapest)** — bulk document summaries
 
-Each tier offers a model list plus a **Custom…** option to enter any model id. Switching to a different provider resets the tier models to that provider's defaults.
+Each tier offers a model list plus a **Custom…** option to enter any model id. The **Custom…** option is available when you use your own API key; with Hay's managed AI you choose from the list. Switching to a different provider resets the tier models to that provider's defaults.
 
 ### Embeddings (Managed)
 
@@ -223,6 +227,7 @@ Configure automatic anonymization of closed conversations:
 - **Conversation Retention Period** — Disabled (keep forever), 30, 60, 90, 180, or 365 days
 - When enabled, closed conversations older than the retention period are automatically anonymized daily: messages are permanently deleted, while conversation metadata is preserved for analytics
 - Conversations marked with **Legal Hold** are exempt from anonymization
+- Only the Owner can shorten the period, or set one where there was none. If the Owner uses two-factor authentication, they are asked to confirm with it
 
 > For full details on anonymization, legal holds, and the cleanup schedule, see the [Data Retention & Privacy](/docs/user-guide/data-retention/) guide.
 
@@ -242,7 +247,7 @@ Start a GDPR data export or deletion request on behalf of a customer:
 2. Enter the customer identifier
 3. Click **Request Data Export** or **Request Data Deletion**
 
-The customer receives a verification email to confirm the request — the organization cannot complete it unilaterally.
+The customer receives a verification email and confirms the request with a button on the page it links to — the organization cannot complete it unilaterally.
 
 ### Request History
 
@@ -253,13 +258,13 @@ View and track all customer privacy requests initiated by your organization.
 **Settings** → **My Profile** ("Manage your personal information and account security"). Available to every role.
 
 - **Profile Picture** — upload a square image, max 2MB (JPG, PNG, WebP, or GIF); change or remove any time
-- **Profile Information** — First Name and Last Name
-- **Language** — **Interface Language** sets the language the Hay dashboard is displayed in: English, Português (Brasil), Español (Spanish), Français (French), Deutsch (German), Nederlands (Dutch), עברית (Hebrew) or العربية (Arabic). Arabic and Hebrew show the dashboard right to left. **Translation Language**, when set, translates incoming customer messages into this language in the conversation view. Set to "Don't translate" to see messages in their original language.
-- **Email Address** — change your login email. A verification link is sent to the new address (expires in 24 hours); until you click it, the change is shown as **Pending** with options to **Resend Verification** or **Cancel Change**.
-- **Change Password** — enter your current password and a new one. Passwords must be at least 8 characters and include uppercase, lowercase, a number, and a special character. A confirmation email is sent after a successful change.
+- **Profile Information** — First Name and Last Name (up to 80 characters each, without `<` or `>`)
+- **Language** — **Interface Language** sets the language the Hay dashboard is displayed in: English, Português (Brasil), Español (Spanish), Français (French), Deutsch (German), Nederlands (Dutch) or العربية (Arabic). Arabic shows the dashboard right to left. **Translation Language**, when set, translates incoming customer messages into this language in the conversation view. Set to "Don't translate" to see messages in their original language.
+- **Email Address** — change your login email. A verification link is sent to the new address (expires in 24 hours); until you open it and click to confirm, the change is shown as **Pending** with options to **Resend Verification** or **Cancel Change**.
+- **Change Password** — enter your current password and a new one. Passwords must be at least 8 characters and include uppercase, lowercase, a number, and a special character. A confirmation email is sent after a successful change. Changing or resetting your password cancels a pending email change.
 - **Two-factor authentication** — click **Set up two-factor**, confirm your password, add the setup key to an authenticator app and enter the code. Save the recovery codes shown (each works once and they are not shown again). Afterwards you can get **New recovery codes** or **Turn off**.
 - **Security keys** — register a hardware security key (passkey) as a second factor via WebAuthn. You can add multiple keys, rename them, and remove them. Recovery codes are shown when the first key is added.
-- **Active Sessions** — devices signed in to your account; a session ends 30 days after sign-in. **Sign out** one device or **Sign out all other devices**.
+- **Active Sessions** — devices signed in to your account; a session ends 30 days after sign-in. **Sign out** one device or **Sign out all other devices**. Signing out takes effect immediately.
 - **Alerts on this device** — push notifications when a conversation needs a human, and **Hide customer details on the lock screen**. See [Team alerts, pause and business hours](/docs/user-guide/team-alerts-and-hours/).
 - **Recent Security Activity** — a log of recent account events: profile updates, email changes, password changes, logins, and API key creation/revocation
 

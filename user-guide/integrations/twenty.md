@@ -14,7 +14,7 @@ Twenty is a modern, open-source CRM where teams track people, companies, notes, 
 1. In Twenty, go to **Settings** → **APIs & Webhooks** → **Generate API Key** and copy the key
 2. In the Hay dashboard, go to **Integrations** → **Marketplace**
 3. Find **Twenty CRM** and click **Connect**
-4. Fill in **Twenty API URL** — if you use Twenty Cloud, this is `https://api.twenty.com`; if you self-host Twenty, use your own instance address (without any `/rest` at the end)
+4. Fill in **Twenty API URL** — if you use Twenty Cloud, this is `https://api.twenty.com`; if you self-host Twenty, use your own instance address, starting with `https://` (without any `/rest` at the end)
 5. Fill in **API Key** with the key you copied in step 1 (it's stored encrypted)
 6. Save — Hay verifies the connection against your workspace right away
 
@@ -54,4 +54,6 @@ Once connected, your agent gets 26 Twenty tools:
 - Look up the valid options for dropdown-style fields
 - List, read, create, update, and delete records of **any** object type — so custom objects work just like the built-in ones
 
-Your agent uses these tools automatically as conversations unfold: when a customer writes in, it can find them by email, check their company, log a note about the conversation, and create a follow-up task — no manual CRM work required.
+In customer conversations, a person lookup returns only the customer's own record. Browsing companies, notes, tasks, records and the workspace schema is for your team only.
+
+Your agent uses these tools automatically as conversations unfold: when a verified customer writes in, it can find their record by email, log a note about the conversation, and create a follow-up task — no manual CRM work required.
