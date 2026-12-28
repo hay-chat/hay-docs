@@ -3,6 +3,9 @@ layout: docs.njk
 title: Knowledge Base Documents
 description: Documents are how you train your Hay assistant. Every piece of information you upload becomes knowledge your assistant can use to answer customer questions accurately.
 section: user-guide
+navGroup: Core Features
+navOrder: 60
+navTitle: Documents
 ---
 
 ## What Are Documents?

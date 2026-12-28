@@ -3,6 +3,8 @@ layout: docs.njk
 title: Help Center
 description: Publish your documents as a public help center your customers can search and read, on a Hay address or your own domain.
 section: user-guide
+navGroup: Platform Features
+navOrder: 30
 ---
 
 ## What is the help center?

@@ -3,6 +3,8 @@ layout: docs.njk
 title: Data Retention & Privacy
 description: How Hay automatically manages conversation data retention, anonymization, and GDPR compliance.
 section: user-guide
+navGroup: Settings & Configuration
+navOrder: 30
 ---
 
 ## Overview

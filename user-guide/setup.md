@@ -3,6 +3,8 @@ layout: docs.njk
 title: Set Up Your Assistant
 description: The Set up board checks what your assistant can already handle, shows what is missing, and lets you test it before customers see it.
 section: user-guide
+navGroup: Getting Started
+navOrder: 30
 ---
 
 ## What is the Set up board?

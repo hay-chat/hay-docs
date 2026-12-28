@@ -3,6 +3,8 @@ layout: docs.njk
 title: Billing and Usage
 description: What Hay.chat counts as a billable resolution, what is never billed, how conversations close on their own, and how to review or exclude resolutions on the Usage page.
 section: user-guide
+navGroup: Running Day to Day
+navOrder: 30
 ---
 
 ## What Hay.chat bills for

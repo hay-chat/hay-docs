@@ -3,6 +3,9 @@ layout: docs.njk
 title: Quality - Feedback, Insights and Tests
 description: Find out where your AI assistant gets things wrong and fix it. Rate replies, review the patterns Hay finds each night, and replay past conversations before you publish a change.
 section: user-guide
+navGroup: Platform Features
+navOrder: 40
+navTitle: Analytics
 ---
 
 ## The Quality section

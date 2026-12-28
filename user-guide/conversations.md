@@ -3,6 +3,9 @@ layout: docs.njk
 title: Managing Conversations
 description: Every interaction with your customers becomes a conversation in Hay. Learn how to view, manage, and take control of customer conversations.
 section: user-guide
+navGroup: Core Features
+navOrder: 30
+navTitle: Conversations
 ---
 
 ## What is a Conversation?

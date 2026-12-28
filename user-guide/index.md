@@ -4,6 +4,9 @@ title: "Hay.chat User Guide: Set Up Your AI Support Agent"
 seoTitle: "User Guide: Set Up Your AI Support Agent"
 description: "Set up Hay.chat step by step: connect your channels, add your documents and playbooks, and choose which actions need your approval."
 section: user-guide
+navGroup: Getting Started
+navOrder: 10
+navTitle: Introduction
 ---
 
 ## What is Hay.chat?

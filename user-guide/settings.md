@@ -3,6 +3,9 @@ layout: docs.njk
 title: Account & Workspace Settings
 description: Configure your Hay organization, team, business hours, privacy, API access, Git connections, and AI models.
 section: user-guide
+navGroup: Settings & Configuration
+navOrder: 10
+navTitle: Settings
 ---
 
 ## Accessing Settings
